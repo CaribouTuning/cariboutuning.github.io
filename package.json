@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "videos": "node scripts/fetch-videos.mjs",
-    "build": "vite build && node scripts/postbuild.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/postbuild.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -5,6 +5,8 @@ import Photo from "../components/Photo";
 import { PageHead } from "../components/Layout";
 
 let cache = null;
+/** Used when pages are pre-built so the video list is already in the HTML. */
+export function primeVideos(v) { if (Array.isArray(v)) cache = v; }
 export function useVideos() {
   const [v, setV] = useState(cache);
   useEffect(() => {

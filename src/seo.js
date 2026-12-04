@@ -1,0 +1,53 @@
+/* Search-engine titles, descriptions and structured data for every page. */
+import { site } from "./config";
+
+const BRAND = "Caribou Tuning";
+const ORG = {
+  "@type": "Organization", "@id": `${site.url}/#org`, name: BRAND, url: `${site.url}/`,
+  email: site.email, description: "Nissan VQ tuning, builds and apparel from San Antonio, Texas.",
+  areaServed: { "@type": "City", name: "San Antonio, TX" },
+  sameAs: site.socials.filter((s) => s.url.startsWith("http")).map((s) => s.url),
+  knowsAbout: ["Car tuning", "ECU tuning", "Engine management", "Nissan VQ35DE", "Nissan VQ37VHR", "Nissan 350Z", "Infiniti G37", "Drifting"],
+};
+
+export function metaFor(path, videos = []) {
+  const p = path.replace(/\/+$/, "") || "/";
+  const seg = p.split("/").filter(Boolean);
+  const t = (s) => `${s} | ${BRAND}`;
+  if (p === "/") return { title: `${BRAND} — Car Tuning, Nissan VQ Builds & Apparel | San Antonio, TX`, description: "Caribou Tuning is a car tuning and apparel brand from San Antonio, TX. Nissan 350Z and G37 builds, the free ECU Lab tuning simulator, Garage Log videos and the Caribou rope hat." };
+  if (p === "/shop") return { title: t("Shop — Car Culture Apparel"), description: "Caribou Tuning apparel, made to order in San Antonio, TX. Drop 001: the Caribou rope hat, $35. Every hat funds the next part on the 350Z." };
+  if (seg[0] === "shop" && seg[1]) { const x = site.products.find((q) => q.id === seg[1]); if (x) return { title: t(`${x.name} — $${x.price}`), description: `${x.blurb} ${x.subtitle}.` }; }
+  if (p === "/builds") return { title: t("Builds — Nissan 350Z Drift Project & Infiniti G37"), description: "The Caribou Tuning builds: a 2006 Nissan 350Z project drift car (VQ35DE) and an Infiniti G37 daily (VQ37VHR). Specs, mod lists and photos." };
+  if (seg[0] === "builds" && seg[1]) { const b = site.builds.find((q) => q.id === seg[1]); if (b) return { title: t(`${b.car} ${b.role} — Mods & Specs`), description: `${b.summary} Mods: ${b.mods.map((m) => m[1].toLowerCase()).join(", ")}.` }; }
+  if (p === "/garage-log") return { title: t("Garage Log — Car Tuning Videos"), description: "Every Caribou Tuning video: builds, tuning, the 350Z and G37, and the ECU Lab simulator. Newest first." };
+  if (seg[0] === "garage-log" && seg[1]) { const v = videos.find((q) => q.id === seg[1]); return { title: t(v ? v.title : "Garage Log episode"), description: v ? `Watch "${v.title}" from the Caribou Tuning Garage Log.` : "A Caribou Tuning Garage Log video." }; }
+  if (p === "/ecu-lab") return { title: t("ECU Lab — Free ECU Tuning Simulator"), description: "ECU Lab is a free engine-management and ECU tuning simulator that runs in your browser. Tune fuel, spark, VE and boost tables on engines like the Nissan VQ35DE, then pull it on the dyno." };
+  if (p === "/meets") return { title: t("Car Meets — San Antonio, TX"), description: "Where to find Caribou Tuning, the cars and the crew at car meets around San Antonio, TX. Dates go up in the Discord first." };
+  if (p === "/story") return { title: t("Our Story — Car Tuning Brand from San Antonio"), description: "Caribou Tuning is a Nissan VQ tuning and apparel brand from San Antonio, Texas. Meet the crew behind the 350Z and G37 builds." };
+  if (p === "/thanks") return { title: t("Thanks for joining"), description: "You're on the Caribou Tuning list.", noindex: true };
+  return { title: t("Page not found"), description: "That page doesn't exist.", noindex: true };
+}
+
+export function schemaFor(path, videos = []) {
+  const p = path.replace(/\/+$/, "") || "/";
+  const seg = p.split("/").filter(Boolean);
+  const url = `${site.url}${p === "/" ? "/" : p + "/"}`;
+  const out = [ORG];
+  if (p === "/") out.push({ "@type": "WebSite", "@id": `${site.url}/#site`, name: BRAND, url: `${site.url}/`, publisher: { "@id": `${site.url}/#org` } });
+  if (seg[0] === "shop" && seg[1]) {
+    const x = site.products.find((q) => q.id === seg[1]);
+    if (x) out.push({ "@type": "Product", name: x.name, description: x.blurb, image: x.images.map((i) => site.url + i.src), brand: { "@type": "Brand", name: BRAND },
+      offers: { "@type": "Offer", price: x.price.toFixed(2), priceCurrency: "USD", availability: "https://schema.org/MadeToOrder", url, seller: { "@id": `${site.url}/#org` } } });
+  }
+  if (seg[0] === "garage-log" && seg[1]) {
+    const v = videos.find((q) => q.id === seg[1]);
+    if (v) out.push({ "@type": "VideoObject", name: v.title, description: `"${v.title}" — Caribou Tuning Garage Log.`, thumbnailUrl: v.thumb, uploadDate: v.published, embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, contentUrl: `https://www.youtube.com/watch?v=${v.id}`, publisher: { "@id": `${site.url}/#org` } });
+  }
+  if (p === "/ecu-lab") out.push({ "@type": "SoftwareApplication", name: "ECU Lab", applicationCategory: "SimulationApplication", operatingSystem: "Web browser", url: site.ecuLabUrl, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@id": `${site.url}/#org` } });
+  if (seg.length > 1) out.push({ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` }, { "@type": "ListItem", position: 2, name: seg[0].replace("-", " ").replace(/\b\w/g, (c) => c.toUpperCase()), item: `${site.url}/${seg[0]}/` }, { "@type": "ListItem", position: 3, name: metaFor(p, videos).title.split(" | ")[0], item: url }] });
+  return { "@context": "https://schema.org", "@graph": out };
+}
+
+export function routesFor(videos = []) {
+  return ["/", "/shop", ...site.products.map((x) => `/shop/${x.id}`), "/builds", ...site.builds.map((b) => `/builds/${b.id}`), "/garage-log", ...videos.map((v) => `/garage-log/${v.id}`), "/ecu-lab", "/meets", "/story", "/thanks"];
+}
