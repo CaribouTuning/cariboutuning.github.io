@@ -7,17 +7,15 @@ import NotFound from "./NotFound";
 export function Builds() {
   return (
     <>
-      <PageHead crumb="Builds" label="The cars" title="Builds" lead="Two VQs. One project drift car, one daily. Everything on them is listed — nothing made up." />
-      <section className="ct-builds">
+      <PageHead crumb="Builds" kick="The cars" title="Builds" lead="Two VQs. A project drift car and a daily. Every mod listed is on the car." />
+      <section className="builds" style={{ paddingTop: 6 }}>
         {site.builds.map((b) => (
-          <Link key={b.id} to={`/builds/${b.id}`} className="ct-build">
-            <Photo src={b.img} alt={b.car} />
-            <div className="info">
-              <span className="ct-label red"><span className={`ct-dot${b.status === "Daily" ? " ok" : ""}`} />{b.role} · {b.status}</span>
-              <div className="name">{b.name}</div>
-              <p className="ct-muted" style={{ margin: 0 }}>{b.summary}</p>
-              <span className="ct-label ct-arrow" style={{ display: "block", marginTop: 16, color: "var(--c-text)" }}>{b.mods.length} mods · view build</span>
-            </div>
+          <Link key={b.id} to={`/builds/${b.id}`} className="build">
+            <Photo src={b.img} pos={b.pos} alt={b.car} />
+            <span className={`status${b.status === "Daily" ? " ok" : ""}`}><i />{b.role} · {b.status}</span>
+            <div className="big">{b.name}</div>
+            <p>{b.summary}</p>
+            <div className="chips">{b.mods.map(([, v]) => <span key={v} className="chip">{v}</span>)}</div>
           </Link>
         ))}
       </section>
@@ -32,15 +30,17 @@ export function Build() {
   const other = site.builds.find((x) => x.id !== b.id);
   return (
     <>
-      <PageHead crumb={<><Link to="/builds">Builds</Link><span>/</span>{b.name}</>} label={`${b.role} · ${b.status}`} title={b.name} lead={b.summary} />
-      <Photo className="ct-hero-img" src={b.img} alt={b.car} eager />
-      <section className="ct-split">
-        <div><span className="ct-label">Spec sheet</span><table className="ct-spec"><tbody>{b.specs.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody></table></div>
-        <div><span className="ct-label">Mod list</span><ul className="ct-mods">{b.mods.map(([k, v]) => <li key={k}><span className="ct-label">{k}</span>{v}</li>)}</ul>
-          <p className="ct-fine" style={{ marginTop: 16 }}>Updated as parts go on. Follow along in the <Link to="/garage-log">Garage Log</Link>.</p></div>
+      <PageHead img={b.img} pos={b.pos} crumb={<><Link to="/builds">Builds</Link><span>/</span>{b.name}</>} kick={`${b.role} · ${b.status}`} title={b.name} lead={b.summary} />
+      <section className="sec"><div className="wrap split2">
+        <div><div className="kick plain lab">Spec sheet</div><table className="spec"><tbody>{b.specs.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody></table></div>
+        <div><div className="kick plain lab">Mod list</div><ul className="mods">{b.mods.map(([k, v]) => <li key={k}><div><b>{v}</b><span>{k}</span></div></li>)}</ul>
+          <p className="muted" style={{ fontSize: 15, marginTop: 18 }}>Updated as parts go on. Follow along in the <Link to="/garage-log">Garage Log</Link>.</p></div>
+      </div></section>
+      <section className="wrap" style={{ paddingBottom: 60 }}>
+        <div className="kick" style={{ marginBottom: 18 }}>Gallery</div>
+        <div className="gallery">{b.gallery.map((g, i) => <Photo key={i} src={g.src} pos={g.pos} alt={`${b.name} — ${g.label}`} caption={g.label} />)}</div>
+        {other && <div className="row" style={{ marginTop: 40 }}><Link className="btn arr" to={`/builds/${other.id}`}>Next build: {other.name}</Link></div>}
       </section>
-      <section className="ct-gallery">{b.gallery.map((g, i) => <Photo key={i} src={g.src} pos={g.pos} alt={`${b.name} — ${g.label}`} caption={g.label} />)}</section>
-      {other && <div className="ct-wrap ct-section"><Link className="ct-btn ct-arrow" to={`/builds/${other.id}`}>Next build: {other.name}</Link></div>}
     </>
   );
 }

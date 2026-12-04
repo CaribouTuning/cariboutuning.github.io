@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { site } from "../config";
+import { PHOTOS, site } from "../config";
 import Photo from "../components/Photo";
 import { PageHead } from "../components/Layout";
 
 let cache = null;
-function useVideos() {
+export function useVideos() {
   const [v, setV] = useState(cache);
   useEffect(() => {
     if (cache) return;
@@ -13,27 +13,22 @@ function useVideos() {
   }, []);
   return v;
 }
-const fmt = (d) => { try { return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); } catch { return ""; } };
+export const fmt = (d) => { try { return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); } catch { return ""; } };
 
 export function GarageLog() {
   const vids = useVideos();
   return (
     <>
-      <PageHead crumb="Garage Log" label="Videos" title="Garage Log" lead="Every upload from the Caribou YouTube channel, newest first. Updates on its own.">
-        <a className="ct-btn ct-arrow" href={site.youtubeUrl} target="_blank" rel="noopener">YouTube channel</a>
+      <PageHead crumb="Garage Log" kick="Videos" title="Garage Log" img={PHOTOS.fleet} pos="30% 50%" lead="Every upload from the Caribou YouTube channel, newest first.">
+        <a className="btn red arr" href={site.youtubeUrl} target="_blank" rel="noopener">Subscribe</a>
       </PageHead>
-      <section className="ct-section"><div className="ct-wrap">
-        {vids === null ? <p className="ct-muted">Loading…</p> : vids.length === 0 ? (
-          <div className="ct-empty"><span className="ct-label">No episodes loaded yet</span><p className="ct-muted">Watch everything on the channel while this page catches up.</p><a className="ct-btn red ct-arrow" href={site.youtubeUrl} target="_blank" rel="noopener">Open YouTube</a></div>
+      <section className="sec"><div className="wrap">
+        {vids === null ? <p className="muted">Loading…</p> : vids.length === 0 ? (
+          <div className="empty"><h2 className="h3">No episodes loaded yet</h2><p className="muted">Watch everything on the channel while this page catches up.</p><a className="btn red arr" href={site.youtubeUrl} target="_blank" rel="noopener">Open YouTube</a></div>
         ) : (
-          <div className="ct-vgrid">
-            {vids.map((v) => (
-              <Link key={v.id} to={`/garage-log/${v.id}`} className="ct-vcard">
-                <Photo src={v.thumb} alt="" />
-                <div className="info"><span className="ct-label">{fmt(v.published)}</span><b>{v.title}</b></div>
-              </Link>
-            ))}
-          </div>
+          <div className="vgrid">{vids.map((v) => (
+            <Link key={v.id} to={`/garage-log/${v.id}`} className="vid"><Photo src={v.thumb} alt="" /><span className="lab">{fmt(v.published)}</span><b>{v.title}</b></Link>
+          ))}</div>
         )}
       </div></section>
     </>
@@ -45,14 +40,18 @@ export function Episode() {
   const vids = useVideos();
   const v = vids?.find((x) => x.id === videoId);
   const ok = /^[A-Za-z0-9_-]{6,20}$/.test(videoId || "");
+  const more = (vids || []).filter((x) => x.id !== videoId).slice(0, 6);
   return (
     <>
-      <PageHead crumb={<><Link to="/garage-log">Garage Log</Link><span>/</span>Episode</>} label={v ? fmt(v.published) : "Episode"} title={v ? "" : "Episode"} />
-      <section className="ct-section" style={{ paddingTop: 0 }}><div className="ct-wrap" style={{ maxWidth: 1000 }}>
-        {v && <h1 className="ct-title" style={{ margin: "0 0 20px" }}>{v.title}</h1>}
-        {ok ? <div className="ct-video"><iframe src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`} title={v?.title || "Video"} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /></div> : <p className="ct-muted">Video not found.</p>}
-        <div className="ct-row" style={{ marginTop: 20 }}><Link className="ct-btn" to="/garage-log">← All episodes</Link><a className="ct-btn ct-arrow" href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noopener">Watch on YouTube</a></div>
+      <section className="sec" style={{ paddingTop: 28 }}><div className="wrap" style={{ maxWidth: 1080 }}>
+        <div className="crumb"><Link to="/">Home</Link><span>/</span><Link to="/garage-log">Garage Log</Link><span>/</span>Episode</div>
+        {ok ? <div className="video"><iframe src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`} title={v?.title || "Video"} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /></div> : <p className="muted">Video not found.</p>}
+        {v && <><div className="lab" style={{ marginTop: 22 }}>{fmt(v.published)}</div><h1 className="h3" style={{ margin: "8px 0 0", fontSize: "clamp(30px,4vw,48px)" }}>{v.title}</h1></>}
+        <div className="row" style={{ marginTop: 24 }}><Link className="btn sm" to="/garage-log">← All videos</Link><a className="btn sm red arr" href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noopener">Watch on YouTube</a></div>
       </div></section>
+      {more.length > 0 && <section className="sec" style={{ paddingTop: 0 }}><div className="wrap"><div className="kick" style={{ marginBottom: 20 }}>More from the Garage Log</div>
+        <div className="rail">{more.map((m) => <Link key={m.id} to={`/garage-log/${m.id}`} className="vid"><Photo src={m.thumb} alt="" /><span className="lab">{fmt(m.published)}</span><b>{m.title}</b></Link>)}</div>
+      </div></section>}
     </>
   );
 }

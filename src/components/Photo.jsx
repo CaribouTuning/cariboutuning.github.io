@@ -4,7 +4,7 @@ import { useState } from "react";
 export default function Photo({ src, alt = "", label, contain, pos, className = "", style, caption, eager }) {
   const [bad, setBad] = useState(!src);
   return (
-    <figure className={`ct-ph${contain ? " contain" : ""} ${className}`} style={{ margin: 0, ...style }}>
+    <figure className={`ph${contain ? " contain" : ""} ${className}`} style={{ margin: 0, ...style }}>
       {!bad ? (
         <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" style={pos ? { objectPosition: pos } : undefined} onError={() => setBad(true)} />
       ) : (

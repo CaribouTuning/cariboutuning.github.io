@@ -7,7 +7,9 @@ const P = (f) => `/photos/${f}`;
 
 export const PHOTOS = {
   hero: P("z-sunset.jpg"),
-  drift: P("z-drift.jpg"),
+  g37Wall: P("g37-wall.jpg"),
+  ecuLab: P("ecu-lab.jpg"),
+  ecuDyno: P("ecu-dyno.jpg"),
   zNight: P("z-night.jpg"),
   zDriver: P("z-driver.jpg"),
   zHelmet: P("z-helmet.jpg"),
@@ -81,8 +83,8 @@ export const site = {
       car: "2006 Nissan 350Z",
       role: "Project drift car",
       status: "In progress",
-      img: PHOTOS.drift,
-      summary: "The project. A 2006 350Z with a six-speed manual, being turned into a drift car one part at a time — and already getting sideways.",
+      img: PHOTOS.hero, pos: "38% 70%",
+      summary: "The project. A 2006 350Z with a six-speed manual, being turned into a drift car one part at a time.",
       specs: [
         ["Chassis", "Nissan 350Z (Z33), 2006"],
         ["Engine", "VQ35DE 3.5L V6"],
@@ -98,10 +100,10 @@ export const site = {
       ],
       gallery: [
         { src: PHOTOS.zNight, label: "Night" },
-        { src: PHOTOS.zDriver, label: "Track day" },
+        
         { src: PHOTOS.zHelmet, label: "Strapped in" },
-        { src: PHOTOS.zWalk, label: "Dirt lot" },
-        { src: PHOTOS.hero, label: "Sunset" },
+        { src: PHOTOS.zWalk, label: "Walkaround" },
+        { src: PHOTOS.zDriver, label: "Dirt lot" },
         { src: PHOTOS.hatSpoiler, label: "Smoked tails" },
       ],
     },
@@ -111,7 +113,7 @@ export const site = {
       car: "Infiniti G37 coupe",
       role: "Daily driver",
       status: "Daily",
-      img: PHOTOS.g37Rock,
+      img: PHOTOS.g37Wall, pos: "50% 62%",
       summary: "The daily. A simple daily build on the VQ37 — wheels, lights, exhaust — and the car that gets the crew to every meet.",
       specs: [
         ["Chassis", "Infiniti G37 coupe (V36)"],
@@ -125,9 +127,10 @@ export const site = {
         ["Exhaust", "Aftermarket exhaust"],
       ],
       gallery: [
+        { src: PHOTOS.g37Rock, label: "With the Z" },
         { src: PHOTOS.g37Shell, label: "Fuel stop" },
         { src: PHOTOS.g37Austin, label: "Austin skyline" },
-        { src: PHOTOS.fleet, label: "The lot", pos: "50% 40%" },
+        { src: PHOTOS.fleet, label: "The lot", pos: "30% 50%" },
       ],
     },
   ],

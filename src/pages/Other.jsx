@@ -11,23 +11,30 @@ export function Meets() {
   const upcoming = site.meets.filter((m) => m.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   return (
     <>
-      <PageHead crumb="Meets" label="Events" title="Meets" lead="Where to find the cars, the crew and the hats. Dates land in the Discord first.">
-        <a className="ct-btn red ct-arrow" href={site.discordUrl} target="_blank" rel="noopener">Join the Discord</a>
+      <PageHead crumb="Meets" kick="Events" title="Meets" img={PHOTOS.zHelmet} pos="50% 30%" lead="Where to find the cars, the crew and the hats. Dates land in the Discord first.">
+        <a className="btn red arr" href={site.discordUrl} target="_blank" rel="noopener">Join the Discord</a>
       </PageHead>
-      <section className="ct-section"><div className="ct-wrap">
+      <section className="sec"><div className="wrap">
         {upcoming.length === 0 ? (
-          <div className="ct-empty"><span className="ct-label">No meets posted right now</span><p className="ct-muted">Next dates get announced in the Discord and on Instagram. Join the list and you'll get them by email too.</p><Join source="meets" cta="Notify me" /></div>
+          <div className="band" style={{ padding: "clamp(26px,4vw,48px)" }}>
+            <div className="kick">Next dates</div>
+            <h2 className="h2" style={{ marginTop: 12 }}>No meets posted yet</h2>
+            <p className="lead">New dates go up in the Discord and on Instagram first. Join the list and you'll get them by email too.</p>
+            <Join source="meets" cta="Notify me" />
+          </div>
         ) : (
-          <table className="ct-spec"><tbody>{upcoming.map((m, i) => (
-            <tr key={i}><th>{fmtDay(m.date)}</th><td><b>{m.name}</b><br /><span className="ct-muted">{m.place}{m.note ? ` · ${m.note}` : ""}</span>{m.url && <><br /><a href={m.url} target="_blank" rel="noopener">Details ↗</a></>}</td></tr>
+          <table className="meets"><tbody>{upcoming.map((m, i) => (
+            <tr key={i}><td>{fmtDay(m.date)}</td><td><b style={{ fontSize: 19 }}>{m.name}</b><br /><span className="muted">{m.place}{m.note ? ` · ${m.note}` : ""}</span>{m.url && <><br /><a href={m.url} target="_blank" rel="noopener">Details ↗</a></>}</td></tr>
           ))}</tbody></table>
         )}
       </div></section>
-      <div className="ct-wrap"><span className="ct-label" style={{ display: "block", padding: "0 0 14px" }}>From the track</span></div>
-      <section className="ct-strip">
-        <Photo src={PHOTOS.drift} alt="350Z drifting" />
-        <Photo src={PHOTOS.zHelmet} alt="Driver strapped in" />
-        <Photo src={PHOTOS.zWalk} alt="Walking the lot" />
+      <section className="wrap" style={{ paddingBottom: 70 }}>
+        <div className="kick" style={{ marginBottom: 18 }}>From the lot</div>
+        <div className="strip">
+          <Photo src={PHOTOS.zDriver} alt="The 350Z on a dirt lot" />
+          <Photo src={PHOTOS.zHelmet} alt="Strapped in" />
+          <Photo src={PHOTOS.zWalk} alt="Walking the 350Z" />
+        </div>
       </section>
     </>
   );
@@ -36,18 +43,15 @@ export function Meets() {
 export function EcuLab() {
   return (
     <>
-      <PageHead crumb="ECU Lab" label="Free tool" title="ECU Lab" lead="A tuning simulator that runs in your browser. Swap parts, change the map and let the physics decide the power — no part adds horsepower by itself.">
-        <a className="ct-btn ct-arrow" href={site.ecuLabUrl} target="_blank" rel="noopener">Open full screen</a>
+      <PageHead crumb="ECU Lab" kick="Free tool" title="ECU Lab" lead="An engine-management simulator in your browser. Pick an engine, tune the maps, pull it on the dyno. Parts change airflow, pressure, temperature or fuel — power falls out of the physics.">
+        <a className="btn red arr" href={site.ecuLabUrl} target="_blank" rel="noopener">Open full screen</a>
       </PageHead>
-      <section className="ct-section"><div className="ct-wrap">
-        <div className="ct-window">
-          <div className="bar"><span className="dot" style={{ background: "#ff5f57" }} /><span className="dot" style={{ background: "#febc2e" }} /><span className="dot" style={{ background: "#28c840" }} /><span className="title">ECU Lab — Caribou Tuning</span></div>
-          <div className="frame"><iframe src={site.ecuLabUrl} title="ECU Lab" loading="lazy" /></div>
-        </div>
-        <div className="ct-feats" style={{ marginTop: 28 }}>
-          <div className="ct-feat"><span className="ct-label">01</span><b>Physics first</b><span>Parts change airflow, pressure, temperature or fuel. Power falls out of the math.</span></div>
-          <div className="ct-feat"><span className="ct-label">02</span><b>Free, in the browser</b><span>Nothing to install or sign up for.</span></div>
-          <div className="ct-feat"><span className="ct-label">03</span><b>Built on the VQ</b><span>Made by the people wrenching on the 350Z and G37.</span></div>
+      <section className="sec" style={{ paddingTop: 30 }}><div className="wrap">
+        <div className="screen window"><div className="bar"><i /><i /><i /></div><div className="frame"><iframe src={site.ecuLabUrl} title="ECU Lab" loading="lazy" /></div></div>
+        <div className="specs3" style={{ marginTop: 30 }}>
+          <div><span className="lab">01</span><b>Physics first</b><p className="muted" style={{ margin: "8px 0 0", fontSize: 15 }}>No part adds horsepower by itself.</p></div>
+          <div><span className="lab">02</span><b>Free</b><p className="muted" style={{ margin: "8px 0 0", fontSize: 15 }}>Nothing to install or sign up for.</p></div>
+          <div><span className="lab">03</span><b>VQ inside</b><p className="muted" style={{ margin: "8px 0 0", fontSize: 15 }}>VQ35DE and VQ35HR ready to tune.</p></div>
         </div>
       </div></section>
     </>
@@ -57,31 +61,30 @@ export function EcuLab() {
 export function Story() {
   return (
     <>
-      <PageHead crumb="Story" label="Who we are" title="Story" />
-      <Photo className="ct-hero-img" src={PHOTOS.crew} alt="The Caribou crew with the cars" eager />
-      <section className="ct-split">
-        <div className="ct-prose">
-          <p><strong>Caribou Tuning is a Nissan VQ tuning and apparel brand from San Antonio, Texas.</strong></p>
-          <p>It started with two cars: a 350Z that's becoming a drift car one part at a time, and a G37 that gets driven every day. Everything we learn on them goes into the videos, the ECU Lab and the parts we pick.</p>
-          <p>The apparel pays for the builds. Every hat sold goes toward the next part on the 350Z, and you can watch it go on in the Garage Log.</p>
+      <PageHead crumb="Story" kick="Who we are" title="Story" img={PHOTOS.crew} pos="50% 45%" />
+      <section className="sec"><div className="wrap split2">
+        <div className="prose">
+          <p>A Nissan VQ tuning and apparel brand from San Antonio, Texas.</p>
+          <p>It started with two cars: a 350Z that's becoming a drift car one part at a time, and a G37 that gets driven every day. What we learn on them goes into the videos, the ECU Lab and the parts we pick.</p>
+          <p>The apparel pays for the builds. Every hat sold goes toward the next part on the 350Z — and you can watch it go on in the Garage Log.</p>
         </div>
         <div>
-          <span className="ct-label">The crew</span>
-          <div className="ct-crew" style={{ marginTop: 14 }}>{site.crew.map(([n, r]) => <div key={n}><b>{n}</b><span className="ct-label">{r}</span></div>)}</div>
-          <div className="ct-row" style={{ marginTop: 22 }}><Link className="ct-btn red ct-arrow" to="/shop">Support the build</Link><a className="ct-btn" href={`mailto:${site.email}`}>Email us</a></div>
+          <div className="kick" style={{ marginBottom: 18 }}>The crew</div>
+          <div className="crew">{site.crew.map(([n, r]) => <div key={n}><b>{n}</b><span className="lab">{r}</span></div>)}</div>
+          <div className="row" style={{ marginTop: 28 }}><Link className="btn red arr" to="/shop">Support the build</Link><a className="btn" href={`mailto:${site.email}`}>Email us</a></div>
         </div>
-      </section>
+      </div></section>
     </>
   );
 }
 
 export function Thanks() {
   return (
-    <section className="ct-section"><div className="ct-wrap" style={{ maxWidth: 680 }}>
-      <span className="ct-label red">You're on the list</span>
-      <h1 className="ct-display" style={{ marginTop: 10 }}>Thanks</h1>
-      <p className="ct-lead">You'll hear about drops, builds and meet dates. Every email has an unsubscribe link.</p>
-      <div className="ct-row" style={{ marginTop: 24 }}><Link className="ct-btn red ct-arrow" to="/shop">Shop</Link><a className="ct-btn ct-arrow" href={site.discordUrl} target="_blank" rel="noopener">Discord</a><Link className="ct-btn" to="/">Home</Link></div>
+    <section className="band sec" style={{ minHeight: "70vh" }}><div className="wrap">
+      <div className="kick">You're on the list</div>
+      <h1 className="disp" style={{ marginTop: 14 }}>Thanks</h1>
+      <p className="lead">You'll hear about drops, builds and meet dates. Every email has an unsubscribe link.</p>
+      <div className="row" style={{ marginTop: 30 }}><Link className="btn white arr" to="/shop">Shop</Link><a className="btn arr" href={site.discordUrl} target="_blank" rel="noopener">Discord</a><Link className="btn" to="/">Home</Link></div>
     </div></section>
   );
 }
