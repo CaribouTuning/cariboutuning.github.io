@@ -1,48 +1,47 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { cart, useCart, money } from "../cart";
 import { site } from "../config";
 import Photo from "./Photo";
+import Join from "./Join";
 
 export const NAV = [
-  ["/shop", "Shop", "Drop 001"],
-  ["/builds", "Builds", "350Z · G37"],
-  ["/garage-log", "Garage Log", "Videos"],
-  ["/ecu-lab", "ECU Lab", "Free tool"],
-  ["/meets", "Meets", "Events"],
-  ["/story", "Story", "The crew"],
+  ["/shop", "Shop", "Drop 001, the Caribou rope hat"],
+  ["/builds", "Builds", "The 350Z project and the G37 daily"],
+  ["/garage-log", "Garage Log", "Every video, newest first"],
+  ["/ecu-lab", "ECU Lab", "Free engine-tuning simulator"],
+  ["/meets", "Meets", "Where to find the cars"],
+  ["/story", "Story", "The brand and the crew"],
 ];
-const TICK = ["Drop 001 — Caribou rope hat — $35", "Made to order in San Antonio, TX", "Every hat funds the next part on the 350Z", "Watch the Garage Log on YouTube", "Free ECU Lab tuning simulator"];
-
-const Bag = () => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M5 8h14l-1 12H6L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>);
-const Burger = ({ open }) => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">{open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h10" />}</svg>);
-export const Logo = () => <><b>CARIBOU</b><i>TUNING</i></>;
 
 function Drawer() {
   const { lines, open } = useCart();
   const { sub } = cart.totals();
   useEffect(() => { const k = (e) => e.key === "Escape" && cart.close(); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
+  useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; }, [open]);
   const first = lines[0] && cart.product(lines[0].id);
   return (
     <>
       <div className={`scrim${open ? " on" : ""}`} onClick={cart.close} />
       <aside className={`drawer${open ? " on" : ""}`} aria-hidden={!open} aria-label="Cart">
-        <header><b>Your cart</b><button className="icon" onClick={cart.close} aria-label="Close cart"><Burger open /></button></header>
+        <header><span className="t-h3">Cart</span><button className="close" onClick={cart.close}>Close</button></header>
         <div className="items">
           {lines.length === 0 ? (
-            <div style={{ padding: "40px 0" }}><p>Nothing in here yet.</p><Link className="btn ink sm arr" to="/shop" onClick={cart.close}>Shop the drop</Link></div>
+            <div style={{ padding: "32px 0" }}><p className="t-muted">Your cart is empty.</p><p style={{ marginTop: 16 }}><Link className="more" to="/shop" onClick={cart.close}>Go to the shop</Link></p></div>
           ) : lines.map((l, i) => {
             const p = cart.product(l.id);
             return (
               <div className="item" key={i}>
                 <Photo src={p.images[0].src} contain={p.images[0].contain} alt={p.name} />
-                <div><b>{p.name}</b><small>{Object.values(l.opt).join(" · ")}</small>
-                  <div className="row" style={{ marginTop: 8, gap: 12 }}>
-                    <div className="qty"><button onClick={() => cart.setQty(i, l.qty - 1)} aria-label="Less">−</button><span>{l.qty}</span><button onClick={() => cart.setQty(i, l.qty + 1)} aria-label="More">+</button></div>
+                <div>
+                  <div style={{ fontWeight: 600 }}>{p.name}</div>
+                  <div className="t-small">{Object.values(l.opt).join(" · ")}</div>
+                  <div style={{ display: "flex", alignItems: "center" }}>
+                    <div className="qty"><button onClick={() => cart.setQty(i, l.qty - 1)} aria-label="Decrease">−</button><span>{l.qty}</span><button onClick={() => cart.setQty(i, l.qty + 1)} aria-label="Increase">+</button></div>
                     <button className="rm" onClick={() => cart.remove(i)}>Remove</button>
                   </div>
                 </div>
-                <b>{money(p.price * l.qty)}</b>
+                <div>{money(p.price * l.qty)}</div>
               </div>
             );
           })}
@@ -50,10 +49,10 @@ function Drawer() {
         {lines.length > 0 && (
           <footer>
             <div className="sum"><span>Subtotal</span><span>{money(sub)}</span></div>
-            <div className="sum"><span>Shipping & tax</span><span>At checkout</span></div>
+            <div className="sum"><span>Shipping and tax</span><span>Calculated at checkout</span></div>
             <div className="sum total"><span>Total</span><span>{money(sub)}</span></div>
-            <a className="btn red block arr" href={first.checkoutUrl} target="_blank" rel="noopener">Checkout</a>
-            <p className="note">Checkout opens our maker's secure order page (Stitch Monkeys, San Antonio). Pick the same quantity there to finish your order.</p>
+            <a className="btn primary full" href={first.checkoutUrl} target="_blank" rel="noopener">Check out</a>
+            <p className="note">Checkout opens our maker's secure order page (Stitch Monkeys, San Antonio). Choose the same quantity there to complete your order.</p>
           </footer>
         )}
       </aside>
@@ -62,41 +61,34 @@ function Drawer() {
 }
 
 export default function Layout() {
-  const [menu, setMenu] = useState(false);
   const { pathname } = useLocation();
   useCart();
   const { count } = cart.totals();
-  useEffect(() => { setMenu(false); window.scrollTo(0, 0); }, [pathname]);
-  useEffect(() => { document.body.style.overflow = menu ? "hidden" : ""; }, [menu]);
-  const items = [...TICK, ...TICK];
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return (
     <>
-      <div className="tick" aria-label="Announcements"><Link to="/shop" className="track">{items.map((t, i) => <span key={i}>{t}</span>)}</Link></div>
-      <nav className="nav">
-        <div className="wrap">
-          <Link to="/" className="logo" aria-label="Caribou Tuning home"><Logo /></Link>
-          <div className="links">{NAV.map(([to, name]) => <NavLink key={to} to={to}>{name}</NavLink>)}</div>
-          <div className="navr">
-            <button className="icon" onClick={cart.open} aria-label={`Cart, ${count} items`}><Bag />{count > 0 && <span className="badge">{count}</span>}</button>
-            <button className="icon burger" onClick={() => setMenu(!menu)} aria-label="Menu" aria-expanded={menu}><Burger open={menu} /></button>
-          </div>
+      <header className="head">
+        <div className="wrap bar">
+          <Link to="/" className="mark" aria-label="Caribou Tuning, home">CARIBOU <span>TUNING</span></Link>
+          <nav className="nav" aria-label="Main">{NAV.map(([to, name]) => <NavLink key={to} to={to}>{name}</NavLink>)}</nav>
+          <button className="cartbtn" onClick={cart.open}>Cart{count > 0 ? <> (<b>{count}</b>)</> : ""}</button>
         </div>
-      </nav>
-      <div className={`menu${menu ? " open" : ""}`}>
-        <NavLink to="/" end>Home <small>Start</small></NavLink>
-        {NAV.map(([to, name, sub]) => <NavLink key={to} to={to}>{name} <small>{sub}</small></NavLink>)}
-      </div>
+        <nav className="subnav" aria-label="Sections">{NAV.map(([to, name]) => <NavLink key={to} to={to}>{name}</NavLink>)}</nav>
+      </header>
       <main><Outlet /></main>
       <footer className="foot">
         <div className="wrap">
           <div className="cols">
-            <div><Link to="/" className="logo"><Logo /></Link><p className="muted" style={{ maxWidth: 340, fontSize: 15.5 }}>Nissan VQ tuning, builds and apparel out of {site.location}. Built by enthusiasts, for enthusiasts.</p></div>
-            <div><h4 className="lab">Explore</h4>{NAV.slice(0, 3).map(([to, n]) => <Link key={to} to={to}>{n}</Link>)}</div>
-            <div><h4 className="lab">More</h4>{NAV.slice(3).map(([to, n]) => <Link key={to} to={to}>{n}</Link>)}</div>
-            <div><h4 className="lab">Follow</h4>{site.socials.map((s) => <a key={s.name} href={s.url} target={s.url.startsWith("mailto") ? undefined : "_blank"} rel="noopener">{s.name}</a>)}</div>
+            <div>
+              <h4>Newsletter</h4>
+              <p className="t-small" style={{ maxWidth: 380 }}>New drops, build updates and meet dates. A few emails a month at most.</p>
+              <Join source="footer" />
+            </div>
+            <div><h4>Site</h4><ul><li><Link to="/">Home</Link></li>{NAV.slice(0, 3).map(([to, n]) => <li key={to}><Link to={to}>{n}</Link></li>)}</ul></div>
+            <div><h4>More</h4><ul>{NAV.slice(3).map(([to, n]) => <li key={to}><Link to={to}>{n}</Link></li>)}</ul></div>
+            <div><h4>Follow</h4><ul>{site.socials.map((s) => <li key={s.name}><a href={s.url} target={s.url.startsWith("mailto") ? undefined : "_blank"} rel="noopener">{s.name}</a></li>)}</ul></div>
           </div>
-          <div className="huge" aria-hidden="true">Caribou</div>
-          <div className="bottom"><span className="lab">© {new Date().getFullYear()} Caribou Tuning</span><span className="lab">{site.location}</span></div>
+          <div className="legal"><span>© {new Date().getFullYear()} Caribou Tuning · {site.location}</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
         </div>
       </footer>
       <Drawer />
@@ -104,15 +96,13 @@ export default function Layout() {
   );
 }
 
-/** Page header. With `img` it becomes a full-width photo banner. */
-export function PageHead({ crumb, kick, title, lead, img, pos, children }) {
+export function PageHead({ crumbs = [], title, lead, children }) {
   return (
-    <header className={`banner${img ? "" : " plain"}`}>
-      {img && <Photo src={img} pos={pos} alt="" eager />}
+    <header className="pagehead">
       <div className="wrap">
-        {crumb && <div className="crumb"><Link to="/">Home</Link><span>/</span>{crumb}</div>}
+        {crumbs.length > 0 && <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link>{crumbs.map((c, i) => <span key={i}>/ {c}</span>)}</nav>}
         <div className="row">
-          <div>{kick && <div className="kick" style={{ marginBottom: 14 }}>{kick}</div>}{title && <h1 className="disp">{title}</h1>}{lead && <p className="lead">{lead}</p>}</div>
+          <div><h1 className="t-title">{title}</h1>{lead && <p className="t-lead">{lead}</p>}</div>
           {children}
         </div>
       </div>

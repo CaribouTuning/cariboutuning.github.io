@@ -4,21 +4,31 @@ import Photo from "../components/Photo";
 import { PageHead } from "../components/Layout";
 import NotFound from "./NotFound";
 
+/** Desktop gallery: leading photos at half width so every row is full (e.g. 5 = 2 + 3, 4 = 2 + 2). */
+const halves = (n) => (n % 3 === 1 ? 4 : n % 3 === 2 ? 2 : 0);
+const spec = (b, k) => b.specs.find((s) => s[0] === k)?.[1];
+
 export function Builds() {
   return (
     <>
-      <PageHead crumb="Builds" kick="The cars" title="Builds" lead="Two VQs. A project drift car and a daily. Every mod listed is on the car." />
-      <section className="builds" style={{ paddingTop: 6 }}>
+      <PageHead crumbs={["Builds"]} title="Builds" lead="A project drift car and a daily driver. Every modification listed is on the car." />
+      <section className="section"><div className="wrap">
         {site.builds.map((b) => (
-          <Link key={b.id} to={`/builds/${b.id}`} className="build">
-            <Photo src={b.img} pos={b.pos} alt={b.car} />
-            <span className={`status${b.status === "Daily" ? " ok" : ""}`}><i />{b.role} · {b.status}</span>
-            <div className="big">{b.name}</div>
-            <p>{b.summary}</p>
-            <div className="chips">{b.mods.map(([, v]) => <span key={v} className="chip">{v}</span>)}</div>
-          </Link>
+          <article key={b.id} className="buildrow">
+            <Link to={`/builds/${b.id}`}><Photo src={b.img} pos={b.pos} alt={b.car} /></Link>
+            <div>
+              <span className={`status${b.status === "Daily" ? " ok" : ""}`}>{b.role} · {b.status}</span>
+              <h2 className="t-title">{b.name}</h2>
+              <p className="t-muted">{b.car}</p>
+              <table className="dl"><tbody>
+                <tr><th>Engine</th><td>{spec(b, "Engine")}</td></tr>
+                <tr><th>Modifications</th><td>{b.mods.map((m) => m[1]).join(", ")}</td></tr>
+              </tbody></table>
+              <Link className="more" to={`/builds/${b.id}`}>View build</Link>
+            </div>
+          </article>
         ))}
-      </section>
+      </div></section>
     </>
   );
 }
@@ -27,20 +37,32 @@ export function Build() {
   const { buildId } = useParams();
   const b = site.builds.find((x) => x.id === buildId);
   if (!b) return <NotFound />;
-  const other = site.builds.find((x) => x.id !== b.id);
+  const i = site.builds.indexOf(b);
+  const prev = site.builds[i - 1], next = site.builds[i + 1];
   return (
     <>
-      <PageHead img={b.img} pos={b.pos} crumb={<><Link to="/builds">Builds</Link><span>/</span>{b.name}</>} kick={`${b.role} · ${b.status}`} title={b.name} lead={b.summary} />
-      <section className="sec"><div className="wrap split2">
-        <div><div className="kick plain lab">Spec sheet</div><table className="spec"><tbody>{b.specs.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody></table></div>
-        <div><div className="kick plain lab">Mod list</div><ul className="mods">{b.mods.map(([k, v]) => <li key={k}><div><b>{v}</b><span>{k}</span></div></li>)}</ul>
-          <p className="muted" style={{ fontSize: 15, marginTop: 18 }}>Updated as parts go on. Follow along in the <Link to="/garage-log">Garage Log</Link>.</p></div>
+      <header className="pagehead" style={{ borderBottom: 0, paddingBottom: 0 }}>
+        <div className="wrap">
+          <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/ <Link to="/builds">Builds</Link></span><span>/ {b.name}</span></nav>
+          <span className={`status${b.status === "Daily" ? " ok" : ""}`}>{b.role} · {b.status}</span>
+          <h1 className="t-title" style={{ marginTop: 8 }}>{b.name}</h1>
+          <p className="t-lead" style={{ marginTop: 10 }}>{b.summary}</p>
+          <Photo className="hero-img" src={b.img} pos={b.pos} alt={b.car} eager />
+        </div>
+      </header>
+      <section className="section"><div className="wrap cols2">
+        <div><h2 className="t-h2">Specifications</h2><table className="dl"><tbody>{b.specs.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody></table></div>
+        <div><h2 className="t-h2">Modifications</h2><table className="dl"><tbody>{b.mods.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody></table>
+          <p className="t-small" style={{ marginTop: 16 }}>Updated as parts go on. Installs are documented in the <Link className="link" to="/garage-log">Garage Log</Link>.</p></div>
       </div></section>
-      <section className="wrap" style={{ paddingBottom: 60 }}>
-        <div className="kick" style={{ marginBottom: 18 }}>Gallery</div>
-        <div className="gallery">{b.gallery.map((g, i) => <Photo key={i} src={g.src} pos={g.pos} alt={`${b.name} — ${g.label}`} caption={g.label} />)}</div>
-        {other && <div className="row" style={{ marginTop: 40 }}><Link className="btn arr" to={`/builds/${other.id}`}>Next build: {other.name}</Link></div>}
-      </section>
+      <section className="section"><div className="wrap">
+        <h2 className="t-h2" style={{ marginBottom: 20 }}>Photos</h2>
+        <div className={`gallery${b.gallery.length % 2 ? " odd" : ""}`}>{b.gallery.map((g, k) => <Photo key={k} className={k < halves(b.gallery.length) ? "half" : ""} src={g.src} pos={g.pos} alt={`${b.name}: ${g.label}`} />)}</div>
+        <div className="pager" style={{ marginTop: 48 }}>
+          {prev ? <Link className="more" to={`/builds/${prev.id}`} style={{ flexDirection: "row-reverse" }}>Previous: {prev.name}</Link> : <span />}
+          {next ? <Link className="more" to={`/builds/${next.id}`}>Next: {next.name}</Link> : <Link className="more" to="/builds">All builds</Link>}
+        </div>
+      </div></section>
     </>
   );
 }

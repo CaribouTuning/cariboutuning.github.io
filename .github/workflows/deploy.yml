@@ -34,3 +34,7 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Notify search engines (IndexNow)
+        if: github.event_name != 'schedule'
+        run: sleep 20 && node scripts/indexnow.mjs
+        continue-on-error: true
