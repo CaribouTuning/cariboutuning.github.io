@@ -1,22 +1,27 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { cart, useCart, money } from "../cart";
 import { site } from "../config";
 import Photo from "./Photo";
 import Join from "./Join";
-import { Tag } from "./Brand";
+import { Eyebrow } from "./Brand";
 import { ARTICLES } from "../journal";
 
 export const NAV = [
   ["/consulting", "Consulting", "Tuning and performance advice, one on one"],
-  ["/shop", "Shop", "Drop 001, the Caribou rope hat"],
   ["/builds", "Builds", "The 350Z project and the G37 daily"],
-  ["/garage-log", "Garage Log", "Every video, newest first"],
   ["/ecu-lab", "ECU Lab", "Free engine-tuning simulator"],
+  ["/garage-log", "Garage Log", "Every video, newest first"],
+  ["/shop", "Shop", "Drop 001, the Caribou rope hat"],
   ["/meets", "Meets", "Where to find the cars"],
   ["/story", "Story", "Why Caribou, and the mission"],
 ].map((n) => (n[0] === "/meets" && ARTICLES.length > 0 ? ["/journal", "Journal", "Articles on tuning and the cars"] : n));
 // Once the first article is published, Journal takes Meets' place in the menus (Meets stays in the footer).
+
+/* Pages that open on a full-bleed dark image or a dark section: the header sits over them, transparent, until you scroll. */
+const OVER = /^\/(?:|story|consulting|builds(?:\/[^/]+)?|garage-log(?:\/[^/]+)?|ecu-lab)\/?$/;
+/* ...except where the top of the page is half bright photo: there the header stays solid so the links stay readable. */
+const SOLID = /^\/consulting\/?$/;
 
 function Drawer() {
   const { lines, open } = useCart();
@@ -28,10 +33,10 @@ function Drawer() {
     <>
       <div className={`scrim${open ? " on" : ""}`} onClick={cart.close} />
       <aside className={`drawer${open ? " on" : ""}`} aria-hidden={!open} aria-label="Cart">
-        <header><span className="t-h3">Cart</span><button className="close" onClick={cart.close}>Close</button></header>
+        <header><span className="d-title">Your cart</span><button className="close" onClick={cart.close}>Close</button></header>
         <div className="items">
           {lines.length === 0 ? (
-            <div style={{ padding: "32px 0" }}><p className="t-muted">Your cart is empty.</p><p style={{ marginTop: 16 }}><Link className="more" to="/shop" onClick={cart.close}>Go to the shop</Link></p></div>
+            <div style={{ padding: "32px 0" }}><p className="t-muted">Your cart is empty.</p><p style={{ marginTop: 20 }}><Link className="arrow" to="/shop" onClick={cart.close}>Go to the shop</Link></p></div>
           ) : lines.map((l, i) => {
             const p = cart.product(l.id);
             return (
@@ -55,7 +60,7 @@ function Drawer() {
             <div className="sum"><span>Subtotal</span><span>{money(sub)}</span></div>
             <div className="sum"><span>Shipping and tax</span><span>Calculated at checkout</span></div>
             <div className="sum total"><span>Total</span><span>{money(sub)}</span></div>
-            <a className="btn primary full" href={first.checkoutUrl} target="_blank" rel="noopener">Check out</a>
+            <a className="btn full" href={first.checkoutUrl} target="_blank" rel="noopener">Check out</a>
             <p className="note">Checkout opens our maker's secure order page (Stitch Monkeys, San Antonio). Choose the same quantity there to complete your order.</p>
           </footer>
         )}
@@ -64,52 +69,89 @@ function Drawer() {
   );
 }
 
+/** Fades sections in as they scroll into view. Content is fully visible without JavaScript. */
+function useReveal(pathname) {
+  useEffect(() => {
+    // Uses data attributes rather than classes so React re-renders never undo them. Only watched
+    // elements are hidden, so anything that mounts later (e.g. after videos load) is simply visible.
+    const show = (e) => e.setAttribute("data-in", "");
+    const els = [...document.querySelectorAll("[data-reveal]:not([data-in])")];
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach(show); return; }
+    els.forEach((e) => { if (e.getBoundingClientRect().top < innerHeight) show(e); }); // already on screen: no fade
+    document.documentElement.classList.add("reveal-on");
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((e) => { if (!e.hasAttribute("data-in")) { e.setAttribute("data-watch", ""); io.observe(e); } });
+    return () => io.disconnect();
+  }, [pathname]);
+}
+
 export default function Layout() {
   const { pathname } = useLocation();
   useCart();
   const { count } = cart.totals();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const [scrolled, setScrolled] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const over = OVER.test(pathname);
+  useEffect(() => { window.scrollTo(0, 0); setMenu(false); }, [pathname]);
+  useEffect(() => {
+    const f = () => setScrolled(window.scrollY > 24);
+    f(); window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
+  useEffect(() => { document.body.style.overflow = menu ? "hidden" : ""; }, [menu]);
+  useReveal(pathname);
+  const cls = ["head", over ? "on-dark" : "on-light", over && !scrolled && !menu && !SOLID.test(pathname) ? "clear" : "", menu ? "menu-open" : ""].filter(Boolean).join(" ");
   return (
     <>
-      <header className="head">
-        <div className="wrap bar">
-          <Link to="/" className="mark" aria-label="Caribou Tuning, home"><img src="/crest.svg" alt="" width="48" height="51" /><span>TUNING</span></Link>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className={cls}>
+        <div className="bar">
+          <Link to="/" className="mark" aria-label="Caribou Tuning, home"><img src="/crest.svg" alt="" width="40" height="43" /><span>Caribou <em>Tuning</em></span></Link>
           <nav className="nav" aria-label="Main">{NAV.map(([to, name]) => <NavLink key={to} to={to}>{name}</NavLink>)}</nav>
-          <button className="cartbtn" onClick={cart.open}>Cart{count > 0 ? <> (<b>{count}</b>)</> : ""}</button>
+          <div className="head-r">
+            <button className="cartbtn" onClick={cart.open}>Cart{count > 0 && <span className="count">{count}</span>}</button>
+            <button className="menubtn" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>{menu ? "Close" : "Menu"}</button>
+          </div>
         </div>
-        <nav className="subnav" aria-label="Sections">{NAV.map(([to, name]) => <NavLink key={to} to={to}>{name}</NavLink>)}</nav>
       </header>
-      <main><Outlet /></main>
+      <div id="menu" className={`menu${menu ? " on" : ""}`} aria-hidden={!menu}>
+        <nav aria-label="Menu">{NAV.map(([to, name], i) => <NavLink key={to} to={to} tabIndex={menu ? 0 : -1}><span>{String(i + 1).padStart(2, "0")}</span>{name}</NavLink>)}</nav>
+        <div className="menu-foot">
+          {site.socials.filter((s) => s.url.startsWith("http")).map((s) => <a key={s.name} href={s.url} target="_blank" rel="noopener" tabIndex={menu ? 0 : -1}>{s.name}</a>)}
+          <a href={`mailto:${site.email}`} tabIndex={menu ? 0 : -1}>{site.email}</a>
+        </div>
+      </div>
+      <main id="main" className={over ? "" : "pad"}><Outlet /></main>
       <footer className="foot">
-        <div className="wrap">
-          <div className="cols">
-            <div className="foot-brand">
-              <img src="/crest.svg" alt="Caribou Tuning" width="88" height="94" loading="lazy" />
-              <h4>Newsletter</h4>
-              <p className="t-small" style={{ maxWidth: 380 }}>New drops, build updates and meet dates. A few emails a month at most.</p>
-              <Join source="footer" />
-            </div>
-            <div><h4>Site</h4><ul><li><Link to="/">Home</Link></li>{NAV.slice(0, 3).map(([to, n]) => <li key={to}><Link to={to}>{n}</Link></li>)}</ul></div>
-            <div><h4>More</h4><ul>{NAV.slice(3).map(([to, n]) => <li key={to}><Link to={to}>{n}</Link></li>)}{!NAV.some((n) => n[0] === "/meets") && <li><Link to="/meets">Meets</Link></li>}</ul></div>
+        <div className="wrap foot-top">
+          <div className="foot-news">
+            <Eyebrow>Newsletter</Eyebrow>
+            <h2 className="t-serif">New drops, build updates and meet dates.</h2>
+            <p className="t-muted-d">A few emails a month at most.</p>
+            <Join source="footer" />
+          </div>
+          <div className="foot-links">
+            <div><h4>Caribou</h4><ul><li><Link to="/">Home</Link></li>{NAV.map(([to, n]) => <li key={to}><Link to={to}>{n}</Link></li>)}{!NAV.some((n) => n[0] === "/meets") && <li><Link to="/meets">Meets</Link></li>}</ul></div>
             <div><h4>Follow</h4><ul>{site.socials.map((s) => <li key={s.name}><a href={s.url} target={s.url.startsWith("mailto") ? undefined : "_blank"} rel="noopener">{s.name}</a></li>)}</ul></div>
           </div>
-          <p className="wordmark" aria-hidden="true">CARIBOU</p>
-          <div className="legal"><span>© {new Date().getFullYear()} Caribou Tuning · {site.location} · {site.brand.tagline.join(" ")}</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
         </div>
+        <div className="foot-mark" aria-hidden="true"><span>CARIBOU</span></div>
+        <div className="wrap legal"><span>© {new Date().getFullYear()} Caribou Tuning · {site.location}</span><span>{site.brand.tagline.join(" ")}</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
       </footer>
       <Drawer />
     </>
   );
 }
 
+/** Standard page opening for the lighter pages: breadcrumb, a large serif title and a lead. */
 export function PageHead({ crumbs = [], tag, title, lead, children }) {
   return (
     <header className="pagehead">
       <div className="wrap">
-        {crumbs.length > 0 && <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link>{crumbs.map((c, i) => <span key={i}>/ {c}</span>)}</nav>}
-        <div className="row">
-          <div>{tag && <Tag>{tag}</Tag>}<h1 className="t-display">{title}</h1>{lead && <p className="t-lead">{lead}</p>}</div>
-          {children}
+        {crumbs.length > 0 && <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link>{crumbs.map((c, i) => <span key={i}>{c}</span>)}</nav>}
+        <div className="ph-row">
+          <div>{tag && <Eyebrow>{tag}</Eyebrow>}<h1 className="t-hero">{title}</h1>{lead && <p className="t-lead">{lead}</p>}</div>
+          {children && <div className="ph-side">{children}</div>}
         </div>
       </div>
     </header>

@@ -1,35 +1,39 @@
 import { Link, useParams } from "react-router-dom";
-import { site } from "../config";
+import { PHOTOS, site } from "../config";
 import Photo from "../components/Photo";
-import { PageHead } from "../components/Layout";
 import NotFound from "./NotFound";
-import { Tag } from "../components/Brand";
+import { Eyebrow, Plate, No } from "../components/Brand";
 
-/** Desktop gallery: leading photos at half width so every row is full (e.g. 5 = 2 + 3, 4 = 2 + 2). */
-const halves = (n) => (n % 3 === 1 ? 4 : n % 3 === 2 ? 2 : 0);
 const spec = (b, k) => b.specs.find((s) => s[0] === k)?.[1];
+/* Wide, full-screen crops for the build openers. */
+const COVER = { "350z": [PHOTOS.zField, "50% 68%"], g37: [PHOTOS.g37Wall, "50% 64%"] };
 
 export function Builds() {
   return (
     <>
-      <PageHead crumbs={["Builds"]} tag="The cars" title="Builds" lead="A project drift car and a daily driver. Every modification listed is on the car." />
-      <section className="section"><div className="wrap">
-        {site.builds.map((b) => (
-          <article key={b.id} className="buildrow">
-            <Link to={`/builds/${b.id}`}><Photo src={b.img} pos={b.pos} alt={b.car} /></Link>
-            <div>
-              <span className={`status${b.status === "On the road" ? " ok" : ""}`}>{b.role} · {b.status}</span>
-              <h2 className="t-title">{b.name}</h2>
-              <p className="t-muted">{b.car}</p>
-              <table className="dl"><tbody>
-                <tr><th>Engine</th><td>{spec(b, "Engine")}</td></tr>
-                <tr><th>Modifications</th><td>{b.modsLine}</td></tr>
-              </tbody></table>
-              <Link className="more" to={`/builds/${b.id}`}>View build</Link>
+      <h1 className="sr">Builds: the Caribou Tuning 350Z and G37</h1>
+      {site.builds.map((b, i) => {
+        const [src, pos] = COVER[b.id] || [b.img, b.pos];
+        return (
+          <section key={b.id} className={`hero ${i ? "tall" : ""}`}>
+            <Photo className="hero-ph" src={src} pos={pos} alt={`${b.car}, ${b.role.toLowerCase()}`} eager={i === 0} sizes="100vw" />
+            <div className="hero-in">
+              {i === 0 && <div className="hero-top wrap"><nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>Builds</span></nav></div>}
+              <div className="hero-bot wrap build-open">
+                <div>
+                  <No n={i + 1} />
+                  <h2 className="build-name">{b.name}</h2>
+                  <p className="t-lead">{b.summary}</p>
+                </div>
+                <div className="build-side">
+                  <Plate rows={[["Car", b.car], ["Engine", spec(b, "Engine")], ["Role", b.role], ["Status", b.status]]} />
+                  <Link className="btn light" to={`/builds/${b.id}`}>View the build</Link>
+                </div>
+              </div>
             </div>
-          </article>
-        ))}
-      </div></section>
+          </section>
+        );
+      })}
     </>
   );
 }
@@ -39,31 +43,44 @@ export function Build() {
   const b = site.builds.find((x) => x.id === buildId);
   if (!b) return <NotFound />;
   const i = site.builds.indexOf(b);
-  const prev = site.builds[i - 1], next = site.builds[i + 1];
+  const next = site.builds[(i + 1) % site.builds.length];
+  const [src, pos] = COVER[b.id] || [b.img, b.pos];
   return (
     <>
-      <header className="pagehead" style={{ borderBottom: 0, paddingBottom: 0 }}>
-        <div className="wrap">
-          <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/ <Link to="/builds">Builds</Link></span><span>/ {b.name}</span></nav>
-          <span className={`status${b.status === "On the road" ? " ok" : ""}`}>{b.role} · {b.status}</span>
-          <h1 className="t-title" style={{ marginTop: 8 }}>{b.name}</h1>
-          <p className="t-lead" style={{ marginTop: 10 }}>{b.summary}</p>
-          <Photo className="hero-img" src={b.img} pos={b.pos} alt={b.car} eager />
+      <section className="hero">
+        <Photo className="hero-ph" src={src} pos={pos} alt={b.car} eager sizes="100vw" />
+        <div className="hero-in">
+          <div className="hero-top wrap"><nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span><Link to="/builds">Builds</Link></span><span>{b.name}</span></nav></div>
+          <div className="hero-bot wrap build-open">
+            <div><No n={i + 1} /><h1 className="build-name">{b.name}</h1><p className="t-lead">{b.car} · {b.role}</p></div>
+          </div>
         </div>
-      </header>
-      <section className="section"><div className="wrap cols2">
-        <div><Tag n="01">Specifications</Tag><table className="dl"><tbody>{b.specs.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody></table></div>
-        <div><Tag n="02">Modifications</Tag><table className="dl"><tbody>{b.mods.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody></table>
-          <p className="t-small" style={{ marginTop: 16 }}>Updated as parts go on. Installs are documented in the <Link className="link" to="/garage-log">Garage Log</Link>.</p></div>
-      </div></section>
-      <section className="section"><div className="wrap">
-        <Tag n="03">Photos</Tag>
-        <div className={`gallery${b.gallery.length % 2 ? " odd" : ""}`}>{b.gallery.map((g, k) => <Photo key={k} className={k < halves(b.gallery.length) ? "half" : ""} src={g.src} pos={g.pos} alt={`${b.name}: ${g.label}`} />)}</div>
-        <div className="pager" style={{ marginTop: 48 }}>
-          {prev ? <Link className="more" to={`/builds/${prev.id}`} style={{ flexDirection: "row-reverse" }}>Previous: {prev.name}</Link> : <span />}
-          {next ? <Link className="more" to={`/builds/${next.id}`}>Next: {next.name}</Link> : <Link className="more" to="/builds">All builds</Link>}
+      </section>
+
+      <section className="sec cream"><div className="wrap sheet" data-reveal>
+        <div className="sheet-l">
+          <p className="t-serif sheet-sum">{b.summary}</p>
+          <p className="t-body">Updated as parts go on. Installs are documented in the <Link className="link" to="/garage-log">Garage Log</Link>.</p>
+        </div>
+        <div className="sheet-r">
+          <div><Eyebrow>Specifications</Eyebrow><Plate rows={b.specs} /></div>
+          <div><Eyebrow>Modifications</Eyebrow><Plate rows={b.mods} /></div>
         </div>
       </div></section>
+
+      <section className="sec dark"><div className="wrap">
+        <div className="sec-head" data-reveal><Eyebrow>Photos</Eyebrow></div>
+        <div className={`mosaic n${b.gallery.length}`}>{b.gallery.map((g, k) => (
+          <figure key={k} className="m-item zoom" data-reveal><Photo src={g.src} pos={g.pos} alt={`${b.name}: ${g.label}`} sizes="(max-width: 860px) 100vw, 50vw" /><figcaption>{g.label}</figcaption></figure>
+        ))}</div>
+      </div></section>
+
+      {next && next.id !== b.id && (
+        <Link to={`/builds/${next.id}`} className="next-build">
+          <Photo src={(COVER[next.id] || [next.img])[0]} pos={(COVER[next.id] || [, next.pos])[1]} alt="" sizes="100vw" />
+          <span className="wrap nb-in"><span className="eyebrow">Next build</span><span className="build-name sm">{next.name}</span></span>
+        </Link>
+      )}
     </>
   );
 }

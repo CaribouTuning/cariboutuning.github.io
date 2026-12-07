@@ -1,20 +1,12 @@
 import { Link } from "react-router-dom";
 import { PHOTOS, site } from "../config";
 import { cart, money } from "../cart";
-import Photo from "../components/Photo";
-import { Tag, StoryChapter, Principles } from "../components/Brand";
+import Photo, { bigThumb } from "../components/Photo";
+import { Eyebrow, Plate, No } from "../components/Brand";
 import { useVideos, fmt } from "./GarageLog";
 import { consultMail } from "./Other";
 
-const CONTENTS = [
-  ["story", "01", "Why Caribou", ""],
-  ["principles", "02", "Principles", ""],
-  ["ecu-lab", "03", "ECU Lab", "Free tuning simulator"],
-  ["consulting", "04", "Consulting", "Before you spend"],
-  ["builds", "05", "Builds", "350Z and G37"],
-  ["garage-log", "06", "Garage Log", "Latest videos"],
-  ["apparel", "07", "Apparel", "Drop 001"],
-];
+const spec = (b, k) => b.specs.find((s) => s[0] === k)?.[1];
 
 export default function Home() {
   const hat = site.products[0];
@@ -24,108 +16,137 @@ export default function Home() {
   const [z, g] = site.builds;
   return (
     <>
-      {/* The cover: photo with masthead, then the mission beside it (below it on phones). */}
-      <section className="cover-sec">
-        <div className="wrap cover-grid">
-          <Link to={`/builds/${z.id}`} className="cover" aria-label="The 350Z project">
-            <Photo src={PHOTOS.zField} pos="50% 62%" alt="The Caribou 350Z, mismatched panels and all, on a dirt lot in Texas" eager sizes="(max-width: 860px) 100vw, 40vw" />
-            <div className="cover-top">
-              <span className="cover-mast">CARIBOU</span>
+      {/* 1. Opening: the car, full screen, under the masthead. */}
+      <section className="hero">
+        <Photo className="hero-ph" src={PHOTOS.hero} pos="40% 64%" alt="The Caribou 350Z at dusk" eager sizes="100vw" />
+        <div className="hero-in">
+          <div className="hero-top wrap">
+            <p className="hero-kick">Nissan VQ tuning and performance consulting<br />San Antonio, Texas</p>
+          </div>
+          <div className="hero-bot wrap">
+            <p className="hero-tag t-serif"><i>{B.tagline[0]}</i> {B.tagline[1]}</p>
+            <div className="hero-cta"><Link className="btn light" to="/consulting">Book a consultation</Link><Link className="arrow light" to="/builds/350z">See the 350Z</Link></div>
+          </div>
+          <h1 className="hero-mast"><span className="sr">Caribou Tuning</span><span aria-hidden="true">CARIBOU</span></h1>
+        </div>
+      </section>
+
+      {/* 2. The mission, given the whole width and room to breathe. */}
+      <section className="sec cream mission" data-reveal>
+        <div className="wrap">
+          <Eyebrow>Our mission</Eyebrow>
+          <p className="mission-line t-serif">{B.missionHead} <i>{B.missionTail}</i></p>
+          <div className="mission-foot">
+            <p className="t-body">{B.intro}</p>
+            <Link className="arrow" to="/story">Read the story</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. The cars: dark, cinematic, asymmetric. */}
+      <section className="sec dark cars" id="builds">
+        <div className="wrap">
+          <div className="sec-head" data-reveal><Eyebrow>The cars</Eyebrow><h2 className="t-display">Two VQs. <i>One garage.</i></h2></div>
+          <article className="car car-a" data-reveal>
+            <Link to={`/builds/${z.id}`} className="car-ph zoom"><Photo src={PHOTOS.zField} pos="50% 70%" alt={`${z.car}, ${z.role.toLowerCase()}`} sizes="(max-width: 860px) 100vw, 58vw" /></Link>
+            <div className="car-tx">
+              <No n={1} />
+              <h3 className="t-display">{z.name}</h3>
+              <p className="t-body">{z.summary}</p>
+              <Plate rows={[["Car", z.car], ["Engine", spec(z, "Engine")], ["Status", z.status]]} />
+              <Link className="arrow light" to={`/builds/${z.id}`}>The full build</Link>
             </div>
-            <span className="cover-sub">{B.tagline.join(" ")}</span>
-            <span className="cover-line"><b>The 350Z project</b><b>as it sits</b></span>
-            <img className="cover-crest" src="/crest.svg" alt="" width="64" height="68" />
-          </Link>
-          <div className="cover-copy">
-            <Tag>Our mission</Tag>
-            <h1 className="t-display xl">{B.missionHead}</h1>
-            <p className="hero-tail">{B.missionTail}</p>
-            <p className="hero-intro">{B.intro}</p>
-            <div className="actions"><Link className="btn primary" to="/story">Read the story</Link><Link className="btn" to="/ecu-lab">Try ECU Lab, free</Link></div>
+          </article>
+          <article className="car car-b" data-reveal>
+            <Link to={`/builds/${g.id}`} className="car-ph zoom"><Photo src={g.img} pos="50% 66%" alt={`${g.car}, ${g.role.toLowerCase()}`} sizes="(max-width: 860px) 100vw, 46vw" /></Link>
+            <div className="car-tx">
+              <No n={2} />
+              <h3 className="t-display">{g.name}</h3>
+              <p className="t-body">{g.summary}</p>
+              <Plate rows={[["Car", g.car], ["Engine", spec(g, "Engine")], ["Status", g.status]]} />
+              <Link className="arrow light" to={`/builds/${g.id}`}>The full build</Link>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* 4. Full-bleed band with the line that sums up who this is for. */}
+      <section className="band">
+        <Photo src={PHOTOS.zWalk} pos="50% 74%" alt="Matthew walking past the 350Z on a dirt lot" sizes="100vw" />
+        <div className="band-in wrap" data-reveal><p className="t-serif band-q">{B.oneOfUs}</p></div>
+      </section>
+
+      {/* 5. Consulting: what's on offer, as big numbered rows. */}
+      <section className="sec cream consult" id="consulting">
+        <div className="wrap consult-grid">
+          <div className="consult-l" data-reveal>
+            <Eyebrow>Consulting</Eyebrow>
+            <h2 className="t-display">Talk it through <i>before you spend the money.</i></h2>
+            <p className="t-body">One-on-one tuning and performance advice from the person who builds and tunes the cars on this site.</p>
+            <div className="actions"><a className="btn" href={consultMail}>Ask about a consultation</a><Link className="arrow" to="/consulting">How it works</Link></div>
           </div>
+          <ol className="rows" data-reveal>{site.services.map(([n, d], i) => (
+            <li key={n}><span className="row-n">{String(i + 1).padStart(2, "0")}</span><div><h3 className="t-h3">{n}</h3><p className="t-body">{d}</p></div></li>
+          ))}</ol>
         </div>
       </section>
 
-      <nav className="contents" aria-label="On this page">
-        <div className="wrap">
-          <p className="contents-h">In this issue</p>
-          <ol>{CONTENTS.map(([id, n, t, d]) => <li key={id}><a href={`#${id}`}><span className="pg">{n}</span><b>{t}</b></a></li>)}</ol>
-        </div>
-      </nav>
-
-      <StoryChapter n="01" />
-      <Principles n="02" />
-
-      {/* ECU Lab: the mission in software form. Screenshot bleeds off the left edge. */}
-      <section className="chapter dark2 bleed-l" id="ecu-lab">
-        <div className="bleed-media"><Photo src={PHOTOS.ecuLab} pos="0% 0%" alt="ECU Lab's fuel table editor" sizes="(max-width: 860px) 100vw, 55vw" /></div>
-        <div className="bleed-copy">
-          <Tag n="03">ECU Lab</Tag>
-          <h2 className="t-display">See what a tune actually does.</h2>
-          <p className="t-lead">ECU Lab is a free engine-management simulator that runs in your browser. Adjust the fuel, spark, VE and boost tables on a VQ35DE, make a pull on the dyno and see the result. No account and nothing to install.</p>
-          <div className="actions"><Link className="btn primary" to="/ecu-lab">Open ECU Lab</Link></div>
-        </div>
-      </section>
-
-      <section className="chapter" id="consulting">
-        <div className="wrap split">
-          <div>
-            <Tag n="04">Consulting</Tag>
-            <h2 className="t-display">Talk it through before you spend the money.</h2>
-            <p className="t-lead">One-on-one tuning and performance advice from the person who builds and tunes the cars on this site.</p>
-            <div className="actions"><a className="btn primary" href={consultMail}>Ask about a consultation</a><Link className="more" to="/consulting">How it works</Link></div>
+      {/* 6. ECU Lab: the one red section on the page. */}
+      <section className="sec red lab" id="ecu-lab">
+        <div className="wrap lab-grid">
+          <div className="lab-tx" data-reveal>
+            <p className="lab-mark">ECU&nbsp;Lab</p>
+            <h2 className="t-display">See what a tune <i>actually does.</i></h2>
+            <p className="t-body">A free engine-management simulator that runs in your browser. Adjust the fuel, spark, VE and boost tables on a VQ35DE, make a pull on the dyno and see the result. No account and nothing to install.</p>
+            <div className="actions"><Link className="btn light" to="/ecu-lab">Open ECU Lab</Link><span className="lab-note">Free · Runs in the browser</span></div>
           </div>
-          <ol className="svc">{site.services.map(([n, d], i) => <li key={n}><span className="num">{String(i + 1).padStart(2, "0")}</span><div><h3 className="t-h3">{n}</h3><p className="t-muted">{d}</p></div></li>)}</ol>
+          <Link to="/ecu-lab" className="lab-ph zoom" data-reveal><Photo src={PHOTOS.ecuLab} pos="0% 0%" alt="ECU Lab's fuel table editor" sizes="(max-width: 860px) 100vw, 60vw" /></Link>
         </div>
       </section>
 
-      {/* Builds: unequal pair, the project car leads. */}
-      <section className="chapter" id="builds">
-        <div className="wrap">
-          <div className="chapter-head"><Tag n="05">Builds</Tag><Link className="more" to="/builds">All builds</Link></div>
-          <div className="duo">
-            <Link to={`/builds/${z.id}`} className="duo-a">
-              <Photo src={PHOTOS.hero} pos="50% 62%" alt={z.car} sizes="(max-width: 860px) 100vw, 66vw" />
-              <div className="cap"><span className="t-h2">{z.name}</span><span className="t-small">{z.role} · {z.car}</span></div>
-              <p className="sum-z">{z.summary}</p>
-            </Link>
-            <Link to={`/builds/${g.id}`} className="duo-b">
-              <Photo src={g.img} pos={g.pos} alt={g.car} sizes="(max-width: 860px) 100vw, 33vw" />
-              <div className="cap"><span className="t-h2">{g.name}</span><span className="t-small">{g.role} · {g.car}</span></div>
-            </Link>
-          </div>
-        </div>
-      </section>
-
+      {/* 7. Garage Log: one big feature and a strip of recent episodes. */}
       {vids.length > 0 && (
-        <section className="chapter" id="garage-log">
+        <section className="sec dark log" id="garage-log">
           <div className="wrap">
-            <div className="chapter-head"><Tag n="06">Garage Log</Tag><Link className="more" to="/garage-log">All videos</Link></div>
-            <div className="log">
-              <Link to={`/garage-log/${vids[0].id}`} className="log-lead">
-                <Photo src={vids[0].thumb} alt="" />
-                <span className="t-small">Latest · {fmt(vids[0].published)}</span>
-                <span className="t-h2">{vids[0].title}</span>
-              </Link>
-              <ol className="log-list">
-                {vids.slice(1, 5).map((v) => (
-                  <li key={v.id}><Link to={`/garage-log/${v.id}`}><Photo src={v.thumb} alt="" /><span><span className="name">{v.title}</span><span className="t-small">{fmt(v.published)}</span></span></Link></li>
-                ))}
-              </ol>
-            </div>
+            <div className="sec-head row" data-reveal><div><Eyebrow>Garage Log</Eyebrow><h2 className="t-display">Every install, <i>on camera.</i></h2></div><Link className="arrow light" to="/garage-log">All videos</Link></div>
+            <Link to={`/garage-log/${vids[0].id}`} className="log-feat zoom" data-reveal>
+              <span className="log-media"><Photo src={bigThumb(vids[0].thumb)} fallback={vids[0].thumb} alt="" sizes="(max-width: 860px) 100vw, 1200px" /><span className="log-play" aria-hidden="true" /></span>
+              <span className="log-cap"><span className="t-small-d">Latest · {fmt(vids[0].published)}</span><span className="log-title">{vids[0].title}</span></span>
+            </Link>
+            <ol className="strip" data-reveal>
+              {vids.slice(1, 5).map((v) => (
+                <li key={v.id}><Link to={`/garage-log/${v.id}`} className="zoom"><Photo src={v.thumb} alt="" sizes="(max-width: 860px) 70vw, 300px" /><span className="strip-t">{v.title}</span><span className="t-small-d">{fmt(v.published)}</span></Link></li>
+              ))}
+            </ol>
           </div>
         </section>
       )}
 
-      <section className="chapter tint" id="apparel">
-        <div className="wrap goods">
-          <Link to={`/shop/${hat.id}`} className="goods-ph"><Photo src={hat.images[0].src} contain alt={hat.name} sizes="(max-width: 860px) 100vw, 40vw" /></Link>
+      {/* 8. Why Caribou: heritage, told short, with the crest. */}
+      <section className="sec cream heritage">
+        <div className="wrap heritage-grid" data-reveal>
+          <img className="heritage-crest" src="/crest.svg" alt="The Caribou crest: a caribou skeleton and a C-7A on approach" width="320" height="340" loading="lazy" />
           <div>
-            <Tag n="07">Apparel · {hat.tag}</Tag>
+            <Eyebrow>Why “Caribou”</Eyebrow>
+            <h2 className="t-display">{B.nameTitle}</h2>
+            <p className="t-body lg">{B.nameStory[0]}</p>
+            <Plate rows={B.plane} className="inline" />
+            <Link className="arrow" to="/story">The rest of the story</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Apparel: product presented big on white. */}
+      <section className="sec bone goods" id="apparel">
+        <div className="wrap goods-grid">
+          <Link to={`/shop/${hat.id}`} className="goods-main" data-reveal><Photo src={hat.images[0].src} contain alt={hat.name} sizes="(max-width: 860px) 100vw, 50vw" /></Link>
+          <div className="goods-tx" data-reveal>
+            <Eyebrow>{hat.tag}</Eyebrow>
             <h2 className="t-display">{hat.name}</h2>
-            <p className="price">{money(hat.price)}</p>
-            <p className="t-lead">{hat.blurb}</p>
-            <div className="actions"><button className="btn primary" onClick={() => cart.add(hat.id, opt, 1)}>Add to cart</button><Link className="more" to={`/shop/${hat.id}`}>Details</Link></div>
+            <p className="goods-price">{money(hat.price)}</p>
+            <p className="t-body">{hat.blurb}</p>
+            <div className="actions"><button className="btn" onClick={() => cart.add(hat.id, opt, 1)}>Add to cart</button><Link className="arrow" to={`/shop/${hat.id}`}>Details</Link></div>
+            <Link to={`/shop/${hat.id}`} className="goods-alt zoom"><Photo src={PHOTOS.hatSpoiler} pos="50% 30%" alt="The rope hat on the 350Z's spoiler" sizes="(max-width: 860px) 100vw, 30vw" /></Link>
           </div>
         </div>
       </section>
