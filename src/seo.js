@@ -1,9 +1,11 @@
 /* Search-engine titles, descriptions and structured data for every page. */
 import { site } from "./config";
+import { ARTICLES, ALL_ARTICLES, findArticle } from "./journal";
+export { ARTICLES };
 
 const BRAND = "Caribou Tuning";
 const ORG = {
-  "@type": "Organization", "@id": `${site.url}/#org`, name: BRAND, url: `${site.url}/`,
+  "@type": "Organization", "@id": `${site.url}/#org`, name: BRAND, alternateName: ["Caribou", "CaribouTuning", "Caribou Tuning San Antonio"], url: `${site.url}/`,
   email: site.email, logo: `${site.url}/crest-512.png`, image: `${site.url}/crest-512.png`, description: "Built from the garage. Built for legacy. A one-person Nissan VQ tuning, consulting and apparel brand from San Antonio, Texas, named after the C-7A Caribou.", slogan: "Built from the garage. Built for legacy.",
   areaServed: { "@type": "City", name: "San Antonio, TX" },
   sameAs: site.socials.filter((s) => s.url.startsWith("http")).map((s) => s.url),
@@ -26,6 +28,8 @@ export function metaFor(path, videos = []) {
   if (p === "/meets") return { title: t("Car Meets — San Antonio, TX"), description: "Where to find Caribou Tuning, the cars and the hats at car meets around San Antonio, TX. Dates go up in the Discord first." };
   if (p === "/consulting") return { title: t("Tuning & Performance Consulting — San Antonio, TX"), description: "One-on-one car tuning consultation, performance consultation and advice from Caribou Tuning in San Antonio, TX. Nissan VQ focus: 350Z, G37 and more. Email to ask." };
   if (p === "/story") return { title: t("Our Story and Mission — Built from the garage. Built for legacy."), description: "Why it's called Caribou: named after the C-7A Caribou cargo plane the founder's grandfather flew in Vietnam. The mission, the values and the one-person operation behind the Nissan VQ builds in San Antonio, TX." };
+  if (p === "/journal") return { title: t("Journal — Car Tuning Articles & Research"), description: "Articles from Caribou Tuning on ECU tuning, engine management, Nissan VQ engines and the 350Z and G37 builds. Plain explanations, no gatekeeping.", noindex: ARTICLES.length === 0 };
+  if (seg[0] === "journal" && seg[1]) { const a = findArticle(seg[1]); if (a) return { title: t(a.title), description: a.description, noindex: a.draft, article: a }; }
   if (p === "/thanks") return { title: t("Thanks for joining"), description: "You're on the Caribou Tuning list.", noindex: true };
   return { title: t("Page not found"), description: "That page doesn't exist.", noindex: true };
 }
@@ -45,6 +49,10 @@ export function schemaFor(path, videos = []) {
     const v = videos.find((q) => q.id === seg[1]);
     if (v) out.push({ "@type": "VideoObject", name: v.short ? "Garage Log short" : v.title, description: v.short ? "A short from the Caribou Tuning Garage Log." : `"${v.title}" from the Caribou Tuning Garage Log.`, thumbnailUrl: v.thumb, uploadDate: v.published, embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, contentUrl: `https://www.youtube.com/watch?v=${v.id}`, publisher: { "@id": `${site.url}/#org` } });
   }
+  if (seg[0] === "journal" && seg[1]) {
+    const a = findArticle(seg[1]);
+    if (a) out.push({ "@type": "BlogPosting", headline: a.title, description: a.description, datePublished: a.date, dateModified: a.date, url, mainEntityOfPage: url, articleSection: a.category, image: a.image ? site.url + a.image : `${site.url}/crest-512.png`, author: { "@type": "Person", name: "Matthew Pease", url: `${site.url}/story/` }, publisher: { "@id": `${site.url}/#org` } });
+  }
   if (p === "/consulting") out.push(...site.services.map(([n, d]) => ({ "@type": "Service", name: n, description: d, serviceType: n, provider: { "@id": `${site.url}/#org` }, areaServed: { "@type": "City", name: "San Antonio, TX" } })));
   if (p === "/ecu-lab") out.push({ "@type": "SoftwareApplication", name: "ECU Lab", applicationCategory: "SimulationApplication", operatingSystem: "Web browser", url: site.ecuLabUrl, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@id": `${site.url}/#org` } });
   if (seg.length > 1) out.push({ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` }, { "@type": "ListItem", position: 2, name: seg[0].replace("-", " ").replace(/\b\w/g, (c) => c.toUpperCase()), item: `${site.url}/${seg[0]}/` }, { "@type": "ListItem", position: 3, name: metaFor(p, videos).title.split(" | ")[0], item: url }] });
@@ -52,5 +60,5 @@ export function schemaFor(path, videos = []) {
 }
 
 export function routesFor(videos = []) {
-  return ["/", "/shop", ...site.products.map((x) => `/shop/${x.id}`), "/builds", ...site.builds.map((b) => `/builds/${b.id}`), "/garage-log", ...videos.map((v) => `/garage-log/${v.id}`), "/ecu-lab", "/meets", "/consulting", "/story", "/thanks"];
+  return ["/", "/shop", ...site.products.map((x) => `/shop/${x.id}`), "/builds", ...site.builds.map((b) => `/builds/${b.id}`), "/garage-log", ...videos.map((v) => `/garage-log/${v.id}`), "/ecu-lab", "/journal", ...ALL_ARTICLES.map((a) => `/journal/${a.slug}`), "/meets", "/consulting", "/story", "/thanks"];
 }

@@ -5,6 +5,7 @@ import { site } from "../config";
 import Photo from "./Photo";
 import Join from "./Join";
 import { Tag } from "./Brand";
+import { ARTICLES } from "../journal";
 
 export const NAV = [
   ["/consulting", "Consulting", "Tuning and performance advice, one on one"],
@@ -14,7 +15,8 @@ export const NAV = [
   ["/ecu-lab", "ECU Lab", "Free engine-tuning simulator"],
   ["/meets", "Meets", "Where to find the cars"],
   ["/story", "Story", "Why Caribou, and the mission"],
-];
+].map((n) => (n[0] === "/meets" && ARTICLES.length > 0 ? ["/journal", "Journal", "Articles on tuning and the cars"] : n));
+// Once the first article is published, Journal takes Meets' place in the menus (Meets stays in the footer).
 
 function Drawer() {
   const { lines, open } = useCart();
@@ -88,7 +90,7 @@ export default function Layout() {
               <Join source="footer" />
             </div>
             <div><h4>Site</h4><ul><li><Link to="/">Home</Link></li>{NAV.slice(0, 3).map(([to, n]) => <li key={to}><Link to={to}>{n}</Link></li>)}</ul></div>
-            <div><h4>More</h4><ul>{NAV.slice(3).map(([to, n]) => <li key={to}><Link to={to}>{n}</Link></li>)}</ul></div>
+            <div><h4>More</h4><ul>{NAV.slice(3).map(([to, n]) => <li key={to}><Link to={to}>{n}</Link></li>)}{!NAV.some((n) => n[0] === "/meets") && <li><Link to="/meets">Meets</Link></li>}</ul></div>
             <div><h4>Follow</h4><ul>{site.socials.map((s) => <li key={s.name}><a href={s.url} target={s.url.startsWith("mailto") ? undefined : "_blank"} rel="noopener">{s.name}</a></li>)}</ul></div>
           </div>
           <p className="wordmark" aria-hidden="true">CARIBOU</p>

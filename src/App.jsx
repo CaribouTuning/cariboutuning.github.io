@@ -5,6 +5,7 @@ import { Shop, Product } from "./pages/Shop";
 import { Builds, Build } from "./pages/Builds";
 import { GarageLog, Episode } from "./pages/GarageLog";
 import { Meets, EcuLab, Story, Consulting, Thanks } from "./pages/Other";
+import { Journal, Article } from "./pages/Journal";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -18,6 +19,8 @@ export default function App() {
         <Route path="builds/:buildId" element={<Build />} />
         <Route path="garage-log" element={<GarageLog />} />
         <Route path="garage-log/:videoId" element={<Episode />} />
+        <Route path="journal" element={<Journal />} />
+        <Route path="journal/:slug" element={<Article />} />
         <Route path="meets" element={<Meets />} />
         <Route path="ecu-lab" element={<EcuLab />} />
         <Route path="consulting" element={<Consulting />} />
