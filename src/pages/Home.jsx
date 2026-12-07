@@ -2,9 +2,19 @@ import { Link } from "react-router-dom";
 import { PHOTOS, site } from "../config";
 import { cart, money } from "../cart";
 import Photo from "../components/Photo";
-import { Tag, Plate, StoryChapter, Principles } from "../components/Brand";
+import { Tag, StoryChapter, Principles } from "../components/Brand";
 import { useVideos, fmt } from "./GarageLog";
 import { consultMail } from "./Other";
+
+const CONTENTS = [
+  ["story", "01", "Why Caribou", ""],
+  ["principles", "02", "How it works", "Three rules"],
+  ["ecu-lab", "03", "ECU Lab", "Free tuning simulator"],
+  ["consulting", "04", "Consulting", "Before you spend"],
+  ["builds", "05", "Builds", "350Z and G37"],
+  ["garage-log", "06", "Garage Log", "Latest videos"],
+  ["apparel", "07", "Apparel", "Drop 001"],
+];
 
 export default function Home() {
   const hat = site.products[0];
@@ -14,27 +24,39 @@ export default function Home() {
   const [z, g] = site.builds;
   return (
     <>
-      {/* Mission first: the photo sits above it on phones and beside it on desktop. */}
-      <section className="hero">
-        <div className="hero-copy">
-          <Tag>Our mission</Tag>
-          <h1 className="t-display xl">{B.missionHead}</h1>
-          <p className="hero-tail">{B.missionTail}</p>
-          <p className="hero-intro">{B.intro}</p>
-          <div className="actions"><Link className="btn primary" to="/story">Read the story</Link><Link className="btn" to="/ecu-lab">Try ECU Lab, free</Link></div>
+      {/* The cover: photo with masthead, then the mission beside it (below it on phones). */}
+      <section className="cover-sec">
+        <div className="wrap cover-grid">
+          <Link to={`/builds/${z.id}`} className="cover" aria-label="The 350Z project">
+            <Photo src={PHOTOS.zField} pos="50% 62%" alt="The Caribou 350Z, mismatched panels and all, on a dirt lot in Texas" eager sizes="(max-width: 860px) 100vw, 40vw" />
+            <div className="cover-top">
+              <span className="cover-mast">CARIBOU</span>
+            </div>
+            <span className="cover-sub">{B.tagline.join(" ")}</span>
+            <span className="cover-line"><b>The 350Z project</b><b>as it sits</b></span>
+          </Link>
+          <div className="cover-copy">
+            <Tag>Our mission</Tag>
+            <h1 className="t-display xl">{B.missionHead}</h1>
+            <p className="hero-tail">{B.missionTail}</p>
+            <p className="hero-intro">{B.intro}</p>
+            <div className="actions"><Link className="btn primary" to="/story">Read the story</Link><Link className="btn" to="/ecu-lab">Try ECU Lab, free</Link></div>
+          </div>
         </div>
-        <figure className="hero-ph">
-          <Photo src={PHOTOS.zField} pos="50% 64%" alt="The Caribou 350Z, mismatched panels and all, on a dirt lot in Texas" eager sizes="(max-width: 860px) 100vw, 45vw" />
-          <figcaption>The 350Z project, as it sits.</figcaption>
-        </figure>
-        <Plate className="hero-plate" rows={[["Est.", "In a parking lot"], ["Based", site.location], ["Named for", "C-7A Caribou"], ["Platform", "Nissan VQ"], ["Motto", B.tagline.join(" ")]]} />
       </section>
+
+      <nav className="contents" aria-label="On this page">
+        <div className="wrap">
+          <p className="contents-h">In this issue</p>
+          <ol>{CONTENTS.map(([id, n, t, d]) => <li key={id}><a href={`#${id}`}><span className="pg">{n}</span><b>{t}</b></a></li>)}</ol>
+        </div>
+      </nav>
 
       <StoryChapter n="01" />
       <Principles n="02" />
 
       {/* ECU Lab: the mission in software form. Screenshot bleeds off the left edge. */}
-      <section className="chapter dark2 bleed-l">
+      <section className="chapter dark2 bleed-l" id="ecu-lab">
         <div className="bleed-media"><Photo src={PHOTOS.ecuLab} pos="0% 0%" alt="ECU Lab's fuel table editor" sizes="(max-width: 860px) 100vw, 55vw" /></div>
         <div className="bleed-copy">
           <Tag n="03">ECU Lab</Tag>
@@ -44,7 +66,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="chapter">
+      <section className="chapter" id="consulting">
         <div className="wrap split">
           <div>
             <Tag n="04">Consulting</Tag>
@@ -57,7 +79,7 @@ export default function Home() {
       </section>
 
       {/* Builds: unequal pair, the project car leads. */}
-      <section className="chapter">
+      <section className="chapter" id="builds">
         <div className="wrap">
           <div className="chapter-head"><Tag n="05">Builds</Tag><Link className="more" to="/builds">All builds</Link></div>
           <div className="duo">
@@ -75,7 +97,7 @@ export default function Home() {
       </section>
 
       {vids && vids.length > 0 && (
-        <section className="chapter">
+        <section className="chapter" id="garage-log">
           <div className="wrap">
             <div className="chapter-head"><Tag n="06">Garage Log</Tag><Link className="more" to="/garage-log">All videos</Link></div>
             <div className="log">
@@ -94,7 +116,7 @@ export default function Home() {
         </section>
       )}
 
-      <section className="chapter paper">
+      <section className="chapter tint" id="apparel">
         <div className="wrap goods">
           <Link to={`/shop/${hat.id}`} className="goods-ph"><Photo src={hat.images[0].src} contain alt={hat.name} sizes="(max-width: 860px) 100vw, 40vw" /></Link>
           <div>

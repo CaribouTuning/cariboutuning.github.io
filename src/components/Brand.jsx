@@ -2,7 +2,7 @@ import { site } from "../config";
 
 /** Section marker: a short red tag (the "remove before flight" streamer) plus a chapter number and name. */
 export function Tag({ n, children, className = "" }) {
-  return <p className={`tag ${className}`}>{n && <span className="n">{n}</span>}{children}</p>;
+  return <p className={`tag ${className}`}>{n && <span className="n">{n}</span>}<span className="l">{children}</span></p>;
 }
 
 /** A small engraved-plate table, used for specs and facts. */
@@ -18,12 +18,12 @@ export function Plate({ rows, className = "" }) {
 export function StoryChapter({ n = "01" }) {
   const B = site.brand;
   return (
-    <section className="paper chapter">
+    <section className="chapter" id="story">
       <div className="wrap story">
         <div className="story-side">
           <Tag n={n}>Why “Caribou”</Tag>
           <h2 className="t-display">{B.nameTitle}</h2>
-          <Plate rows={B.plane} className="on-paper" />
+          <Plate rows={B.plane} className="box" />
         </div>
         <div className="story-body">
           {B.nameStory.map((p, i) => <p key={i}>{p}</p>)}
@@ -39,7 +39,7 @@ export function StoryChapter({ n = "01" }) {
 export function Principles({ n = "02" }) {
   const B = site.brand;
   return (
-    <section className="chapter">
+    <section className="chapter" id="principles">
       <div className="wrap">
         <Tag n={n}>How Caribou works</Tag>
         <ol className="principles">

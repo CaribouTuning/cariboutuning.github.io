@@ -71,7 +71,7 @@ export default function Layout() {
     <>
       <header className="head">
         <div className="wrap bar">
-          <Link to="/" className="mark" aria-label="Caribou Tuning, home"><i aria-hidden="true" />CARIBOU <span>TUNING</span></Link>
+          <Link to="/" className="mark" aria-label="Caribou Tuning, home"><b>CARIBOU</b><span>TUNING</span></Link>
           <nav className="nav" aria-label="Main">{NAV.map(([to, name]) => <NavLink key={to} to={to}>{name}</NavLink>)}</nav>
           <button className="cartbtn" onClick={cart.open}>Cart{count > 0 ? <> (<b>{count}</b>)</> : ""}</button>
         </div>
