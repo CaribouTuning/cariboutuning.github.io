@@ -3,6 +3,7 @@ import { site } from "../config";
 import Photo from "../components/Photo";
 import { PageHead } from "../components/Layout";
 import NotFound from "./NotFound";
+import { Tag } from "../components/Brand";
 
 /** Desktop gallery: leading photos at half width so every row is full (e.g. 5 = 2 + 3, 4 = 2 + 2). */
 const halves = (n) => (n % 3 === 1 ? 4 : n % 3 === 2 ? 2 : 0);
@@ -11,7 +12,7 @@ const spec = (b, k) => b.specs.find((s) => s[0] === k)?.[1];
 export function Builds() {
   return (
     <>
-      <PageHead crumbs={["Builds"]} title="Builds" lead="A project drift car and a daily driver. Every modification listed is on the car." />
+      <PageHead crumbs={["Builds"]} tag="Builds" title="Builds" lead="A project drift car and a daily driver. Every modification listed is on the car." />
       <section className="section"><div className="wrap">
         {site.builds.map((b) => (
           <article key={b.id} className="buildrow">
@@ -51,12 +52,12 @@ export function Build() {
         </div>
       </header>
       <section className="section"><div className="wrap cols2">
-        <div><h2 className="t-h2">Specifications</h2><table className="dl"><tbody>{b.specs.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody></table></div>
-        <div><h2 className="t-h2">Modifications</h2><table className="dl"><tbody>{b.mods.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody></table>
+        <div><Tag n="01">Specifications</Tag><table className="dl"><tbody>{b.specs.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody></table></div>
+        <div><Tag n="02">Modifications</Tag><table className="dl"><tbody>{b.mods.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody></table>
           <p className="t-small" style={{ marginTop: 16 }}>Updated as parts go on. Installs are documented in the <Link className="link" to="/garage-log">Garage Log</Link>.</p></div>
       </div></section>
       <section className="section"><div className="wrap">
-        <h2 className="t-h2" style={{ marginBottom: 20 }}>Photos</h2>
+        <Tag n="03">Photos</Tag>
         <div className={`gallery${b.gallery.length % 2 ? " odd" : ""}`}>{b.gallery.map((g, k) => <Photo key={k} className={k < halves(b.gallery.length) ? "half" : ""} src={g.src} pos={g.pos} alt={`${b.name}: ${g.label}`} />)}</div>
         <div className="pager" style={{ marginTop: 48 }}>
           {prev ? <Link className="more" to={`/builds/${prev.id}`} style={{ flexDirection: "row-reverse" }}>Previous: {prev.name}</Link> : <span />}

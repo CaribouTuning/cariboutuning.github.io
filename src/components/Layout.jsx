@@ -4,6 +4,7 @@ import { cart, useCart, money } from "../cart";
 import { site } from "../config";
 import Photo from "./Photo";
 import Join from "./Join";
+import { Tag } from "./Brand";
 
 export const NAV = [
   ["/consulting", "Consulting", "Tuning and performance advice, one on one"],
@@ -70,7 +71,7 @@ export default function Layout() {
     <>
       <header className="head">
         <div className="wrap bar">
-          <Link to="/" className="mark" aria-label="Caribou Tuning, home">CARIBOU <span>TUNING</span></Link>
+          <Link to="/" className="mark" aria-label="Caribou Tuning, home"><i aria-hidden="true" />CARIBOU <span>TUNING</span></Link>
           <nav className="nav" aria-label="Main">{NAV.map(([to, name]) => <NavLink key={to} to={to}>{name}</NavLink>)}</nav>
           <button className="cartbtn" onClick={cart.open}>Cart{count > 0 ? <> (<b>{count}</b>)</> : ""}</button>
         </div>
@@ -89,7 +90,8 @@ export default function Layout() {
             <div><h4>More</h4><ul>{NAV.slice(3).map(([to, n]) => <li key={to}><Link to={to}>{n}</Link></li>)}</ul></div>
             <div><h4>Follow</h4><ul>{site.socials.map((s) => <li key={s.name}><a href={s.url} target={s.url.startsWith("mailto") ? undefined : "_blank"} rel="noopener">{s.name}</a></li>)}</ul></div>
           </div>
-          <div className="legal"><span>© {new Date().getFullYear()} Caribou Tuning · {site.location}</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+          <p className="wordmark" aria-hidden="true">CARIBOU</p>
+          <div className="legal"><span>© {new Date().getFullYear()} Caribou Tuning · {site.location} · {site.brand.tagline.join(" ")}</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
         </div>
       </footer>
       <Drawer />
@@ -97,13 +99,13 @@ export default function Layout() {
   );
 }
 
-export function PageHead({ crumbs = [], title, lead, children }) {
+export function PageHead({ crumbs = [], tag, title, lead, children }) {
   return (
     <header className="pagehead">
       <div className="wrap">
         {crumbs.length > 0 && <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link>{crumbs.map((c, i) => <span key={i}>/ {c}</span>)}</nav>}
         <div className="row">
-          <div><h1 className="t-title">{title}</h1>{lead && <p className="t-lead">{lead}</p>}</div>
+          <div>{tag && <Tag>{tag}</Tag>}<h1 className="t-display">{title}</h1>{lead && <p className="t-lead">{lead}</p>}</div>
           {children}
         </div>
       </div>

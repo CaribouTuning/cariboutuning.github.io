@@ -27,11 +27,14 @@ export const PHOTOS = {
 
 export const site = {
   /* ---- Brand foundation. Tagline, name story and values are from Matthew's brief and the
-     original site copy. The mission line is a DRAFT written from those words; edit freely. ---- */
+     original site copy. The mission statement is Matthew's own. ---- */
   brand: {
     est: "Est. in a parking lot · San Antonio, TX",
     tagline: ["Built from the garage.", "Built for legacy."],
-    mission: "Build real cars the hard way, in the open and by the rules, and bring along everyone who's ever fixed a car they couldn't afford.",
+    /* Matthew's mission statement, word for word. missionHead/missionTail split it for the home-page headline. */
+    mission: "To bring real knowledge back to car culture instead of gatekeeping information for profits.",
+    missionHead: "Bring real knowledge back to car culture",
+    missionTail: "instead of gatekeeping information for profits.",
     intro: "Caribou Tuning is one person building Nissan VQ cars after work, with whatever's in the toolbox, and helping other people get more out of theirs. No shop. No sponsor. No excuses.",
     nameTitle: "Named after a pilot.",
     nameStory: [
@@ -40,10 +43,11 @@ export const site = {
       "Caribou started with one beat-up Z and one guy who wouldn't shut up about it. It's still that. Now you can ride along.",
     ],
     nameBy: "Matthew Pease, founder",
+    plane: [["Aircraft", "C-7A Caribou"], ["Built by", "de Havilland Canada (DHC-4)"], ["Role", "Short take-off and landing transport"], ["Known for", "Landing on short, rough strips"]],
     oneOfUs: "If you've ever bought a car you couldn't afford to fix, and fixed it anyway, you're already one of us.",
     values: [
       ["Built, not bought", "No sponsor money. Every hat sold funds the next part on the 350Z."],
-      ["Out in the open", "The wins, the stripped bolts and the 2 a.m. parts runs all end up on camera."],
+      ["Out in the open", "The wins, the stripped bolts and the 2 a.m. parts runs all end up on camera. What I learn, you learn."],
       ["Ethical, moral, legal", "Every tune and every recommendation stays within the law, and I only say what I can back up."],
     ],
   },

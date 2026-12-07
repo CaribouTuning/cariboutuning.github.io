@@ -15,7 +15,7 @@ export function metaFor(path, videos = []) {
   const p = path.replace(/\/+$/, "") || "/";
   const seg = p.split("/").filter(Boolean);
   const t = (s) => `${s} | ${BRAND}`;
-  if (p === "/") return { title: `${BRAND} — Built from the garage. Built for legacy. | Nissan VQ Tuning, San Antonio TX`, description: "Caribou Tuning is a one-person Nissan VQ tuning brand from San Antonio, TX, named after the C-7A Caribou the founder's grandfather flew in Vietnam. Tuning and performance consultation, 350Z and G37 builds, the free ECU Lab simulator and the Caribou rope hat." };
+  if (p === "/") return { title: `${BRAND} — Built from the garage. Built for legacy. | Nissan VQ Tuning, San Antonio TX`, description: "Caribou Tuning, San Antonio TX: bringing real knowledge back to car culture instead of gatekeeping it. Tuning and performance consultation, the free ECU Lab tuning simulator, Nissan 350Z and G37 builds, and the Garage Log." };
   if (p === "/shop") return { title: t("Shop — Car Culture Apparel"), description: "Caribou Tuning apparel, made to order in San Antonio, TX. Drop 001: the Caribou rope hat, $35. Every hat funds the next part on the 350Z." };
   if (seg[0] === "shop" && seg[1]) { const x = site.products.find((q) => q.id === seg[1]); if (x) return { title: t(`${x.name} — $${x.price}`), description: `${x.blurb} ${x.subtitle}.` }; }
   if (p === "/builds") return { title: t("Builds — Nissan 350Z Drift Project & Infiniti G37"), description: "The Caribou Tuning builds: a 2006 Nissan 350Z project drift car (VQ35DE) and an Infiniti G37 daily (VQ37VHR). Specs, mod lists and photos." };

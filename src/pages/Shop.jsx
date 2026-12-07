@@ -19,7 +19,7 @@ function Fund() {
 export function Shop() {
   return (
     <>
-      <PageHead crumbs={["Shop"]} title="Shop" lead="Small runs, made to order in San Antonio. Every hat sold goes toward the next part on the 350Z." />
+      <PageHead crumbs={["Shop"]} tag="Apparel" title="Shop" lead="Small runs, made to order in San Antonio. Every hat sold goes toward the next part on the 350Z." />
       <section className="section"><div className="wrap">
         <div className="grid3">
           {site.products.map((p) => (

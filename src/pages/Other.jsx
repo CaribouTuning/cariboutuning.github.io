@@ -3,6 +3,7 @@ import { PHOTOS, site } from "../config";
 import Photo from "../components/Photo";
 import Join from "../components/Join";
 import { PageHead } from "../components/Layout";
+import { Tag, StoryChapter, Principles } from "../components/Brand";
 
 const fmtDay = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }); } catch { return d; } };
 
@@ -11,7 +12,7 @@ export function Meets() {
   const upcoming = site.meets.filter((m) => m.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   return (
     <>
-      <PageHead crumbs={["Meets"]} title="Meets" lead="Car meets and events where you can find the cars and the hats." />
+      <PageHead crumbs={["Meets"]} tag="Meets" title="Meets" lead="Car meets and events where you can find the cars and the hats." />
       <section className="section"><div className="wrap">
         {upcoming.length === 0 ? (
           <div style={{ maxWidth: 560 }}>
@@ -33,7 +34,7 @@ export function Meets() {
 export function EcuLab() {
   return (
     <>
-      <PageHead crumbs={["ECU Lab"]} title="ECU Lab" lead="A free engine-management simulator that runs in your browser. Choose an engine, tune its fuel, spark, VE and boost tables, then test it on the dyno.">
+      <PageHead crumbs={["ECU Lab"]} tag="Software" title="ECU Lab" lead="A free engine-management simulator that runs in your browser. Choose an engine, tune its fuel, spark, VE and boost tables, then test it on the dyno.">
         <a className="btn" href={site.ecuLabUrl} target="_blank" rel="noopener">Open in a new tab</a>
       </PageHead>
       <section className="section" style={{ paddingTop: 32 }}><div className="wrap">
@@ -60,7 +61,7 @@ export const consultMail = `mailto:${site.email}?subject=${encodeURIComponent("C
 export function Consulting() {
   return (
     <>
-      <PageHead crumbs={["Consulting"]} title="Tuning and performance consulting" lead="One-on-one help with your car from Caribou Tuning in San Antonio, TX. Talk it through before you spend the money." />
+      <PageHead crumbs={["Consulting"]} tag="Consulting" title="Tuning and performance consulting" lead="One-on-one help with your car from Caribou Tuning in San Antonio, TX. Talk it through before you spend the money." />
       <section className="section" style={{ paddingTop: 32 }}><div className="wrap cols2">
         <div>
           <ul className="svc">{site.services.map(([n, d]) => <li key={n}><h2 className="t-h3">{n}</h2><p className="t-muted">{d}</p></li>)}</ul>
@@ -82,29 +83,24 @@ export function Story() {
   const B = site.brand;
   return (
     <>
-      <PageHead crumbs={["Story"]} title={<>{B.tagline[0]}<br />{B.tagline[1]}</>} lead={B.intro} />
-      <section className="section" style={{ paddingTop: 32 }}><div className="wrap">
-        <Photo className="hero-img" src={PHOTOS.zField} pos="50% 66%" alt="The Caribou 350Z, mismatched panels and all, on a dirt lot in Texas" style={{ marginTop: 0 }} />
-        <div className="mission wide"><span className="t-label">Our mission</span><p>{B.mission}</p></div>
+      <PageHead crumbs={["Story"]} tag="Story" title={<>{B.tagline[0]}<br />{B.tagline[1]}</>} lead={B.intro} />
+      <section className="chapter" style={{ paddingTop: 0 }}><div className="wrap">
+        <Photo className="hero-img" src={PHOTOS.zField} pos="50% 58%" alt="The Caribou 350Z, mismatched panels and all, on a dirt lot in Texas" eager sizes="100vw" />
+        <div className="mission-block"><Tag>Our mission</Tag><p>{B.mission}</p></div>
       </div></section>
-      <section className="section why"><div className="wrap cols2">
-        <div><p className="t-label">Why “Caribou”</p><h2 className="t-title" style={{ marginTop: 10, fontSize: 32 }}>{B.nameTitle}</h2></div>
-        <div className="prose">{B.nameStory.map((p, i) => <p key={i}>{p}</p>)}<p className="sig">— {B.nameBy}</p></div>
-      </div></section>
-      <section className="section"><div className="wrap">
-        <h2 className="t-h2" style={{ marginBottom: 20 }}>What we stand for</h2>
-        <ul className="values">{B.values.map(([h, t]) => <li key={h}><h3 className="t-h3">{h}</h3><p className="t-muted">{t}</p></li>)}</ul>
-        <p className="oneofus">{B.oneOfUs}</p>
-      </div></section>
-      <section className="section"><div className="wrap cols2">
-        <div className="prose">
-          <h2 className="t-h2" style={{ marginBottom: 16 }}>Today</h2>
-          <p>Caribou is a one-person operation: me, two cars and a camera. A 2006 350Z that's becoming a drift car one part at a time, and a G37 that gets driven every day. What I learn on them goes into the Garage Log, the ECU Lab and the advice I give.</p>
-          <p>The apparel pays for the builds. Every hat sold goes toward the next part on the 350Z, and the install shows up in the Garage Log.</p>
+      <StoryChapter n="01" />
+      <Principles n="02" />
+      <section className="chapter"><div className="wrap split">
+        <div>
+          <Tag n="03">Today</Tag>
+          <div className="prose">
+            <p>Caribou is a one-person operation: me, two cars and a camera. A 2006 350Z that's becoming a drift car one part at a time, and a G37 that gets driven every day. What I learn on them goes into the Garage Log, the ECU Lab and the advice I give.</p>
+            <p>The apparel pays for the builds. Every hat sold goes toward the next part on the 350Z, and the install shows up in the Garage Log.</p>
+          </div>
         </div>
         <div>
-          <h2 className="t-h2">Work with Caribou</h2>
-          <table className="dl" style={{ marginTop: 16 }}><tbody>{site.services.map(([n, d]) => <tr key={n}><th>{n}</th><td>{d}</td></tr>)}</tbody></table>
+          <Tag n="04">Work with Caribou</Tag>
+          <table className="dl"><tbody>{site.services.map(([n, d]) => <tr key={n}><th>{n}</th><td>{d}</td></tr>)}</tbody></table>
           <div className="actions" style={{ marginTop: 24 }}><Link className="btn primary" to="/consulting">Book a consultation</Link><Link className="more" to="/shop/rope-hat">Fund the next part</Link></div>
         </div>
       </div></section>

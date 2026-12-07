@@ -21,7 +21,7 @@ export function GarageLog() {
   const vids = useVideos();
   return (
     <>
-      <PageHead crumbs={["Garage Log"]} title="Garage Log" lead="Every video from the Caribou Tuning YouTube channel, newest first.">
+      <PageHead crumbs={["Garage Log"]} tag="Video" title="Garage Log" lead="Every video from the Caribou Tuning YouTube channel, newest first.">
         <a className="btn" href={site.youtubeUrl} target="_blank" rel="noopener">Subscribe on YouTube</a>
       </PageHead>
       <section className="section"><div className="wrap">

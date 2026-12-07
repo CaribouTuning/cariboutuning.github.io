@@ -2,100 +2,110 @@ import { Link } from "react-router-dom";
 import { PHOTOS, site } from "../config";
 import { cart, money } from "../cart";
 import Photo from "../components/Photo";
-import { NAV } from "../components/Layout";
+import { Tag, Plate, StoryChapter, Principles } from "../components/Brand";
 import { useVideos, fmt } from "./GarageLog";
 import { consultMail } from "./Other";
-
-const THUMB = {
-  "/shop": [PHOTOS.hatEngine], "/builds": [PHOTOS.zNight, "40% 65%"], "/garage-log": [PHOTOS.fleet, "30% 50%"],
-  "/ecu-lab": [PHOTOS.ecuLab, "25% 70%"], "/meets": [PHOTOS.zDriver], "/story": [PHOTOS.zField, "50% 66%"], "/consulting": [PHOTOS.ecuDyno, "50% 50%"],
-};
 
 export default function Home() {
   const hat = site.products[0];
   const vids = useVideos();
   const opt = Object.fromEntries(Object.entries(hat.options).map(([k, v]) => [k, v[0]]));
   const B = site.brand;
+  const [z, g] = site.builds;
   return (
     <>
-      <section className="wrap intro story-first">
-        <Photo src={PHOTOS.zField} pos="50% 66%" alt="The Caribou 350Z, mismatched panels and all, on a dirt lot in Texas" eager />
-        <div>
-          <p className="t-label">{B.est}</p>
-          <h1 className="t-title hero-line" style={{ marginTop: 12 }}>{B.tagline[0]}<br />{B.tagline[1]}</h1>
-          <p className="t-lead">{B.intro}</p>
-          <div className="mission"><span className="t-label">Our mission</span><p>{B.mission}</p></div>
-          <div className="actions"><Link className="btn primary" to="/story">Read our story</Link><Link className="more" to="/consulting">Tuning consultation</Link></div>
+      {/* Mission first: the photo sits above it on phones and beside it on desktop. */}
+      <section className="hero">
+        <div className="hero-copy">
+          <Tag>Our mission</Tag>
+          <h1 className="t-display xl">{B.missionHead}</h1>
+          <p className="hero-tail">{B.missionTail}</p>
+          <p className="hero-intro">{B.intro}</p>
+          <div className="actions"><Link className="btn primary" to="/story">Read the story</Link><Link className="btn" to="/ecu-lab">Try ECU Lab, free</Link></div>
+        </div>
+        <figure className="hero-ph">
+          <Photo src={PHOTOS.zField} pos="50% 64%" alt="The Caribou 350Z, mismatched panels and all, on a dirt lot in Texas" eager sizes="(max-width: 860px) 100vw, 45vw" />
+          <figcaption>The 350Z project, as it sits.</figcaption>
+        </figure>
+        <Plate className="hero-plate" rows={[["Est.", "In a parking lot"], ["Based", site.location], ["Named for", "C-7A Caribou"], ["Platform", "Nissan VQ"], ["Motto", B.tagline.join(" ")]]} />
+      </section>
+
+      <StoryChapter n="01" />
+      <Principles n="02" />
+
+      {/* ECU Lab: the mission in software form. Screenshot bleeds off the left edge. */}
+      <section className="chapter dark2 bleed-l">
+        <div className="bleed-media"><Photo src={PHOTOS.ecuLab} pos="0% 0%" alt="ECU Lab's fuel table editor" sizes="(max-width: 860px) 100vw, 55vw" /></div>
+        <div className="bleed-copy">
+          <Tag n="03">ECU Lab</Tag>
+          <h2 className="t-display">Learn to tune without paying anyone to keep it secret.</h2>
+          <p className="t-lead">A free engine-management simulator that runs in your browser. Tune fuel, spark, VE and boost tables on a VQ35DE, then pull it on the dyno. No account, nothing to install.</p>
+          <div className="actions"><Link className="btn primary" to="/ecu-lab">Open ECU Lab</Link></div>
         </div>
       </section>
 
-      <section className="section why">
-        <div className="wrap cols2">
+      <section className="chapter">
+        <div className="wrap split">
           <div>
-            <p className="t-label">Why “Caribou”</p>
-            <h2 className="t-title" style={{ marginTop: 10, fontSize: 32 }}>{B.nameTitle}</h2>
+            <Tag n="04">Consulting</Tag>
+            <h2 className="t-display">Talk it through before you spend the money.</h2>
+            <p className="t-lead">One-on-one tuning and performance advice from the person building the cars.</p>
+            <div className="actions"><a className="btn primary" href={consultMail}>Ask about a consultation</a><Link className="more" to="/consulting">How it works</Link></div>
           </div>
-          <div className="prose">
-            {B.nameStory.map((p, i) => <p key={i}>{p}</p>)}
-            <p className="sig">— {B.nameBy}</p>
-          </div>
+          <ol className="svc">{site.services.map(([n, d], i) => <li key={n}><span className="num">{String(i + 1).padStart(2, "0")}</span><div><h3 className="t-h3">{n}</h3><p className="t-muted">{d}</p></div></li>)}</ol>
         </div>
       </section>
 
-      <section className="section">
+      {/* Builds: unequal pair, the project car leads. */}
+      <section className="chapter">
         <div className="wrap">
-          <ul className="values">{B.values.map(([h, t]) => <li key={h}><h3 className="t-h3">{h}</h3><p className="t-muted">{t}</p></li>)}</ul>
-          <p className="oneofus">{B.oneOfUs}</p>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap cols2">
-          <div>
-            <p className="t-label">Consulting</p>
-            <h2 className="t-title" style={{ marginTop: 10, fontSize: 32 }}>Talk it through before you spend the money.</h2>
-            <div className="actions" style={{ marginTop: 24 }}><a className="btn primary" href={consultMail}>Ask about a consultation</a><Link className="more" to="/consulting">How it works</Link></div>
-          </div>
-          <ul className="svc">{site.services.map(([n, d]) => <li key={n}><h3 className="t-h3">{n}</h3><p className="t-muted">{d}</p></li>)}</ul>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <h2 className="t-label" style={{ marginBottom: 12 }}>Explore</h2>
-          <ul className="index">
-            {NAV.map(([to, name, desc]) => (
-              <li key={to}><Link to={to}><span className="name">{name}</span><span className="desc">{desc}</span><Photo src={THUMB[to][0]} pos={THUMB[to][1]} alt="" /><span className="go" aria-hidden="true">→</span></Link></li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap feature">
-          <Link to={`/shop/${hat.id}`}><Photo src={hat.images[0].src} contain alt={hat.name} /></Link>
-          <div>
-            <p className="t-label">Latest drop · {hat.tag}</p>
-            <h2 className="t-title" style={{ marginTop: 10, fontSize: 32 }}>{hat.name}</h2>
-            <p className="price">{money(hat.price)}</p>
-            <p className="t-lead">{hat.blurb}</p>
-            <div className="actions" style={{ marginTop: 24 }}><button className="btn primary" onClick={() => cart.add(hat.id, opt, 1)}>Add to cart</button><Link className="more" to={`/shop/${hat.id}`}>Details</Link></div>
+          <div className="chapter-head"><Tag n="05">Builds</Tag><Link className="more" to="/builds">All builds</Link></div>
+          <div className="duo">
+            <Link to={`/builds/${z.id}`} className="duo-a">
+              <Photo src={PHOTOS.hero} pos="50% 62%" alt={z.car} sizes="(max-width: 860px) 100vw, 66vw" />
+              <div className="cap"><span className="t-h2">{z.name}</span><span className="t-small">{z.role} · {z.car}</span></div>
+              <p className="sum-z">{z.summary}</p>
+            </Link>
+            <Link to={`/builds/${g.id}`} className="duo-b">
+              <Photo src={g.img} pos={g.pos} alt={g.car} sizes="(max-width: 860px) 100vw, 33vw" />
+              <div className="cap"><span className="t-h2">{g.name}</span><span className="t-small">{g.role} · {g.car}</span></div>
+            </Link>
           </div>
         </div>
       </section>
 
       {vids && vids.length > 0 && (
-        <section className="section">
+        <section className="chapter">
           <div className="wrap">
-            <div className="section-head"><h2 className="t-h2">Latest videos</h2><Link className="more" to="/garage-log">All videos</Link></div>
-            <div className="grid3 latest">
-              {vids.slice(0, 3).map((v) => (
-                <Link key={v.id} to={`/garage-log/${v.id}`} className="tile"><Photo src={v.thumb} alt="" /><span className="name">{v.title}</span><span className="meta">{fmt(v.published)}</span></Link>
-              ))}
+            <div className="chapter-head"><Tag n="06">Garage Log</Tag><Link className="more" to="/garage-log">All videos</Link></div>
+            <div className="log">
+              <Link to={`/garage-log/${vids[0].id}`} className="log-lead">
+                <Photo src={vids[0].thumb} alt="" />
+                <span className="t-small">Latest · {fmt(vids[0].published)}</span>
+                <span className="t-h2">{vids[0].title}</span>
+              </Link>
+              <ol className="log-list">
+                {vids.slice(1, 5).map((v) => (
+                  <li key={v.id}><Link to={`/garage-log/${v.id}`}><Photo src={v.thumb} alt="" /><span><span className="name">{v.title}</span><span className="t-small">{fmt(v.published)}</span></span></Link></li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
       )}
+
+      <section className="chapter paper">
+        <div className="wrap goods">
+          <Link to={`/shop/${hat.id}`} className="goods-ph"><Photo src={hat.images[0].src} contain alt={hat.name} sizes="(max-width: 860px) 100vw, 40vw" /></Link>
+          <div>
+            <Tag n="07">Apparel · {hat.tag}</Tag>
+            <h2 className="t-display">{hat.name}</h2>
+            <p className="price">{money(hat.price)}</p>
+            <p className="t-lead">{hat.blurb}</p>
+            <div className="actions"><button className="btn primary" onClick={() => cart.add(hat.id, opt, 1)}>Add to cart</button><Link className="more" to={`/shop/${hat.id}`}>Details</Link></div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
