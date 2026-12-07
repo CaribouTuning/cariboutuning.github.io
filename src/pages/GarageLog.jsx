@@ -4,7 +4,7 @@ import { site } from "../config";
 import Photo, { bigThumb } from "../components/Photo";
 import { Eyebrow } from "../components/Brand";
 
-let cache = null;
+let cache = typeof window !== "undefined" && Array.isArray(window.__VIDEOS__) ? window.__VIDEOS__ : null;
 /** Used when pages are pre-built so the video list is already in the HTML. */
 export function primeVideos(v) { if (Array.isArray(v)) cache = v; }
 export function useVideos() {

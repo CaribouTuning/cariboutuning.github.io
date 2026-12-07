@@ -2,8 +2,8 @@
 // data without running JavaScript), then writes sitemap.xml, robots.txt and 404.html.
 import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-const SITE = "https://cariboutuning.github.io";
-const { render, metaFor, schemaFor, routesFor, ARTICLES } = await import(pathToFileURL("dist-server/entry-server.js").href);
+const { render, metaFor, schemaFor, routesFor, ARTICLES, site } = await import(pathToFileURL("dist-server/entry-server.js").href);
+const SITE = site.url.replace(/\/+$/, ""); // the one place the address lives is src/config.js
 const videos = existsSync("public/videos.json") ? JSON.parse(readFileSync("public/videos.json", "utf8")) : [];
 const shell = readFileSync("dist/index.html", "utf8");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -20,15 +20,19 @@ function page(path) {
     m.article ? `<meta property="article:published_time" content="${m.article.date}" />` : "",
     `<link rel="alternate" type="application/rss+xml" title="Caribou Tuning Journal" href="${SITE}/feed.xml" />`, `<meta property="og:site_name" content="Caribou Tuning" />`,
     `<meta property="og:title" content="${esc(m.title)}" />`, `<meta property="og:description" content="${esc(m.description)}" />`,
-    `<meta property="og:url" content="${canon}" />`, `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta property="og:url" content="${canon}" />`, `<meta property="og:image" content="${SITE}${m.article?.image || "/photos/z-sunset.jpg"}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    m.noindex ? "" : `<meta name="robots" content="max-image-preview:large" />`,
     `<script type="application/ld+json">${JSON.stringify(schemaFor(path, videos)).replace(/</g, "\\u003c")}</script>`,
   ].filter(Boolean).join("\n  ");
   return shell
     .replace(/<title>[\s\S]*?<\/title>\s*/, "")
     .replace(/<meta name="description"[^>]*>\s*/, "")
-    .replace(/<meta property="og:(title|description|url)"[^>]*>\s*/g, "")
+    .replace(/<meta property="og:(title|description|url|image)"[^>]*>\s*/g, "")
     .replace("</head>", `  ${head}\n</head>`)
-    .replace('<div id="root"></div>', `<div id="root">${render(path, videos)}</div>`);
+    .replace('<div id="root"></div>', `<div id="root">${render(path, videos)}</div>`)
+    // The video list goes into the page too, so the browser starts with exactly what was pre-built.
+    .replace("</body>", `<script>window.__VIDEOS__=${JSON.stringify(videos).replace(/</g, "\\u003c")}</script>\n</body>`);
 }
 
 const routes = routesFor(videos);
@@ -60,6 +64,7 @@ ${ARTICLES.map((a) => `  <item>
 </channel>
 </rss>
 `);
+if (!/\.github\.io$/.test(new URL(SITE).hostname)) writeFileSync("dist/CNAME", new URL(SITE).hostname + "\n"); // custom domain
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 rmSync("dist-server", { recursive: true, force: true });
 console.log(`postbuild: pre-built ${routes.length} pages + 404, sitemap (${indexable.length} URLs), robots.txt`);

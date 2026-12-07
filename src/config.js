@@ -62,17 +62,20 @@ export const site = {
 
   email: "cariboutuning@gmail.com",
   location: "San Antonio, TX",
+  /* The site address. When the new domain is live, change this one line (e.g. "https://cariboutuning.com");
+     canonical links, the sitemap, social previews, IndexNow and the CNAME file all follow it. */
   url: "https://cariboutuning.github.io",
 
   socials: [
     { name: "YouTube", handle: "@cariboutuning", url: "https://www.youtube.com/@cariboutuning" },
     { name: "Instagram", handle: "@cariboutuning_", url: "https://www.instagram.com/cariboutuning_" },
     { name: "TikTok", handle: "@cariboutuning", url: "https://www.tiktok.com/@cariboutuning" },
-    { name: "Discord", handle: "Join the server", url: "https://discord.gg/5QKmkx6N4" },
+    /* Discord: the old invite (5QKmkx6N4) expired. Put a never-expiring invite link here and every Discord link comes back. */
+    { name: "Discord", handle: "Join the server", url: "" },
     { name: "Email", handle: "cariboutuning@gmail.com", url: "mailto:cariboutuning@gmail.com" },
   ],
   youtubeUrl: "https://www.youtube.com/@cariboutuning",
-  discordUrl: "https://discord.gg/5QKmkx6N4",
+  discordUrl: "",
   ecuLabUrl: "https://cariboutuning.github.io/ecu-lab-edits-by-Caribou-/",
   /** Email sign-ups are sent here (a small mail relay on Caribou's Floot app). */
   joinEndpoint: "https://cariboutuning.floot.app/_api/join",
@@ -117,6 +120,7 @@ export const site = {
       role: "Project drift car",
       status: "In progress",
       img: PHOTOS.hero, pos: "38% 70%",
+      seoTitle: "2006 Nissan 350Z Drift Project — Mods & Specs",
       summary: "Built one part at a time, with every install filmed for the Garage Log.",
       modsLine: "Coilovers, welded diff, cold air intake, full exhaust",
       specs: [
@@ -146,6 +150,7 @@ export const site = {
       role: "Daily driver",
       status: "On the road",
       img: PHOTOS.g37Wall, pos: "50% 62%",
+      seoTitle: "Infiniti G37 Coupe Daily Driver — Mods & Specs",
       summary: "Light bolt-ons on a VQ37VHR coupe. It's the car that gets driven to meets.",
       modsLine: "Aftermarket wheels, headlights and exhaust",
       specs: [

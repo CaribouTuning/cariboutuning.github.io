@@ -17,9 +17,9 @@ export function Meets() {
         {upcoming.length === 0 ? (
           <div className="empty">
             <h2 className="t-h2">No upcoming meets posted</h2>
-            <p className="t-body">New dates are announced in the Discord first, then here and on Instagram. Subscribe to get them by email.</p>
+            <p className="t-body">{site.discordUrl ? "New dates are announced in the Discord first, then here and on Instagram." : "New dates are announced here and on Instagram."} Subscribe to get them by email.</p>
             <Join source="meets" cta="Notify me" />
-            <p style={{ marginTop: 28 }}><a className="arrow" href={site.discordUrl} target="_blank" rel="noopener">Join the Discord</a></p>
+            {site.discordUrl && <p style={{ marginTop: 28 }}><a className="arrow" href={site.discordUrl} target="_blank" rel="noopener">Join the Discord</a></p>}
           </div>
         ) : (
           <ol className="meets">{upcoming.map((m, i) => (

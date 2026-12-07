@@ -17,7 +17,7 @@ function parse(path, raw) {
   const words = body.split(/\s+/).filter(Boolean).length;
   return {
     slug, title: meta.title || slug, description: meta.description || "", date: meta.date || "",
-    category: meta.category || "Tuning", image: meta.image || "", draft: meta.draft === "true",
+    category: meta.category || "Tuning", image: meta.image || "", updated: meta.updated || "", draft: meta.draft === "true",
     minutes: Math.max(1, Math.round(words / 230)), body,
   };
 }

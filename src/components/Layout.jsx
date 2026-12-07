@@ -117,7 +117,7 @@ export default function Layout() {
       <div id="menu" className={`menu${menu ? " on" : ""}`} aria-hidden={!menu}>
         <nav aria-label="Menu">{NAV.map(([to, name], i) => <NavLink key={to} to={to} tabIndex={menu ? 0 : -1}><span>{String(i + 1).padStart(2, "0")}</span>{name}</NavLink>)}</nav>
         <div className="menu-foot">
-          {site.socials.filter((s) => s.url.startsWith("http")).map((s) => <a key={s.name} href={s.url} target="_blank" rel="noopener" tabIndex={menu ? 0 : -1}>{s.name}</a>)}
+          {site.socials.filter((s) => s.url && s.url.startsWith("http")).map((s) => <a key={s.name} href={s.url} target="_blank" rel="noopener" tabIndex={menu ? 0 : -1}>{s.name}</a>)}
           <a href={`mailto:${site.email}`} tabIndex={menu ? 0 : -1}>{site.email}</a>
         </div>
       </div>
@@ -132,7 +132,7 @@ export default function Layout() {
           </div>
           <div className="foot-links">
             <div><h4>Caribou</h4><ul><li><Link to="/">Home</Link></li>{NAV.map(([to, n]) => <li key={to}><Link to={to}>{n}</Link></li>)}{!NAV.some((n) => n[0] === "/meets") && <li><Link to="/meets">Meets</Link></li>}</ul></div>
-            <div><h4>Follow</h4><ul>{site.socials.map((s) => <li key={s.name}><a href={s.url} target={s.url.startsWith("mailto") ? undefined : "_blank"} rel="noopener">{s.name}</a></li>)}</ul></div>
+            <div><h4>Follow</h4><ul>{site.socials.filter((s) => s.url).map((s) => <li key={s.name}><a href={s.url} target={s.url.startsWith("mailto") ? undefined : "_blank"} rel="noopener">{s.name}</a></li>)}</ul></div>
           </div>
         </div>
         <div className="foot-mark" aria-hidden="true"><span>CARIBOU</span></div>
