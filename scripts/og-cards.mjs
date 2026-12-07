@@ -29,12 +29,13 @@ const CARDS = [
   ["journal", "ecu-dyno.jpg", "50% 50%", "Tuning answers from the garage", "The <i>journal.</i>"],
 ];
 
-// Articles: title on a dark card (no stock photo needed). Drafts too, so a card is ready when one is approved.
+// Articles: the article's own photo when it has one, else a plain dark card. Drafts too, so a card is ready when one is approved.
 const dir = new URL("content/articles/", root);
 for (const f of readdirSync(dir).filter((f) => f.endsWith(".md"))) {
   const fm = readFileSync(new URL(f, dir), "utf8").match(/^---\n([\s\S]*?)\n---/)?.[1] || "";
   const get = (k) => (fm.match(new RegExp(`^${k}:\\s*"?(.*?)"?\\s*$`, "m")) || [])[1] || "";
-  CARDS.push([`journal-${f.replace(/\.md$/, "")}`, null, null, `Journal · ${get("category") || "Tuning"}`, get("title")]);
+  const img = get("image").replace(/^\/photos\//, "");
+  CARDS.push([`journal-${f.replace(/\.md$/, "")}`, img || null, get("imagePos") || null, `Journal · ${get("category") || "Tuning"}`, get("title")]);
 }
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/&lt;(\/?)i>/g, "<$1i>");

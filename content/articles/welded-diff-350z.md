@@ -4,6 +4,9 @@ description: What welding a differential really changes, why drifters do it, and
 date: 2026-12-07
 category: Builds
 draft: true
+image: /photos/z-field.jpg
+imagePos: 50% 68%
+imageAlt: The Caribou 350Z on a dirt lot in Texas
 ---
 My 350Z runs a welded diff. Cheapest way there is to get both rear wheels turning together, and you feel it the first time you pull out of a parking spot. Before you do it to yours, know what you're signing up for.
 

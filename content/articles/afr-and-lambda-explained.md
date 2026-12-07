@@ -4,6 +4,9 @@ description: What AFR and lambda mean, why 14.7 to 1 matters on gas, what rich a
 date: 2026-12-07
 category: Tuning
 draft: true
+image: /photos/z-night.jpg
+imagePos: 50% 55%
+imageAlt: The Caribou 350Z at night
 ---
 If you've ever watched a wideband gauge bounce around during a pull, you've seen air-fuel ratio. It's one of the most important numbers in tuning, and one of the most misread. Let's clear it up.
 

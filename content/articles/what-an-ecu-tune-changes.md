@@ -4,6 +4,9 @@ description: What a tuner actually edits in a 350Z, G35 or G37 ECU (fuel, timing
 date: 2026-12-07
 category: Tuning
 draft: true
+image: /photos/ecu-dyno.jpg
+imagePos: 50% 40%
+imageAlt: A dyno pull in ECU Lab
 ---
 "Just get it tuned." You'll hear it on every forum and at every meet, and almost nobody explains what it means. A tune doesn't add power by itself. It changes the instructions the engine computer follows. That's all it is.
 

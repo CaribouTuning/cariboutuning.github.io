@@ -4,6 +4,9 @@ description: What engine knock (detonation) really is, what causes it, how your 
 date: 2026-12-07
 category: Tuning
 draft: true
+image: /photos/z-walk.jpg
+imagePos: 50% 50%
+imageAlt: Matthew Pease with the Caribou 350Z
 ---
 Every tune runs into the same wall sooner or later. Knock. It's the reason you can't keep throwing timing or boost at an engine, and it's one of the main ways a tune goes bad. So let's look at what's actually going on in the cylinder.
 

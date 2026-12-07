@@ -17,13 +17,15 @@ function parse(path, raw) {
   const words = body.split(/\s+/).filter(Boolean).length;
   return {
     slug, title: meta.title || slug, description: meta.description || "", date: meta.date || "",
-    category: meta.category || "Tuning", image: meta.image || "", updated: meta.updated || "", draft: meta.draft === "true",
+    category: meta.category || "Tuning", image: meta.image || "", pos: meta.imagePos || "50% 50%", alt: meta.imageAlt || "", updated: meta.updated || "", draft: meta.draft === "true",
     minutes: Math.max(1, Math.round(words / 230)), body,
   };
 }
 
 export const ALL_ARTICLES = Object.entries(files).map(([p, raw]) => parse(p, raw)).sort((a, b) => b.date.localeCompare(a.date));
-export const ARTICLES = ALL_ARTICLES.filter((a) => !a.draft);
+// VITE_DRAFTS=1 shows drafts in the lists too, for previewing the Journal locally. Never set it on the live site.
+const SHOW_DRAFTS = import.meta.env.VITE_DRAFTS === "1";
+export const ARTICLES = ALL_ARTICLES.filter((a) => SHOW_DRAFTS || !a.draft);
 export const findArticle = (slug) => ALL_ARTICLES.find((a) => a.slug === slug);
 
 /* A small Markdown reader: headings, paragraphs, lists, quotes, bold, italics, links and code. */

@@ -19,7 +19,7 @@ export const NAV = [
 // Once the first article is published, Journal takes Meets' place in the menus (Meets stays in the footer).
 
 /* Pages that open on a full-bleed dark image or a dark section: the header sits over them, transparent, until you scroll. */
-const OVER = /^\/(?:|story|consulting|builds(?:\/[^/]+)?|garage-log(?:\/[^/]+)?|ecu-lab)\/?$/;
+const OVER = /^\/(?:|story|consulting|builds(?:\/[^/]+)?|garage-log(?:\/[^/]+)?|ecu-lab|journal(?:\/[^/]+)?)\/?$/;
 /* ...except where the top of the page is half bright photo: there the header stays solid so the links stay readable. */
 const SOLID = /^\/consulting\/?$/;
 

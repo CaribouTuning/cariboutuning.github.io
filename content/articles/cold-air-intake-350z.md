@@ -4,6 +4,9 @@ description: What an aftermarket intake actually changes on a Nissan 350Z or G35
 date: 2026-12-07
 category: Tuning
 draft: true
+image: /photos/hat-engine.jpg
+imagePos: 50% 50%
+imageAlt: The engine bay of the Caribou 350Z
 ---
 Just about every 350Z owner buys an intake first. It's cheap, it goes on in an afternoon, and the box says horsepower. So let's talk about what it actually does.
 

@@ -4,6 +4,9 @@ description: Volumetric efficiency explained without the gatekeeping. What the n
 date: 2026-12-07
 category: Engine management
 draft: true
+image: /photos/ecu-lab.jpg
+imagePos: 50% 40%
+imageAlt: The VE table in ECU Lab
 ---
 Open up any speed-density tune and the biggest table staring back at you is VE. It's also the table that gets abused the most. People drag cells up and down until the wideband looks right and call it tuned. That works right up until it doesn't.
 
