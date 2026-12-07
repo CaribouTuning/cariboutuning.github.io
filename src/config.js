@@ -31,10 +31,10 @@ export const site = {
   brand: {
     est: "Est. in a parking lot · San Antonio, TX",
     tagline: ["Built from the garage.", "Built for legacy."],
-    /* Matthew's mission statement, word for word. missionHead/missionTail split it for the home-page headline. */
-    mission: "To bring real knowledge back to car culture instead of gatekeeping information for profit.",
-    missionHead: "Bring real knowledge back to car culture",
-    missionTail: "instead of gatekeeping information for profit.",
+    /* Matthew's mission statement, word for word. missionHead/missionTail split it for the Story page headline. */
+    mission: "The mission is to bring verified information back to car culture so the average car guy can go back to building in his own garage and not have to pay for gatekept information!",
+    missionHead: "The mission is to bring verified information back to car culture",
+    missionTail: "so the average car guy can go back to building in his own garage and not have to pay for gatekept information!",
     intro: "Caribou Tuning is one builder working on Nissan VQ cars after hours with whatever's in the toolbox, and helping other owners get more out of theirs. No shop. No sponsor. No excuses.",
     nameTitle: "Named after a workhorse.",
     nameStory: [

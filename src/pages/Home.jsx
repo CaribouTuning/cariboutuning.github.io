@@ -55,7 +55,7 @@ export default function Home() {
       <div className="home">
         <Banner to="/consulting" img={PHOTOS.zDriver} pos="50% 42%" alt="Matthew Pease with the 350Z"
           title={<>Talk it through <i>before you spend.</i></>}
-          text="One-on-one tuning and performance consulting from the person who builds the cars on this site."
+          text="Get one-on-one help for all your performance questions."
           cta="Book a consultation" />
 
         <section className="block">
@@ -70,11 +70,16 @@ export default function Home() {
           <Link to="/ecu-lab" className="lab-card">
             <span className="lab-card-tx">
               <span className="lab-mark">ECU&nbsp;Lab</span>
-              <span className="t-display">See what a tune <i>actually does.</i></span>
-              <span className="banner-p">A free engine-management simulator. Edit the tables on a VQ35DE and make a pull on the dyno, right in your browser.</span>
-              <span className="btn">Open ECU Lab</span>
+              <span className="t-display">Learn to tune <i>without risking an engine.</i></span>
+              <span className="banner-p">ECU Lab is a free tuning simulator. Build an engine, edit the same fuel, spark and VE tables a real tuner works with, make a dyno pull, and read a log that tells you exactly what went right and what went wrong.</span>
+              <span className="lab-points">
+                <span>Real physics. No horsepower sliders.</span>
+                <span>Seven engines, from the VQ35DE to the BMW B58</span>
+                <span>Free, no account, runs in your browser</span>
+              </span>
+              <span className="btn">Try ECU Lab free</span>
             </span>
-            <span className="lab-card-ph"><Photo src={PHOTOS.ecuLab} pos="0% 0%" alt="ECU Lab's fuel table editor" sizes="(max-width: 860px) 100vw, 55vw" /></span>
+            <span className="lab-card-ph"><Photo src={PHOTOS.ecuLab} pos="0% 0%" alt="ECU Lab's VE table editor" sizes="(max-width: 860px) 100vw, 55vw" /></span>
           </Link>
         </section>
 

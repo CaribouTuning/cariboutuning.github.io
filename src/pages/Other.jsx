@@ -31,29 +31,50 @@ export function Meets() {
   );
 }
 
+/* Every claim here is taken from ECU Lab's own README and source (engine presets, fuels, modes). */
+const LAB_WHY = [
+  ["Nothing adds horsepower", "Every part changes airflow, pressure, temperature or fuel delivery, and the power is whatever the physics works out to. A stock VQ35DE on 91 octane makes about 250 whp because the math says so, not because someone typed in 250."],
+  ["The tables a real tuner edits", "Fuel, spark and VE, laid out on the RPM and load axes a real ECU uses. What you learn here is how a real calibration works."],
+  ["Every pull explains itself", "After each dyno pull, the log tells you where it ran lean, where it knocked and why. The advisor compares what your hardware needs with what your tables are asking for."],
+  ["Knock you can't cheat", "Knock is worked out from the pressure inside the cylinder, so octane, compression, intake temperature and mixture all matter, the same way they do on a real engine."],
+  ["From the dyno to the drag strip", "Fire up the live engine and rev it, then put your tune in a car and run a quarter mile with real grip, weight transfer, gearing and drag."],
+];
+
 export function EcuLab() {
   return (
     <div className="dark-page">
       <header className="lab-head wrap">
         <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>ECU Lab</span></nav>
         <div className="ph-row">
-          <div><p className="lab-mark">ECU&nbsp;Lab</p><h1 className="t-hero">Tune an engine <i>without risking one.</i></h1><p className="t-lead">Choose an engine, adjust its fuel, spark, VE and boost tables, and test the result on the dyno.</p></div>
-          <div className="ph-side"><a className="btn light" href={site.ecuLabUrl} target="_blank" rel="noopener">Open full screen</a></div>
+          <div>
+            <p className="lab-mark">ECU&nbsp;Lab</p>
+            <h1 className="t-hero">Learn to tune <i>without risking an engine.</i></h1>
+            <p className="t-lead">ECU Lab is a free engine-tuning simulator that runs in your browser. Build an engine, tune its fuel, spark and VE tables, make a pull on the dyno and see exactly what your changes did. It's the way to learn what a tune really does before you touch a real car.</p>
+          </div>
+          <div className="ph-side"><a className="btn" href={site.ecuLabUrl} target="_blank" rel="noopener">Open ECU Lab full screen</a></div>
         </div>
       </header>
       <section className="wrap lab-app-wrap">
         <div className="app"><iframe src={site.ecuLabUrl} title="ECU Lab" loading="lazy" /></div>
       </section>
-      <section className="sec dark"><div className="wrap lab-facts">
+      <section className="sec dark"><div className="wrap">
+        <div className="sec-head"><Eyebrow>Why ECU Lab</Eyebrow><h2 className="t-display">Built to teach, <i>not to flatter.</i></h2></div>
+        <ol className="rows dark-rows">{LAB_WHY.map(([h, t], i) => <li key={h}><span className="row-n">{String(i + 1).padStart(2, "0")}</span><div><h3 className="t-h3">{h}</h3><p className="t-body">{t}</p></div></li>)}</ol>
+      </div></section>
+      <section className="sec dark tight-top"><div className="wrap lab-facts">
         <h2 className="t-display">What's in it</h2>
-        <Plate rows={[
-          ["Price", "Free, no account"],
-          ["Runs on", "Your web browser, nothing to install"],
-          ["Modes", "Career, Sandbox, Tutorial"],
-          ["Nissan engines", "VQ35DE Rev-Up, VQ35HR"],
-          ["Tools", "Tune tables, live engine, dyno, drag strip"],
-          ["Physics", "Power comes from airflow, pressure, temperature and fuel. No part adds horsepower on its own."],
-        ]} />
+        <div>
+          <Plate rows={[
+            ["Price", "Free. No account, nothing to install"],
+            ["Modes", "Career, Sandbox and Tutorial"],
+            ["Engines", "Nissan VQ35DE Rev-Up and VQ35HR, BMW N54 and B58, VW EA888.3 (GTI and Golf R)"],
+            ["Fuels", "91, 93, 100 octane and E85"],
+            ["Tools", "Tune tables, advisor, live engine, dyno with pull log, quarter-mile drag strip"],
+            ["Built by", "Caribou Tuning and Turtle.GTI. Open source under the MIT licence"],
+          ]} />
+          <p className="lab-note-d">ECU Lab is a teaching tool. The physics is real enough to learn from, but don't take a calibration from it to a real car.</p>
+          <div className="actions"><a className="btn" href={site.ecuLabUrl} target="_blank" rel="noopener">Open ECU Lab</a><Link className="arrow light" to="/consulting">Tuning a real car? Book a consultation</Link></div>
+        </div>
       </div></section>
     </div>
   );
@@ -68,7 +89,7 @@ export function Consulting() {
         <div className="sh-tx">
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>Consulting</span></nav>
           <h1 className="t-hero">Tuning and performance <i>consulting.</i></h1>
-          <p className="t-lead">One-on-one help with your car, from planning a build to sorting out a tune. Based in San Antonio, TX.</p>
+          <p className="t-lead">Get one-on-one help for all your performance questions. Based in San Antonio, TX.</p>
           <div className="actions"><a className="btn light" href={consultMail}>Email about a consultation</a></div>
         </div>
         <div className="sh-ph"><Photo src={PHOTOS.zDriver} pos="62% 45%" alt="Matthew Pease, founder, with the 350Z" eager sizes="(max-width: 860px) 100vw, 50vw" /><span className="ph-cap">Matthew Pease, founder, with the 350Z</span></div>
@@ -111,7 +132,6 @@ export function Story() {
       </section>
 
       <section className="sec cream mission" data-reveal><div className="wrap">
-        <Eyebrow>Our mission</Eyebrow>
         <p className="mission-line t-serif">{B.missionHead} <i>{B.missionTail}</i></p>
         <div className="mission-foot"><p className="t-body">{B.intro}</p></div>
       </div></section>
