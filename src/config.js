@@ -18,7 +18,7 @@ export const PHOTOS = {
   g37Shell: P("g37-shell.jpg"),
   g37Austin: P("g37-austin.jpg"),
   fleet: P("fleet.jpg"),
-  crew: P("crew.jpg"),
+  zField: P("z-field.jpg"),
   hatFront: P("hat-front.jpg"),
   hatEngine: P("hat-engine.jpg"),
   hatSpoiler: P("hat-spoiler.jpg"),
@@ -32,21 +32,29 @@ export const site = {
     est: "Est. in a parking lot · San Antonio, TX",
     tagline: ["Built from the garage.", "Built for legacy."],
     mission: "Build real cars the hard way, in the open and by the rules, and bring along everyone who's ever fixed a car they couldn't afford.",
-    intro: "Caribou is a crew of four building Nissan VQ cars after work, under streetlights, with whatever's in the toolbox. No shop. No sponsor. No excuses.",
+    intro: "Caribou Tuning is one person building Nissan VQ cars after work, with whatever's in the toolbox, and helping other people get more out of theirs. No shop. No sponsor. No excuses.",
     nameTitle: "Named after a pilot.",
     nameStory: [
       "My grandfather flew the C-7A Caribou in Vietnam, a rugged, unglamorous cargo plane built to land on dirt strips nobody else could use. It wasn't the fastest thing in the sky. It just got the job done where it counted.",
-      "That's the whole idea. We're not building show cars with a sponsor's money. We're building real cars, and we're doing it the hard way because it's the only way we've got.",
-      "Caribou started with one beat-up Z and four guys who wouldn't shut up about it. It's still that. Now you can ride along.",
+      "That's the whole idea. I'm not building show cars with a sponsor's money. I'm building real cars, the hard way, because it's the only way I've got.",
+      "Caribou started with one beat-up Z and one guy who wouldn't shut up about it. It's still that. Now you can ride along.",
     ],
     nameBy: "Matthew Pease, founder",
     oneOfUs: "If you've ever bought a car you couldn't afford to fix, and fixed it anyway, you're already one of us.",
     values: [
       ["Built, not bought", "No sponsor money. Every hat sold funds the next part on the 350Z."],
       ["Out in the open", "The wins, the stripped bolts and the 2 a.m. parts runs all end up on camera."],
-      ["Ethical, moral, legal", "We tune and build within the law, and we only say what we can back up."],
+      ["Ethical, moral, legal", "Every tune and every recommendation stays within the law, and I only say what I can back up."],
     ],
   },
+
+  /* ---- Consulting. Caribou is a one-person operation; these are the services Matthew offers.
+     No prices are listed because none have been set; enquiries go to the email below. ---- */
+  services: [
+    ["Tuning consultation", "Talk through your car, your goals and your tune before you spend money on it. What the tune should do, what it needs from the hardware, and what to watch for."],
+    ["Performance consultation", "What to change, in what order, and what to skip. A plan for the power and reliability you're after, built around your budget."],
+    ["Advice", "A second opinion on a part, a build plan, a log or a problem you're chasing."],
+  ],
 
   email: "cariboutuning@gmail.com",
   location: "San Antonio, TX",
@@ -136,7 +144,7 @@ export const site = {
       role: "Daily driver",
       status: "Daily",
       img: PHOTOS.g37Wall, pos: "50% 62%",
-      summary: "The daily. A simple daily build on the VQ37 — wheels, lights, exhaust — and the car that gets the crew to every meet.",
+      summary: "The daily. A simple daily build on the VQ37 — wheels, lights, exhaust — and the car that gets driven to every meet.",
       specs: [
         ["Chassis", "Infiniti G37 coupe (V36)"],
         ["Engine", "VQ37VHR 3.7L V6"],
@@ -161,10 +169,4 @@ export const site = {
      { date: "2027-01-10", name: "Cars & Coffee", place: "San Antonio, TX", note: "Hats on hand", url: "https://..." } */
   meets: [],
 
-  crew: [
-    ["Matthew Pease", "Founder"],
-    ["Julian Cantu", "Head Engineer"],
-    ["Hayden Nieto", "Head Mechanic"],
-    ["Brennen \"Batman\" Noblett", "Marketing & Brand"],
-  ],
 };

@@ -61,9 +61,10 @@ main { padding-top: calc(var(--head) + var(--sub)); min-height: 70vh; }
 @media (max-width: 860px) {
   .nav { display: none; }
   .cartbtn { margin-left: auto; }
-  .subnav { display: flex; gap: 22px; height: var(--sub); align-items: stretch; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line); padding-inline: var(--gut); }
+  .subnav { display: flex; gap: 20px; height: var(--sub); align-items: stretch; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line); padding-inline: var(--gut); }
   .subnav::-webkit-scrollbar { display: none; }
-  .subnav a { display: flex; align-items: center; font-size: 14px; color: var(--text-2); white-space: nowrap; border-bottom: 1px solid transparent; }
+  .subnav::after { content: ""; flex: 0 0 1px; }
+  .subnav a { display: flex; flex-shrink: 0; align-items: center; font-size: 14px; color: var(--text-2); white-space: nowrap; border-bottom: 1px solid transparent; }
   .subnav a.active { color: var(--text); border-color: var(--text); }
 }
 
@@ -248,11 +249,17 @@ main { padding-top: calc(var(--head) + var(--sub)); min-height: 70vh; }
 @media (max-width: 860px) { .values { grid-template-columns: 1fr; gap: 20px; } }
 .oneofus { margin-top: 40px; font-size: 22px; line-height: 1.35; font-weight: 600; font-stretch: 108%; max-width: 34ch; }
 @media (max-width: 860px) { .oneofus { font-size: 19px; margin-top: 28px; } }
-.intro.story-first { grid-template-columns: 6fr 6fr; }
+.intro.story-first { grid-template-columns: 5fr 6fr; }
+.intro.story-first .ph { aspect-ratio: 4 / 5; }
+.svc { list-style: none; margin: 0; padding: 0; }
+.svc li { border-top: 1px solid var(--line); padding: 18px 0; }
+.svc li:last-child { border-bottom: 1px solid var(--line); }
+.svc p { margin-top: 6px; font-size: 15px; }
 .hero-line { font-stretch: 100%; letter-spacing: -.02em; }
 @media (max-width: 860px) {
   .intro.story-first { grid-template-columns: 1fr; padding-top: 28px; }
-  .intro.story-first .ph { order: 0; }
+  .intro.story-first .ph { order: -1; aspect-ratio: 3 / 2; }
+  .intro.story-first { padding-top: 16px; }
   .hero-line { font-size: 31px; }
 }
 @media (max-width: 370px) { .hero-line { font-size: 27px; } }

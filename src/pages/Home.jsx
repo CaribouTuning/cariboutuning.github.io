@@ -4,10 +4,11 @@ import { cart, money } from "../cart";
 import Photo from "../components/Photo";
 import { NAV } from "../components/Layout";
 import { useVideos, fmt } from "./GarageLog";
+import { consultMail } from "./Other";
 
 const THUMB = {
   "/shop": [PHOTOS.hatEngine], "/builds": [PHOTOS.zNight, "40% 65%"], "/garage-log": [PHOTOS.fleet, "30% 50%"],
-  "/ecu-lab": [PHOTOS.ecuLab, "25% 70%"], "/meets": [PHOTOS.zDriver], "/story": [PHOTOS.crew],
+  "/ecu-lab": [PHOTOS.ecuLab, "25% 70%"], "/meets": [PHOTOS.zDriver], "/story": [PHOTOS.zField, "50% 66%"], "/consulting": [PHOTOS.ecuDyno, "50% 50%"],
 };
 
 export default function Home() {
@@ -18,14 +19,14 @@ export default function Home() {
   return (
     <>
       <section className="wrap intro story-first">
+        <Photo src={PHOTOS.zField} pos="50% 66%" alt="The Caribou 350Z, mismatched panels and all, on a dirt lot in Texas" eager />
         <div>
           <p className="t-label">{B.est}</p>
           <h1 className="t-title hero-line" style={{ marginTop: 12 }}>{B.tagline[0]}<br />{B.tagline[1]}</h1>
           <p className="t-lead">{B.intro}</p>
           <div className="mission"><span className="t-label">Our mission</span><p>{B.mission}</p></div>
-          <div className="actions"><Link className="btn primary" to="/story">Read our story</Link><Link className="more" to="/shop/rope-hat">Shop Drop 001</Link></div>
+          <div className="actions"><Link className="btn primary" to="/story">Read our story</Link><Link className="more" to="/consulting">Tuning consultation</Link></div>
         </div>
-        <Photo src={PHOTOS.crew} pos="50% 45%" alt="The Caribou Tuning crew with a build in progress" eager />
       </section>
 
       <section className="section why">
@@ -45,6 +46,17 @@ export default function Home() {
         <div className="wrap">
           <ul className="values">{B.values.map(([h, t]) => <li key={h}><h3 className="t-h3">{h}</h3><p className="t-muted">{t}</p></li>)}</ul>
           <p className="oneofus">{B.oneOfUs}</p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap cols2">
+          <div>
+            <p className="t-label">Consulting</p>
+            <h2 className="t-title" style={{ marginTop: 10, fontSize: 32 }}>Talk it through before you spend the money.</h2>
+            <div className="actions" style={{ marginTop: 24 }}><a className="btn primary" href={consultMail}>Ask about a consultation</a><Link className="more" to="/consulting">How it works</Link></div>
+          </div>
+          <ul className="svc">{site.services.map(([n, d]) => <li key={n}><h3 className="t-h3">{n}</h3><p className="t-muted">{d}</p></li>)}</ul>
         </div>
       </section>
 

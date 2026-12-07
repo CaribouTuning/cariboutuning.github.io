@@ -6,12 +6,13 @@ import Photo from "./Photo";
 import Join from "./Join";
 
 export const NAV = [
+  ["/consulting", "Consulting", "Tuning and performance advice, one on one"],
   ["/shop", "Shop", "Drop 001, the Caribou rope hat"],
   ["/builds", "Builds", "The 350Z project and the G37 daily"],
   ["/garage-log", "Garage Log", "Every video, newest first"],
   ["/ecu-lab", "ECU Lab", "Free engine-tuning simulator"],
   ["/meets", "Meets", "Where to find the cars"],
-  ["/story", "Story", "The brand and the crew"],
+  ["/story", "Story", "Why Caribou, and the mission"],
 ];
 
 function Drawer() {
