@@ -50,3 +50,9 @@ A lot of a tune's power comes from timing, and the best timing lives just short 
 A good tune finds the line, then backs off and leaves some room for a hot day or a bad tank of gas.
 
 [ECU Lab](/ecu-lab/) models knock the same way, so you can push timing in the sim, watch knock show up and figure out what moves it without risking a real engine. Seeing knock in your own logs? [Send me the details](/consulting/) and I'll take a look.
+
+## Sources
+
+- [Wikipedia: Engine knocking](https://en.wikipedia.org/wiki/Engine_knocking) (end-gas autoignition, pre-ignition, knock sensors and timing retard)
+- [Wikipedia: Octane rating](https://en.wikipedia.org/wiki/Octane_rating)
+- [HP Academy: Choosing the correct AFR](https://www.hpacademy.com/courses/efi-tuning-fundamentals/air-fuel-ratio-choosing-the-correct-afr/) (richer mixtures to control knock under boost)

@@ -48,3 +48,11 @@ If somebody's tune skips the logging, walk away.
 ## Learn it without breaking anything
 
 That change it, pull it, read it loop is exactly what [ECU Lab](/ecu-lab/) lets you practice. Same kind of tables, real pulls, and it tells you why the engine did what it did. Thinking about a tune for your own car and want to know if it's worth it? [Ask me](/consulting/).
+
+## Sources
+
+- [Haltech: VQ35DE engine notes](https://support.haltech.com/portal/en/kb/articles/vq35de-engine) (drive-by-wire throttle and variable cam timing on the VQ35DE)
+- [Wikipedia: Nissan VQ engine](https://en.wikipedia.org/wiki/Nissan_VQ_engine) (variable intake cam timing on the VQ35DE, intake and exhaust on later VQs)
+- [Wikipedia: Engine control unit](https://en.wikipedia.org/wiki/Engine_control_unit)
+- [Wikipedia: Engine knocking](https://en.wikipedia.org/wiki/Engine_knocking) (why ignition advance is limited by knock)
+- [HP Academy: Choosing the correct AFR](https://www.hpacademy.com/courses/efi-tuning-fundamentals/air-fuel-ratio-choosing-the-correct-afr/)

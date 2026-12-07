@@ -9,7 +9,7 @@ Just about every 350Z owner buys an intake first. It's cheap, it goes on in an a
 
 ## The stock intake isn't the problem
 
-Nissan had to make that intake quiet, cheap, filter well and keep water out. They still wanted the engine to breathe, and on a naturally aspirated VQ at stock power, the factory airbox, filter and tube aren't much of a restriction. That's the main reason a bolt-on intake by itself doesn't do a whole lot.
+Nissan had to make that intake quiet, cheap, filter well and keep water out. They still wanted the engine to breathe, and on a naturally aspirated VQ at stock power, the factory airbox, filter and tube aren't the big restriction people think they are. That's the main reason a bolt-on intake by itself doesn't do a whole lot.
 
 Where an intake can help is air temperature. Colder air is denser, denser air has more oxygen, and more oxygen means you can burn more fuel. A filter pulling from behind the headlight or down in the bumper sees cooler air than one sitting next to a hot motor.
 
@@ -21,7 +21,7 @@ This is the part people skip. The MAF sensor measures the air coming in, and the
 
 Some intakes keep the factory MAF housing for exactly that reason. Others don't, and then the car needs a tune to rescale the sensor. Skip the tune and the fueling drifts lean or rich. You can end up with less power than you started with, a lumpy idle or a check engine light.
 
-Know what you've got before you order. The 2003 to 2006 cars (VQ35DE) run a single intake with one MAF. The 2007 and 2008 cars (VQ35HR) have two intakes and two MAFs. The parts don't swap between them.
+Know what you've got before you order. The 2003 to 2006 cars (VQ35DE) breathe through a single intake and one throttle body. The 2007 and 2008 cars (VQ35HR) went to a dual intake with two throttle bodies. Intakes don't swap between the two.
 
 ## Don't believe the dyno sheet on the box
 
@@ -44,3 +44,13 @@ And make sure everything's tight. A leak or a loose coupler after the MAF lets i
 On its own, it's a sound mod with a small bump at best. It earns its keep as part of a package with exhaust and a tune, where the tune sets fuel and timing to match what the engine's breathing now. Planning a build? Buy parts in the order the tune is going to use them.
 
 Want to see how air, fuel and timing tie together before you spend a dime? Mess around in [ECU Lab](/ecu-lab/). It's free, and nothing in there makes power the physics doesn't back up. Want a straight answer about your own car? [Hit me up](/consulting/).
+
+## Sources
+
+- [Haltech: VQ35DE engine notes](https://support.haltech.com/portal/en/kb/articles/vq35de-engine) (single drive-by-wire throttle body on the VQ35DE)
+- [Wikipedia: Nissan VQ engine](https://en.wikipedia.org/wiki/Nissan_VQ_engine) (the VQ35HR's dual-path intake with two air cleaners and two throttle bodies)
+- [CarScout: Nissan 350Z buyer's guide](https://usecarscout.com/blog/used-nissan-350z-z33-buying-guide) (dual intake throttles on the 2007 and later cars)
+- [Wikipedia: Nissan 350Z](https://en.wikipedia.org/wiki/Nissan_350Z) (VQ35HR introduced for 2007)
+- [EcuTek: How to rescale your MAF for intake changes](https://ecutek.atlassian.net/wiki/x/OgAV) (a bigger MAF housing changes the reading for the same airflow)
+- [HP Academy: Advanced tuning, MAF rescaling](https://hpacademy.com/courses/practical-reflash-tuning/advanced-tuning-maf-rescaling)
+- [Wikipedia: Hydrolock](https://en.wikipedia.org/wiki/Hydrolock) (water ingestion and bent connecting rods)

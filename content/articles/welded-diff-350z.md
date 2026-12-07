@@ -41,7 +41,7 @@ One more thing. A bad weld cracks. If you're going to do it, have somebody who c
 
 ## The other options
 
-A lot of 350Zs came from the factory with a viscous limited slip. That's a lot of years and a lot of miles ago. Plenty of them don't do much of anything anymore.
+A lot of 350Zs came from the factory with a viscous limited slip. The base car didn't get one. That's a lot of years and a lot of miles ago. Plenty of them don't do much of anything anymore.
 
 A clutch-type LSD (one-way, 1.5-way or two-way) locks up under power, and depending on the type, on decel too. It's more predictable than a tired viscous, you can adjust it, and it's much better behaved on the street than a weld. It also costs a whole lot more.
 
@@ -52,3 +52,11 @@ A helical, Torsen-style diff is smooth and easy to live with and great for grip 
 If the car is mostly a drift car and money's tight, nothing beats a welded diff for the price. If it's your daily and it sees a track day now and then, buy a real LSD. That's money well spent.
 
 Not sure which way to go on yours? Send me the details through [consulting](/consulting/) and I'll give it to you straight.
+
+## Sources
+
+- [Jalopnik: The pros and cons of welding a car's differential](https://jalopnik.com/the-pros-and-cons-of-welding-a-cars-differential-1787729087)
+- [Car Throttle: Readers' reviews of daily driving a welded differential](https://www.carthrottle.com/news/readers-reviews-daily-driving-welded-differential)
+- [Fast Car: Limited slip differential guide](https://www.fastcar.co.uk/tuning/fast-car-limited-slip-differential-guide-lsd/) (one-way, 1.5-way and two-way)
+- [Wikipedia: Limited-slip differential](https://en.wikipedia.org/wiki/Limited-slip_differential) (viscous, clutch-type and Torsen designs)
+- [Brian's Garage: 350Z model and trim differences](https://briansgarage.substack.com/p/350z-model-and-trim-differences) (base model had no VLSD)

@@ -15,7 +15,7 @@ VE is how well the engine fills its cylinders compared to how much they could ho
 
 A 3.5 liter engine sweeps 3.5 liters every two turns of the crank. It never fills all of it. The intake fights it, the valve timing helps or hurts depending on RPM, the exhaust either pulls the cylinder clean or doesn't. VE is the number that sums all that up at a given RPM and load.
 
-A good naturally aspirated engine can get close to 100%, sometimes a little past, right around the torque peak where the intake and exhaust are working together. At idle it's nowhere near that.
+A good naturally aspirated engine can get close to 100%, and a well-tuned one can get past it right around the torque peak, where the intake and exhaust are working together. Street engines more often live somewhere in the 70s to 90s. At idle it's nowhere near that.
 
 ## How the ECU uses it
 
@@ -48,3 +48,11 @@ On a stock-ECU 350Z or G37 you won't find a VE table to edit. Those cars meter a
 ## Try it before you touch a car
 
 [ECU Lab](/ecu-lab/) has a VE table on a simulated VQ35DE. Knock a cell down 10%, make a pull, and watch what happens to the mixture and the power. Ten minutes of that will teach you more than an hour of reading.
+
+## Sources
+
+- [Wikipedia: Volumetric efficiency](https://en.wikipedia.org/wiki/Volumetric_efficiency) (definition, typical values, VE above 100%)
+- [Summit Racing: Volumetric efficiency](https://help.summitracing.com/knowledgebase/article/SR-04741/en-us) (typical street and race VE)
+- [HP Academy forum: More than 100% VE on NA engines](https://www.hpacademy.com/forum/efi-tuning/show/more-than-100-ve-on-na-engines)
+- [Wikipedia: MAP sensor](https://en.wikipedia.org/wiki/MAP_sensor) (speed-density air calculation)
+- [Haltech: VQ35DE engine notes](https://support.haltech.com/portal/en/kb/articles/vq35de-engine)
