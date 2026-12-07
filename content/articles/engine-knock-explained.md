@@ -1,43 +1,52 @@
 ---
 title: "Engine Knock Explained: What It Is and Why It Kills Engines"
-description: What engine knock (detonation) actually is, what causes it, how your ECU's knock sensors react, and why it's the limit every tune runs into.
+description: What engine knock (detonation) really is, what causes it, how your ECU's knock sensors react, and why it's the wall every tune runs into.
 date: 2026-12-07
 category: Tuning
 draft: true
 ---
-Every tune eventually runs into the same wall: knock. It's the reason you can't just keep adding timing or boost, and it's one of the main ways a tune goes wrong. Here's what's happening inside the cylinder.
+Every tune runs into the same wall sooner or later. Knock. It's the reason you can't keep throwing timing or boost at an engine, and it's one of the main ways a tune goes bad. So let's look at what's actually going on in the cylinder.
 
-## Normal combustion
+## When it's working right
 
-When the spark plug fires, a flame front starts at the plug and spreads smoothly across the combustion chamber. Pressure rises in a controlled way and pushes the piston down. The tuner times the spark so peak pressure arrives just after the piston passes top dead centre, where it does the most useful work.
+The plug fires and a flame starts right at the plug. It spreads across the chamber smooth and controlled, pressure builds, and the piston gets pushed down. You time that spark so peak pressure shows up just after top dead center. That's where it does the most work.
 
 ## What knock is
 
-As that flame spreads, it heats and compresses the mixture it hasn't reached yet (the *end gas*). If the end gas gets hot enough under enough pressure, it ignites on its own before the flame arrives. Now two fronts collide, and the pressure spikes sharply instead of rising smoothly.
+As the flame moves across the chamber, it's squeezing and heating the mixture it hasn't gotten to yet. That's the end gas. Get the end gas hot enough under enough pressure and it lights off on its own before the flame ever gets there.
 
-That spike rings through the engine block, which is where the metallic pinging sound comes from. It's also called *detonation*. Light knock wastes power. Heavy or sustained knock can crack pistons, break ring lands and damage head gaskets and bearings.
+Now you've got two flame fronts slamming into each other. Instead of pressure building smooth, it spikes.
+
+That spike rings through the block, and that's the ping you hear. Some people call it detonation. A little bit costs you power. A lot of it, or knock that keeps going, cracks pistons, breaks ring lands and takes out head gaskets and bearings.
 
 ## Knock isn't pre-ignition
 
-*Pre-ignition* is different. The mixture lights before the spark fires at all, usually off a hot spot such as a glowing plug tip or a carbon deposit. It's less common and often more destructive, and the ECU can do far less about it, because it isn't a timing problem.
+Pre-ignition is a different animal. The mixture lights before the plug even fires, usually off a hot spot like a glowing plug tip or a chunk of carbon. It's less common and usually does more damage. And the ECU can't do much about it, because it isn't a timing problem.
 
-## What causes knock
+## What causes it
 
-- **Too much ignition timing.** More advance raises cylinder pressure and temperature.
-- **Fuel with too little octane.** Octane rating is a fuel's resistance to knock. Higher octane resists it better.
-- **Heat.** Hot intake air, a hot engine and a hot day all push the end gas closer to igniting on its own.
-- **Lean mixtures under load.** Less fuel means less cooling.
-- **Higher cylinder pressure.** More compression or more boost raises the risk.
-- **Carbon deposits.** These can raise effective compression and create hot spots.
+Too much timing. More advance means more pressure and more heat in the cylinder.
 
-## How the ECU fights it
+Not enough octane. Octane is just how well the fuel resists knock. Higher octane holds off longer.
 
-Modern engines, the VQ family included, have knock sensors bolted to the block. They're essentially microphones tuned to knock's frequency. When the ECU hears knock, it retards ignition timing, then slowly adds it back once the knock stops.
+Heat. Hot intake air, a hot engine, a hot day. They all push the end gas closer to going off on its own.
 
-That protection is good, but it isn't a licence to ignore knock. Timing being pulled means lost power, and a sensor can mistake other engine noise for knock, or miss real knock. Tuners log knock activity on every run for exactly that reason.
+Running lean under load. Less fuel means less cooling.
 
-## Why it's the limit every tune hits
+More cylinder pressure. More compression, more boost, more risk.
 
-Most of the power in a tune comes from ignition timing, and the most useful timing sits just short of where knock begins. Better fuel, cooler air and sensible fueling move that line further out. That's why E85 and intercooling matter so much on boosted builds. A good tune finds the line, then backs off enough to leave a margin for a hot day or a bad tank of fuel.
+Carbon buildup. It bumps the effective compression and gives you hot spots.
 
-[ECU Lab](/ecu-lab) models knock the same way, so you can push timing in the simulator, watch knock appear and see what moves it, without putting a real engine at risk. If you're seeing knock in your own logs, [send me the details](/consulting) and I'll take a look.
+## What the ECU does about it
+
+Modern engines, VQs included, have knock sensors bolted to the block. Think of them as microphones listening for knock's frequency. When the ECU hears it, it pulls timing, then slowly adds it back once things settle down.
+
+That's good protection. It isn't permission to ignore knock. Pulled timing means lost power, and a sensor can mistake other engine noise for knock or miss the real thing. That's why you log knock on every single pull.
+
+## Why every tune hits this wall
+
+A lot of a tune's power comes from timing, and the best timing lives just short of where knock starts. Better fuel, cooler air and good fueling move that line further out. That's why E85 and intercooling make such a big difference on boosted cars.
+
+A good tune finds the line, then backs off and leaves some room for a hot day or a bad tank of gas.
+
+[ECU Lab](/ecu-lab/) models knock the same way, so you can push timing in the sim, watch knock show up and figure out what moves it without risking a real engine. Seeing knock in your own logs? [Send me the details](/consulting/) and I'll take a look.

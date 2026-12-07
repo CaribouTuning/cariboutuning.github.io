@@ -1,49 +1,48 @@
 ---
 title: "Air-Fuel Ratio and Lambda Explained"
-description: What AFR and lambda mean, why 14.7:1 matters on gasoline, what rich and lean really do, and how to read a wideband gauge without panicking.
+description: What AFR and lambda mean, why 14.7 to 1 matters on gas, what rich and lean really do to an engine, and how to read a wideband without panicking.
 date: 2026-12-07
 category: Tuning
 draft: true
 ---
-If you've ever watched a wideband gauge flicker during a pull, you've seen air-fuel ratio. It's one of the most important numbers in tuning and one of the most misread. Here's how it works.
+If you've ever watched a wideband gauge bounce around during a pull, you've seen air-fuel ratio. It's one of the most important numbers in tuning, and one of the most misread. Let's clear it up.
 
 ## The ratio
 
-Air-fuel ratio (AFR) is the mass of air divided by the mass of fuel going into the engine. For gasoline, about 14.7 parts air to 1 part fuel is *stoichiometric*: exactly enough oxygen to burn all of the fuel, with nothing left over on either side.
+AFR is the mass of air going in divided by the mass of fuel. On gasoline, about 14.7 parts air to 1 part fuel is stoichiometric. That's exactly enough oxygen to burn all the fuel, nothing left over on either side.
 
-- **Rich** means more fuel than that (a lower number, like 12.5:1).
-- **Lean** means less fuel (a higher number, like 16:1).
+Lower than that, like 12.5, is rich. More fuel. Higher, like 16, is lean. Less fuel.
 
-## Why tuners talk in lambda
+## Why tuners talk lambda
 
-The 14.7 figure only applies to gasoline. Ethanol's stoichiometric ratio is about 9 to 1, and E85 lands near 9.8 to 1. Comparing AFR numbers across fuels gets confusing fast.
+That 14.7 only works for gasoline. Pure ethanol is stoich at about 9 to 1. E85 is around 9.8. Start comparing AFR numbers across fuels and it gets confusing fast.
 
-Lambda fixes that. It's the actual ratio divided by the stoichiometric ratio for whatever fuel is in the tank:
+Lambda fixes that. It's your actual ratio divided by stoich for whatever fuel's in the tank. Lambda 1.00 is stoich on anything. Under 1 is rich. Over 1 is lean.
 
-- **λ = 1.00** is stoichiometric on any fuel.
-- **Below 1.00** is rich.
-- **Above 1.00** is lean.
+So 12.6 on gas and about 8.4 on E85 are both right around lambda 0.86. Same mixture, different fuel. That's why most of us, and most modern tuning software, work in lambda.
 
-So 12.6:1 on gasoline and about 8.4:1 on E85 are both roughly λ 0.86. Same mixture, different fuel. That's why many tuners and most modern tuning software work in lambda.
+## What the engine wants
 
-## What the engine wants, and when
+At idle and cruise, the ECU shoots for stoich. That's what the catalytic converter needs to do its job, and it's efficient.
 
-**At idle and cruise** the ECU aims for stoichiometric. That's what the catalytic converter needs to clean up the exhaust, and it's efficient.
+At wide open throttle it runs richer. Naturally aspirated gas engines usually land somewhere in the high 12s to around 13 to 1. Boosted engines run richer than that, because the extra fuel soaks up heat and helps hold off knock. The exact number depends on the engine, the fuel and the guy tuning it. Those are ranges, not gospel.
 
-**At wide-open throttle** engines run richer than stoichiometric. Naturally aspirated gasoline engines commonly run somewhere in the high 12s to around 13 to 1. Boosted engines usually run richer still, because the extra fuel absorbs heat and helps hold off knock. The exact target depends on the engine, the fuel and the tuner, so treat these as ranges, not rules.
+## Rich vs lean
 
-## What rich and lean actually do
+Too rich wastes fuel, washes oil off the cylinder walls, fouls plugs and costs you some power. It's not great, but it's not usually what kills engines.
 
-Too rich wastes fuel, can wash oil off the cylinder walls, fouls plugs and costs some power. Too lean under load is the dangerous one. Combustion gets hotter, knock becomes more likely, and pistons and valves can be damaged. That's why tuners err slightly rich at full throttle rather than chasing the last bit of power.
+Lean under load is the one that does. Combustion gets hotter, knock gets more likely, and pistons and valves start getting hurt. That's why every good tuner errs a little rich at wide open throttle instead of chasing that last couple horsepower.
 
-## Narrowband versus wideband
+## Narrowband vs wideband
 
-Factory oxygen sensors are usually *narrowband*. They're good at telling the ECU whether the mixture is richer or leaner than stoichiometric, which is all they need for cruise. They can't tell you whether wide-open throttle is at 12.0 or 13.0.
+Your factory O2 sensors are probably narrowband. They're good at telling the ECU richer or leaner than stoich, which is all it needs at cruise. They can't tell you if you're at 12.0 or 13.0 at full throttle.
 
-A *wideband* sensor and gauge measure a wide range accurately. If you're modifying a car or tuning one, a wideband is one of the first tools to own.
+A wideband can. If you're modding a car or tuning one, a wideband is one of the first tools you buy. Period.
 
-## Reading the gauge without panicking
+## Don't panic at the gauge
 
-A quick lean spike when you lift off the throttle is normal: many ECUs cut fuel on deceleration, and the gauge reads very lean while that happens. What matters is the mixture under steady load and at full throttle. Log it rather than staring at it, and read the log afterwards.
+You let off the gas and the gauge shoots way lean. Relax. A lot of ECUs cut fuel on decel, and the gauge reads lean while that's happening. That's normal.
 
-You can watch AFR, lambda and knock respond to every fuel and timing change in [ECU Lab](/ecu-lab), with nothing at stake. If your own car's numbers look wrong and you want them checked, [send me the details](/consulting).
+What matters is what it's doing under steady load and at wide open throttle. And don't stare at the gauge while you're driving. Log it, then read the log.
+
+You can watch AFR, lambda and knock react to every fuel and timing change in [ECU Lab](/ecu-lab/) with nothing on the line. Got numbers on your own car that don't look right? [Send them over](/consulting/).

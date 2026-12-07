@@ -1,59 +1,50 @@
 ---
 title: What a VE Table Actually Does
-description: Volumetric efficiency explained without the gatekeeping — what the numbers in a VE table mean, how the ECU uses them to fuel the engine, and how to correct one from a wideband log.
+description: Volumetric efficiency explained without the gatekeeping. What the numbers in a VE table mean, how the ECU fuels off them, and how to correct one from a wideband log.
 date: 2026-12-07
 category: Engine management
 draft: true
 ---
-Open almost any speed-density tune and the biggest table in it is the VE table. It's also the one people change most often without knowing what it represents. Here's what it is, how the ECU uses it, and how to correct it properly.
+Open up any speed-density tune and the biggest table staring back at you is VE. It's also the table that gets abused the most. People drag cells up and down until the wideband looks right and call it tuned. That works right up until it doesn't.
 
-## Volumetric efficiency, in one sentence
+So let's get straight on what it is.
 
-Volumetric efficiency (VE) is how much air an engine actually gets into the cylinder compared with how much it could hold in theory, written as a percentage.
+## Volumetric efficiency
 
-A 3.5-liter engine sweeps 3.5 liters of volume every two revolutions. It never fills all of it perfectly. Intake restriction, valve timing, exhaust scavenging and the speed of the air all change how well the cylinder fills at each RPM and load. VE is the number that describes that.
+VE is how well the engine fills its cylinders compared to how much they could hold on paper. That's it. It's a percentage.
 
-A good naturally aspirated engine can approach or slightly pass 100% near its torque peak, thanks to intake and exhaust tuning. At idle and light throttle it's much lower.
+A 3.5 liter engine sweeps 3.5 liters every two turns of the crank. It never fills all of it. The intake fights it, the valve timing helps or hurts depending on RPM, the exhaust either pulls the cylinder clean or doesn't. VE is the number that sums all that up at a given RPM and load.
+
+A good naturally aspirated engine can get close to 100%, sometimes a little past, right around the torque peak where the intake and exhaust are working together. At idle it's nowhere near that.
 
 ## How the ECU uses it
 
-On a speed-density system, the ECU doesn't measure airflow directly. It works it out from what it can measure:
+A speed-density ECU doesn't measure airflow. It figures it out. It knows manifold pressure, intake air temp, RPM and displacement. The VE table tells it how well the engine is actually breathing at that spot. Put those together and it knows how much air went into the cylinder.
 
-- **Manifold pressure (MAP)** — how dense the air in the intake is
-- **Intake air temperature (IAT)** — colder air is denser
-- **RPM** — how many times per second the cylinders fill
-- **Displacement** — how big the cylinders are
-- **VE** — how well they actually fill at this RPM and load
+Divide that by your target air-fuel ratio and you've got the fuel it needs. Run that through the injector data and you've got a pulse width.
 
-From those it calculates the mass of air going into each cylinder. It divides that by the target air-fuel ratio to get the fuel needed, then uses the injector data to turn that into an injector pulse width.
+Read that again, because it's the whole point. **The VE table is not a fuel table.** It's the ECU's picture of how the engine breathes. Get that picture right and the engine hits whatever mixture you ask for, every time.
 
-So the VE table isn't a fuel table. It's the ECU's model of the engine's breathing. If that model is right, the engine hits whatever air-fuel ratio you ask for.
+## Where people go wrong
 
-## What it isn't
+If you want it richer at wide open throttle, change the target. That's what the lambda or AFR target table is for. Don't bend VE to do it. The moment you do, the ECU's idea of airflow is wrong, and anything else that leans on that number is wrong with it.
 
-Two common mistakes:
+Same goes for injectors. If the flow rate or the dead time is off, the error shows up as a lean or rich condition, and it's real tempting to just fix it in VE. Don't. Get the injector data right first. Otherwise your VE table soaks up an error that moves around with fuel pressure and battery voltage, and you'll chase it forever.
 
-1. **Using VE to change the mixture.** If you want the engine richer at wide-open throttle, change the target AFR (lambda) table. Bending the VE table to make it richer means the ECU's air model is now wrong, and everything that depends on it is wrong with it.
-2. **Fixing injector problems in the VE table.** If the injector flow rate or dead time (latency) is wrong, the error shows up as a lean or rich mixture, and it's tempting to "fix" it in VE. Get the injector data right first, or the VE table ends up soaking up errors that change with fuel pressure and battery voltage.
+## Correcting it from a log
 
-## Correcting a VE table from a log
-
-With a wideband oxygen sensor and correct injector data, the correction is simple arithmetic. For each cell you have good data in:
+Wideband in, injector data right. Now it's just math. For every cell you've got good steady data in:
 
 `new VE = old VE × (measured AFR ÷ target AFR)`
 
-If the target was 13.0 and the wideband read 13.6, the engine got more air than the ECU thought. 13.6 ÷ 13.0 is about 1.046, so that cell's VE goes up by about 4.6%.
+Say you asked for 13.0 and the wideband read 13.6. The engine got more air than the ECU thought. 13.6 divided by 13.0 is about 1.046, so that cell comes up about 4.6%.
 
-A few rules that save time:
+Only correct cells where the engine was sitting steady. Throw out tip-in, throw out decel, throw out anything transient. Smooth the table when you're done, because a real engine doesn't have cliffs between neighboring cells. Then log it again. It takes a few passes. That's normal.
 
-- Only correct cells you have steady data in. Ignore transients, tip-in and decel.
-- Smooth the table afterwards. Real engines don't have sharp steps between neighbouring cells.
-- Make a few passes. Each pass gets closer.
+## The factory Nissan ECU
 
-## What about Nissan's factory ECU?
+On a stock-ECU 350Z or G37 you won't find a VE table to edit. Those cars meter air with a mass airflow sensor. The job there is getting the MAF scaling right. Same idea though. Give the ECU the truth about how much air is coming in and the fuel takes care of itself.
 
-The factory ECUs on the 350Z and G37 meter air with a mass airflow (MAF) sensor instead, so there's no VE table to edit on a stock-ECU tune. The equivalent job there is getting the MAF scaling right. The idea is the same: give the ECU an accurate picture of how much air is coming in, and let the fuel follow.
+## Try it before you touch a car
 
-## Try it without risking an engine
-
-[ECU Lab](/ecu-lab/) has a VE table you can edit on a simulated VQ35DE. Pull a cell down 10%, make a pull on the dyno, and watch what the mixture and power do. It's the fastest way to make the idea stick.
+[ECU Lab](/ecu-lab/) has a VE table on a simulated VQ35DE. Knock a cell down 10%, make a pull, and watch what happens to the mixture and the power. Ten minutes of that will teach you more than an hour of reading.
