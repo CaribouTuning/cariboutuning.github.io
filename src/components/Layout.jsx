@@ -23,6 +23,10 @@ const OVER = /^\/(?:|story|consulting|builds(?:\/[^/]+)?|garage-log(?:\/[^/]+)?|
 /* ...except where the top of the page is half bright photo: there the header stays solid so the links stay readable. */
 const SOLID = /^\/consulting\/?$/;
 
+/** A pre-filled order email, used when the maker's checkout page gives someone trouble. */
+const orderMail = (lines) => `mailto:${site.email}?subject=${encodeURIComponent("Hat order")}&body=${encodeURIComponent(
+  "I'd like to order:\n" + lines.map((l) => `${l.qty} x ${cart.product(l.id)?.name} (${Object.values(l.opt).join(", ")})`).join("\n") + "\n\nShip to (name, address):\n")}`;
+
 function Drawer() {
   const { lines, open } = useCart();
   const { sub } = cart.totals();
@@ -61,7 +65,8 @@ function Drawer() {
             <div className="sum"><span>Shipping and tax</span><span>Calculated at checkout</span></div>
             <div className="sum total"><span>Total</span><span>{money(sub)}</span></div>
             <a className="btn full" href={first.checkoutUrl} target="_blank" rel="noopener">Check out</a>
-            <p className="note">Checkout opens our maker's secure order page (Stitch Monkeys, San Antonio). Choose the same quantity there to complete your order.</p>
+            <p className="note">Checkout and payment happen on our maker's secure order page (Stitch Monkeys, San Antonio). Your cart doesn't carry over, so add {lines.reduce((n, l) => n + l.qty, 0) === 1 ? "the hat" : `${lines.reduce((n, l) => n + l.qty, 0)} hats`} there.</p>
+            <p className="note">Trouble checking out? <a className="link" href={orderMail(lines)}>Order by email</a> and we'll sort it out.</p>
           </footer>
         )}
       </aside>

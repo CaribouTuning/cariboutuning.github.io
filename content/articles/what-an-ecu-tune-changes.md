@@ -26,7 +26,7 @@ If the car's got different injectors or a different intake, this is also where t
 
 ### Ignition timing
 
-This is where a lot of a tune's power comes from. Fire the plug earlier and the burning mixture has more time to shove the piston down. Fire it too early and the engine knocks, and knock breaks parts. A good tune finds the most torque it can get without knock, on the gas you really run.
+This is where a lot of a tune's power comes from. The mixture takes time to burn, so the plug fires before the piston reaches the top. Get the timing right and peak cylinder pressure lands right where it shoves the piston down hardest. Fire it too early and the engine knocks, and knock breaks parts. A good tune finds the most torque it can get without knock, on the gas you really run.
 
 ### Cam timing
 

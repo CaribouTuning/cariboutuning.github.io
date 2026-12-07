@@ -3,7 +3,7 @@ title: "Welded Diff on a 350Z: What It Does and What It Costs You"
 description: What welding a differential really changes, why drifters do it, and what you give up on the street, from the owner of a 350Z that runs one.
 date: 2026-12-07
 category: Builds
-draft: true
+draft: false
 image: /photos/z-field.jpg
 imagePos: 50% 68%
 imageAlt: The Caribou 350Z on a dirt lot in Texas

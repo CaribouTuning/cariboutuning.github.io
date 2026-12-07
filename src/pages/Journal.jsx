@@ -56,7 +56,7 @@ export function Journal() {
           <Banner to={`/journal/${lead.slug}`} img={lead.image || PHOTOS.hero} pos={lead.pos} alt={lead.alt || lead.title}
             className="j-feature" title={accent(lead.title)} text={`${lead.category} · ${lead.minutes} min read. ${lead.description}`} cta="Read the article" />
 
-          <section className="sec cream"><div className="wrap">
+          {rest.length > 0 && <section className="sec cream"><div className="wrap">
             <div className="sec-head row" data-reveal>
               <div><Eyebrow>{cat === "All" ? "More articles" : cat}</Eyebrow><h2 className="t-display">Straight answers <i>from the garage.</i></h2></div>
               {cats.length > 1 && (
@@ -82,7 +82,7 @@ export function Journal() {
               ))}
             </ol>
             <p className="j-rss"><a className="arrow" href="/feed.xml">Follow by RSS</a></p>
-          </div></section>
+          </div></section>}
 
           <section className="sec red cta"><div className="wrap cta-in" data-reveal>
             <h2 className="t-display">Got a question <i>about your car?</i></h2>

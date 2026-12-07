@@ -48,7 +48,7 @@ That's good protection. It isn't permission to ignore knock. Pulled timing means
 
 ## Why every tune hits this wall
 
-A lot of a tune's power comes from timing, and the best timing lives just short of where knock starts. Better fuel, cooler air and good fueling move that line further out. That's why E85 and intercooling make such a big difference on boosted cars.
+A lot of a tune's power comes from timing. You're after the timing that makes the most torque, but on a lot of engines, especially on pump gas or under boost, knock shows up before you get there. So knock sets the limit. Better fuel, cooler air and good fueling push that limit further out. That's why E85 and intercooling make such a big difference on boosted cars.
 
 A good tune finds the line, then backs off and leaves some room for a hot day or a bad tank of gas.
 
