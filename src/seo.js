@@ -4,7 +4,7 @@ import { site } from "./config";
 const BRAND = "Caribou Tuning";
 const ORG = {
   "@type": "Organization", "@id": `${site.url}/#org`, name: BRAND, url: `${site.url}/`,
-  email: site.email, description: "Built from the garage. Built for legacy. A one-person Nissan VQ tuning, consulting and apparel brand from San Antonio, Texas, named after the C-7A Caribou.", slogan: "Built from the garage. Built for legacy.",
+  email: site.email, logo: `${site.url}/crest-512.png`, image: `${site.url}/crest-512.png`, description: "Built from the garage. Built for legacy. A one-person Nissan VQ tuning, consulting and apparel brand from San Antonio, Texas, named after the C-7A Caribou.", slogan: "Built from the garage. Built for legacy.",
   areaServed: { "@type": "City", name: "San Antonio, TX" },
   sameAs: site.socials.filter((s) => s.url.startsWith("http")).map((s) => s.url),
   founder: { "@type": "Person", name: "Matthew Pease" },

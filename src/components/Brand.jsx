@@ -23,6 +23,7 @@ export function StoryChapter({ n = "01" }) {
         <div className="story-side">
           <Tag n={n}>Why “Caribou”</Tag>
           <h2 className="t-display">{B.nameTitle}</h2>
+          <img className="story-crest" src="/crest.svg" alt="The Caribou crest: a caribou skeleton and a C-7A on approach" width="220" height="234" loading="lazy" />
           <Plate rows={B.plane} className="box" />
         </div>
         <div className="story-body">

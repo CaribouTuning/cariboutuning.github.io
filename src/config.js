@@ -48,7 +48,7 @@ export const site = {
     values: [
       ["Built, not bought", "Every part on these cars is paid for out of pocket or by apparel sales."],
       ["Out in the open", "The wins, the stripped bolts and the 2 a.m. parts runs all end up on camera. What I learn, you learn."],
-      ["Legal and honest", "Every tune and recommendation stays within the law, and I only claim what I can back up."],
+      ["Straight answers", "I only claim what I can back up, and I'll tell you when a part isn't worth the money."],
     ],
   },
 

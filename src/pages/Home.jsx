@@ -34,6 +34,7 @@ export default function Home() {
             </div>
             <span className="cover-sub">{B.tagline.join(" ")}</span>
             <span className="cover-line"><b>The 350Z project</b><b>as it sits</b></span>
+            <img className="cover-crest" src="/crest.svg" alt="" width="64" height="68" />
           </Link>
           <div className="cover-copy">
             <Tag>Our mission</Tag>

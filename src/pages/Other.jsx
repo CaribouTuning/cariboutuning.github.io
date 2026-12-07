@@ -64,13 +64,13 @@ export function Consulting() {
       <PageHead crumbs={["Consulting"]} tag="Consulting" title="Tuning and performance consulting" lead="One-on-one help with your car, from planning a build to sorting out a tune. Based in San Antonio, TX." />
       <section className="section" style={{ paddingTop: 32 }}><div className="wrap cols2">
         <div>
-          <ul className="svc">{site.services.map(([n, d]) => <li key={n}><h2 className="t-h3">{n}</h2><p className="t-muted">{d}</p></li>)}</ul>
+          <ol className="svc">{site.services.map(([n, d], i) => <li key={n}><span className="num">{String(i + 1).padStart(2, "0")}</span><div><h2 className="t-h3">{n}</h2><p className="t-muted">{d}</p></div></li>)}</ol>
+          <figure className="founder"><Photo src={PHOTOS.zDriver} pos="50% 45%" alt="Matthew Pease with the 350Z" sizes="(max-width: 860px) 100vw, 40vw" /><figcaption>Matthew Pease, founder, with the 350Z</figcaption></figure>
         </div>
         <div className="prose">
           <h2 className="t-h2" style={{ marginBottom: 16 }}>How it works</h2>
           <p>Email me your car, what's been done to it and what you want from it. I'll reply with whether I can help and what it will cost before anything is booked.</p>
           <p>My own cars are a VQ35DE 350Z and a VQ37VHR G37, so Nissan VQ platforms are where I know the most. If you drive something else, ask anyway. I'll tell you straight if it's outside what I know.</p>
-          <p className="t-muted">Everything I recommend stays within the law. No emissions deletes, no defeat devices.</p>
           <div className="actions" style={{ marginTop: 24 }}><a className="btn primary" href={consultMail}>Email about a consultation</a><Link className="more" to="/story">Who you'd be talking to</Link></div>
           <p className="t-small t-muted" style={{ marginTop: 16 }}>{site.email}</p>
         </div>

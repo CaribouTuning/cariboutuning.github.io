@@ -71,7 +71,7 @@ export default function Layout() {
     <>
       <header className="head">
         <div className="wrap bar">
-          <Link to="/" className="mark" aria-label="Caribou Tuning, home"><b>CARIBOU</b><span>TUNING</span></Link>
+          <Link to="/" className="mark" aria-label="Caribou Tuning, home"><img src="/crest.svg" alt="" width="48" height="51" /><span>TUNING</span></Link>
           <nav className="nav" aria-label="Main">{NAV.map(([to, name]) => <NavLink key={to} to={to}>{name}</NavLink>)}</nav>
           <button className="cartbtn" onClick={cart.open}>Cart{count > 0 ? <> (<b>{count}</b>)</> : ""}</button>
         </div>
@@ -81,7 +81,8 @@ export default function Layout() {
       <footer className="foot">
         <div className="wrap">
           <div className="cols">
-            <div>
+            <div className="foot-brand">
+              <img src="/crest.svg" alt="Caribou Tuning" width="88" height="94" loading="lazy" />
               <h4>Newsletter</h4>
               <p className="t-small" style={{ maxWidth: 380 }}>New drops, build updates and meet dates. A few emails a month at most.</p>
               <Join source="footer" />
