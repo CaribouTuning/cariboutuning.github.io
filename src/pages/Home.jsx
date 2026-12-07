@@ -14,19 +14,41 @@ export default function Home() {
   const hat = site.products[0];
   const vids = useVideos();
   const opt = Object.fromEntries(Object.entries(hat.options).map(([k, v]) => [k, v[0]]));
+  const B = site.brand;
   return (
     <>
-      <section className="wrap intro">
+      <section className="wrap intro story-first">
         <div>
-          <p className="t-label">San Antonio, Texas</p>
-          <h1 className="t-title" style={{ marginTop: 10 }}>Nissan VQ tuning, builds and apparel.</h1>
-          <p className="t-lead">Caribou Tuning is two cars, a four-person crew and a free ECU tuning simulator. Built by enthusiasts, for enthusiasts.</p>
-          <div className="actions"><Link className="btn primary" to="/shop/rope-hat">Shop Drop 001</Link><Link className="more" to="/builds">See the builds</Link></div>
+          <p className="t-label">{B.est}</p>
+          <h1 className="t-title hero-line" style={{ marginTop: 12 }}>{B.tagline[0]}<br />{B.tagline[1]}</h1>
+          <p className="t-lead">{B.intro}</p>
+          <div className="mission"><span className="t-label">Our mission</span><p>{B.mission}</p></div>
+          <div className="actions"><Link className="btn primary" to="/story">Read our story</Link><Link className="more" to="/shop/rope-hat">Shop Drop 001</Link></div>
         </div>
-        <Photo src={PHOTOS.hero} pos="40% 72%" alt="The Caribou Tuning 350Z at sunset" eager />
+        <Photo src={PHOTOS.crew} pos="50% 45%" alt="The Caribou Tuning crew with a build in progress" eager />
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section why">
+        <div className="wrap cols2">
+          <div>
+            <p className="t-label">Why “Caribou”</p>
+            <h2 className="t-title" style={{ marginTop: 10, fontSize: 32 }}>{B.nameTitle}</h2>
+          </div>
+          <div className="prose">
+            {B.nameStory.map((p, i) => <p key={i}>{p}</p>)}
+            <p className="sig">— {B.nameBy}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <ul className="values">{B.values.map(([h, t]) => <li key={h}><h3 className="t-h3">{h}</h3><p className="t-muted">{t}</p></li>)}</ul>
+          <p className="oneofus">{B.oneOfUs}</p>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="wrap">
           <h2 className="t-label" style={{ marginBottom: 12 }}>Explore</h2>
           <ul className="index">

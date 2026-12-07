@@ -56,22 +56,33 @@ export function EcuLab() {
 }
 
 export function Story() {
+  const B = site.brand;
   return (
     <>
-      <PageHead crumbs={["Story"]} title="Story" />
+      <PageHead crumbs={["Story"]} title={<>{B.tagline[0]}<br />{B.tagline[1]}</>} lead={B.intro} />
       <section className="section" style={{ paddingTop: 32 }}><div className="wrap">
         <Photo className="hero-img" src={PHOTOS.crew} pos="50% 45%" alt="The Caribou Tuning crew in the shop" style={{ marginTop: 0 }} />
-        <div className="cols2" style={{ marginTop: 48 }}>
-          <div className="prose">
-            <p><strong>Caribou Tuning is a Nissan VQ tuning and apparel brand from San Antonio, Texas.</strong></p>
-            <p>It started with two cars: a 350Z that's becoming a drift car one part at a time, and a G37 that gets driven every day. What we learn on them goes into the videos, the ECU Lab and the parts we choose.</p>
-            <p>The apparel pays for the builds. Every hat sold goes toward the next part on the 350Z, and the install shows up in the Garage Log.</p>
-          </div>
-          <div>
-            <h2 className="t-h2">Crew</h2>
-            <table className="dl" style={{ marginTop: 16 }}><tbody>{site.crew.map(([n, r]) => <tr key={n}><th>{r}</th><td>{n}</td></tr>)}</tbody></table>
-            <p style={{ marginTop: 24 }}><a className="more" href={`mailto:${site.email}`}>Email the crew</a></p>
-          </div>
+        <div className="mission wide"><span className="t-label">Our mission</span><p>{B.mission}</p></div>
+      </div></section>
+      <section className="section why"><div className="wrap cols2">
+        <div><p className="t-label">Why “Caribou”</p><h2 className="t-title" style={{ marginTop: 10, fontSize: 32 }}>{B.nameTitle}</h2></div>
+        <div className="prose">{B.nameStory.map((p, i) => <p key={i}>{p}</p>)}<p className="sig">— {B.nameBy}</p></div>
+      </div></section>
+      <section className="section"><div className="wrap">
+        <h2 className="t-h2" style={{ marginBottom: 20 }}>What we stand for</h2>
+        <ul className="values">{B.values.map(([h, t]) => <li key={h}><h3 className="t-h3">{h}</h3><p className="t-muted">{t}</p></li>)}</ul>
+        <p className="oneofus">{B.oneOfUs}</p>
+      </div></section>
+      <section className="section"><div className="wrap cols2">
+        <div className="prose">
+          <h2 className="t-h2" style={{ marginBottom: 16 }}>Today</h2>
+          <p>Two cars: a 2006 350Z that's becoming a drift car one part at a time, and a G37 that gets driven every day. What we learn on them goes into the Garage Log, the ECU Lab and the parts we choose.</p>
+          <p>The apparel pays for the builds. Every hat sold goes toward the next part on the 350Z, and the install shows up in the Garage Log.</p>
+        </div>
+        <div>
+          <h2 className="t-h2">Crew</h2>
+          <table className="dl" style={{ marginTop: 16 }}><tbody>{site.crew.map(([n, r]) => <tr key={n}><th>{r}</th><td>{n}</td></tr>)}</tbody></table>
+          <div className="actions" style={{ marginTop: 24 }}><Link className="btn primary" to="/shop/rope-hat">Fund the next part</Link><a className="more" href={`mailto:${site.email}`}>Email the crew</a></div>
         </div>
       </div></section>
     </>

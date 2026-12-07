@@ -26,6 +26,28 @@ export const PHOTOS = {
 };
 
 export const site = {
+  /* ---- Brand foundation. Tagline, name story and values are from Matthew's brief and the
+     original site copy. The mission line is a DRAFT written from those words; edit freely. ---- */
+  brand: {
+    est: "Est. in a parking lot · San Antonio, TX",
+    tagline: ["Built from the garage.", "Built for legacy."],
+    mission: "Build real cars the hard way, in the open and by the rules, and bring along everyone who's ever fixed a car they couldn't afford.",
+    intro: "Caribou is a crew of four building Nissan VQ cars after work, under streetlights, with whatever's in the toolbox. No shop. No sponsor. No excuses.",
+    nameTitle: "Named after a pilot.",
+    nameStory: [
+      "My grandfather flew the C-7A Caribou in Vietnam, a rugged, unglamorous cargo plane built to land on dirt strips nobody else could use. It wasn't the fastest thing in the sky. It just got the job done where it counted.",
+      "That's the whole idea. We're not building show cars with a sponsor's money. We're building real cars, and we're doing it the hard way because it's the only way we've got.",
+      "Caribou started with one beat-up Z and four guys who wouldn't shut up about it. It's still that. Now you can ride along.",
+    ],
+    nameBy: "Matthew Pease, founder",
+    oneOfUs: "If you've ever bought a car you couldn't afford to fix, and fixed it anyway, you're already one of us.",
+    values: [
+      ["Built, not bought", "No sponsor money. Every hat sold funds the next part on the 350Z."],
+      ["Out in the open", "The wins, the stripped bolts and the 2 a.m. parts runs all end up on camera."],
+      ["Ethical, moral, legal", "We tune and build within the law, and we only say what we can back up."],
+    ],
+  },
+
   email: "cariboutuning@gmail.com",
   location: "San Antonio, TX",
   url: "https://cariboutuning.github.io",
