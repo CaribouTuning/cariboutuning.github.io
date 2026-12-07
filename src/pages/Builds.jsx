@@ -12,18 +12,18 @@ const spec = (b, k) => b.specs.find((s) => s[0] === k)?.[1];
 export function Builds() {
   return (
     <>
-      <PageHead crumbs={["Builds"]} tag="Builds" title="Builds" lead="A project drift car and a daily driver. Every modification listed is on the car." />
+      <PageHead crumbs={["Builds"]} tag="The cars" title="Builds" lead="A project drift car and a daily driver. Every modification listed is on the car." />
       <section className="section"><div className="wrap">
         {site.builds.map((b) => (
           <article key={b.id} className="buildrow">
             <Link to={`/builds/${b.id}`}><Photo src={b.img} pos={b.pos} alt={b.car} /></Link>
             <div>
-              <span className={`status${b.status === "Daily" ? " ok" : ""}`}>{b.role} · {b.status}</span>
+              <span className={`status${b.status === "On the road" ? " ok" : ""}`}>{b.role} · {b.status}</span>
               <h2 className="t-title">{b.name}</h2>
               <p className="t-muted">{b.car}</p>
               <table className="dl"><tbody>
                 <tr><th>Engine</th><td>{spec(b, "Engine")}</td></tr>
-                <tr><th>Modifications</th><td>{b.mods.map((m) => m[1]).join(", ")}</td></tr>
+                <tr><th>Modifications</th><td>{b.modsLine}</td></tr>
               </tbody></table>
               <Link className="more" to={`/builds/${b.id}`}>View build</Link>
             </div>
@@ -45,7 +45,7 @@ export function Build() {
       <header className="pagehead" style={{ borderBottom: 0, paddingBottom: 0 }}>
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/ <Link to="/builds">Builds</Link></span><span>/ {b.name}</span></nav>
-          <span className={`status${b.status === "Daily" ? " ok" : ""}`}>{b.role} · {b.status}</span>
+          <span className={`status${b.status === "On the road" ? " ok" : ""}`}>{b.role} · {b.status}</span>
           <h1 className="t-title" style={{ marginTop: 8 }}>{b.name}</h1>
           <p className="t-lead" style={{ marginTop: 10 }}>{b.summary}</p>
           <Photo className="hero-img" src={b.img} pos={b.pos} alt={b.car} eager />

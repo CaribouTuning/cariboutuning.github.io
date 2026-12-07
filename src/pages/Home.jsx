@@ -8,7 +8,7 @@ import { consultMail } from "./Other";
 
 const CONTENTS = [
   ["story", "01", "Why Caribou", ""],
-  ["principles", "02", "How it works", "Three rules"],
+  ["principles", "02", "Principles", ""],
   ["ecu-lab", "03", "ECU Lab", "Free tuning simulator"],
   ["consulting", "04", "Consulting", "Before you spend"],
   ["builds", "05", "Builds", "350Z and G37"],
@@ -18,7 +18,7 @@ const CONTENTS = [
 
 export default function Home() {
   const hat = site.products[0];
-  const vids = useVideos();
+  const vids = (useVideos() || []).filter((v) => !v.short);
   const opt = Object.fromEntries(Object.entries(hat.options).map(([k, v]) => [k, v[0]]));
   const B = site.brand;
   const [z, g] = site.builds;
@@ -60,8 +60,8 @@ export default function Home() {
         <div className="bleed-media"><Photo src={PHOTOS.ecuLab} pos="0% 0%" alt="ECU Lab's fuel table editor" sizes="(max-width: 860px) 100vw, 55vw" /></div>
         <div className="bleed-copy">
           <Tag n="03">ECU Lab</Tag>
-          <h2 className="t-display">Learn to tune without paying anyone to keep it secret.</h2>
-          <p className="t-lead">A free engine-management simulator that runs in your browser. Tune fuel, spark, VE and boost tables on a VQ35DE, then pull it on the dyno. No account, nothing to install.</p>
+          <h2 className="t-display">See what a tune actually does.</h2>
+          <p className="t-lead">ECU Lab is a free engine-management simulator that runs in your browser. Adjust the fuel, spark, VE and boost tables on a VQ35DE, make a pull on the dyno and see the result. No account and nothing to install.</p>
           <div className="actions"><Link className="btn primary" to="/ecu-lab">Open ECU Lab</Link></div>
         </div>
       </section>
@@ -71,7 +71,7 @@ export default function Home() {
           <div>
             <Tag n="04">Consulting</Tag>
             <h2 className="t-display">Talk it through before you spend the money.</h2>
-            <p className="t-lead">One-on-one tuning and performance advice from the person building the cars.</p>
+            <p className="t-lead">One-on-one tuning and performance advice from the person who builds and tunes the cars on this site.</p>
             <div className="actions"><a className="btn primary" href={consultMail}>Ask about a consultation</a><Link className="more" to="/consulting">How it works</Link></div>
           </div>
           <ol className="svc">{site.services.map(([n, d], i) => <li key={n}><span className="num">{String(i + 1).padStart(2, "0")}</span><div><h3 className="t-h3">{n}</h3><p className="t-muted">{d}</p></div></li>)}</ol>
@@ -96,7 +96,7 @@ export default function Home() {
         </div>
       </section>
 
-      {vids && vids.length > 0 && (
+      {vids.length > 0 && (
         <section className="chapter" id="garage-log">
           <div className="wrap">
             <div className="chapter-head"><Tag n="06">Garage Log</Tag><Link className="more" to="/garage-log">All videos</Link></div>

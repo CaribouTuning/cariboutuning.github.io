@@ -41,7 +41,7 @@ export function Principles({ n = "02" }) {
   return (
     <section className="chapter" id="principles">
       <div className="wrap">
-        <Tag n={n}>How Caribou works</Tag>
+        <Tag n={n}>Principles</Tag>
         <ol className="principles">
           {B.values.map(([h, t], i) => (
             <li key={h}><span className="num">{String(i + 1).padStart(2, "0")}</span><h3>{h}</h3><p>{t}</p></li>

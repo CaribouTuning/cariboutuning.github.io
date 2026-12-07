@@ -32,32 +32,32 @@ export const site = {
     est: "Est. in a parking lot · San Antonio, TX",
     tagline: ["Built from the garage.", "Built for legacy."],
     /* Matthew's mission statement, word for word. missionHead/missionTail split it for the home-page headline. */
-    mission: "To bring real knowledge back to car culture instead of gatekeeping information for profits.",
+    mission: "To bring real knowledge back to car culture instead of gatekeeping information for profit.",
     missionHead: "Bring real knowledge back to car culture",
-    missionTail: "instead of gatekeeping information for profits.",
-    intro: "Caribou Tuning is one person building Nissan VQ cars after work, with whatever's in the toolbox, and helping other people get more out of theirs. No shop. No sponsor. No excuses.",
-    nameTitle: "Named after a pilot.",
+    missionTail: "instead of gatekeeping information for profit.",
+    intro: "Caribou Tuning is one builder working on Nissan VQ cars after hours with whatever's in the toolbox, and helping other owners get more out of theirs. No shop. No sponsor. No excuses.",
+    nameTitle: "Named after a workhorse.",
     nameStory: [
       "My grandfather flew the C-7A Caribou in Vietnam, a rugged, unglamorous cargo plane built to land on dirt strips nobody else could use. It wasn't the fastest thing in the sky. It just got the job done where it counted.",
       "That's the whole idea. I'm not building show cars with a sponsor's money. I'm building real cars, the hard way, because it's the only way I've got.",
       "Caribou started with one beat-up Z and one guy who wouldn't shut up about it. It's still that. Now you can ride along.",
     ],
     nameBy: "Matthew Pease, founder",
-    plane: [["Aircraft", "C-7A Caribou"], ["Built by", "de Havilland Canada (DHC-4)"], ["Role", "Short take-off and landing transport"], ["Known for", "Landing on short, rough strips"]],
+    plane: [["Aircraft", "C-7A Caribou"], ["Manufacturer", "de Havilland Canada"], ["First flight", "1958"], ["Engines", "Two Pratt & Whitney R-2000 radials"]],
     oneOfUs: "If you've ever bought a car you couldn't afford to fix, and fixed it anyway, you're already one of us.",
     values: [
-      ["Built, not bought", "No sponsor money. Every hat sold funds the next part on the 350Z."],
+      ["Built, not bought", "Every part on these cars is paid for out of pocket or by apparel sales."],
       ["Out in the open", "The wins, the stripped bolts and the 2 a.m. parts runs all end up on camera. What I learn, you learn."],
-      ["Ethical, moral, legal", "Every tune and every recommendation stays within the law, and I only say what I can back up."],
+      ["Legal and honest", "Every tune and recommendation stays within the law, and I only claim what I can back up."],
     ],
   },
 
   /* ---- Consulting. Caribou is a one-person operation; these are the services Matthew offers.
      No prices are listed because none have been set; enquiries go to the email below. ---- */
   services: [
-    ["Tuning consultation", "Talk through your car, your goals and your tune before you spend money on it. What the tune should do, what it needs from the hardware, and what to watch for."],
-    ["Performance consultation", "What to change, in what order, and what to skip. A plan for the power and reliability you're after, built around your budget."],
-    ["Advice", "A second opinion on a part, a build plan, a log or a problem you're chasing."],
+    ["Tuning consultation", "We go through your car, your goals and your current tune together: what the tune should do, what hardware it takes, and what to watch for in your logs."],
+    ["Performance consultation", "A parts plan for the power and reliability you want, within your budget: what to change, in what order, and what to skip."],
+    ["Second opinion", "On a part you're about to buy, a build plan, a datalog, or a problem you can't track down."],
   ],
 
   email: "cariboutuning@gmail.com",
@@ -79,7 +79,7 @@ export const site = {
 
   hatsSold: 0,
   hatsGoal: 25,
-  fundFor: "Next part for the 350Z",
+  fundFor: "next 350Z part",
 
   products: [
     {
@@ -89,7 +89,7 @@ export const site = {
       status: "live",
       tag: "Drop 001",
       subtitle: "Richardson rope cap · White / Black",
-      blurb: "Embroidered Caribou crest on a white Richardson rope cap. Made to order in San Antonio. Every hat funds the next part on the 350Z.",
+      blurb: "Embroidered Caribou crest on a white Richardson rope cap. Every hat sold funds the next part on the 350Z.",
       options: { Color: ["White / Black"] },
       images: [
         { src: PHOTOS.hatFront, label: "Front", contain: true },
@@ -99,11 +99,10 @@ export const site = {
       ],
       specs: [
         ["Cap", "Richardson rope cap, structured, mid-profile"],
-        ["Front", "Cotton/poly twill, embroidered Caribou crest"],
+        ["Front", "Cotton/poly twill"],
         ["Back", "Mesh, adjustable snapback"],
         ["Rope", "Black"],
-        ["Made by", "Stitch Monkeys, San Antonio TX (made to order)"],
-        ["Ships", "About 7–10 business days"],
+        ["Made by", "Stitch Monkeys, San Antonio, TX"],
       ],
       /* checkout currently runs on the maker's order page */
       checkoutUrl: "https://caribou.deco-apparel.com/shop/view_product/25675061/Caribou-Tuning-Rope-Hat",
@@ -118,19 +117,18 @@ export const site = {
       role: "Project drift car",
       status: "In progress",
       img: PHOTOS.hero, pos: "38% 70%",
-      summary: "The project. A 2006 350Z with a six-speed manual, being turned into a drift car one part at a time.",
+      summary: "Built one part at a time, with every install filmed for the Garage Log.",
+      modsLine: "Coilovers, welded diff, cold air intake, full exhaust",
       specs: [
         ["Chassis", "Nissan 350Z (Z33), 2006"],
         ["Engine", "VQ35DE 3.5L V6"],
         ["Transmission", "6-speed manual"],
-        ["Role", "Project drift car"],
-        ["Status", "In progress"],
       ],
       mods: [
         ["Suspension", "Coilovers"],
-        ["Differential", "Welded diff"],
+        ["Differential", "Welded"],
         ["Intake", "Cold air intake"],
-        ["Exhaust", "Full exhaust"],
+        ["Exhaust", "Full system"],
       ],
       gallery: [
         { src: PHOTOS.zNight, label: "Night" },
@@ -146,19 +144,18 @@ export const site = {
       name: "G37",
       car: "Infiniti G37 coupe",
       role: "Daily driver",
-      status: "Daily",
+      status: "On the road",
       img: PHOTOS.g37Wall, pos: "50% 62%",
-      summary: "The daily. A simple daily build on the VQ37 — wheels, lights, exhaust — and the car that gets driven to every meet.",
+      summary: "Light bolt-ons on a VQ37VHR coupe. It's the car that gets driven to meets.",
+      modsLine: "Aftermarket wheels, headlights and exhaust",
       specs: [
         ["Chassis", "Infiniti G37 coupe (V36)"],
         ["Engine", "VQ37VHR 3.7L V6"],
-        ["Role", "Daily driver"],
-        ["Status", "Simple daily build"],
       ],
       mods: [
-        ["Wheels", "Aftermarket wheels"],
-        ["Lighting", "Aftermarket headlights"],
-        ["Exhaust", "Aftermarket exhaust"],
+        ["Wheels", "Aftermarket"],
+        ["Headlights", "Aftermarket"],
+        ["Exhaust", "Aftermarket"],
       ],
       gallery: [
         { src: PHOTOS.g37Rock, label: "With the Z" },

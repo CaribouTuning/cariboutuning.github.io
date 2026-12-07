@@ -10,7 +10,7 @@ function Fund() {
   const pct = Math.min(100, Math.round((site.hatsSold / site.hatsGoal) * 100));
   return (
     <div className="fund">
-      <div className="row"><span>Build fund: {site.fundFor.toLowerCase()}</span><span>{site.hatsSold} of {site.hatsGoal} hats</span></div>
+      <div className="row"><span>Build fund: {site.fundFor}</span><span>{site.hatsSold} of {site.hatsGoal} hats</span></div>
       <div className="bar"><i style={{ width: pct + "%" }} /></div>
     </div>
   );

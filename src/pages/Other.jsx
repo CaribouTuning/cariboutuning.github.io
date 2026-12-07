@@ -12,7 +12,7 @@ export function Meets() {
   const upcoming = site.meets.filter((m) => m.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   return (
     <>
-      <PageHead crumbs={["Meets"]} tag="Meets" title="Meets" lead="Car meets and events where you can find the cars and the hats." />
+      <PageHead crumbs={["Meets"]} tag="Events" title="Meets" lead="Car meets and events where you can find the cars and the hats." />
       <section className="section"><div className="wrap">
         {upcoming.length === 0 ? (
           <div style={{ maxWidth: 560 }}>
@@ -34,7 +34,7 @@ export function Meets() {
 export function EcuLab() {
   return (
     <>
-      <PageHead crumbs={["ECU Lab"]} tag="Software" title="ECU Lab" lead="A free engine-management simulator that runs in your browser. Choose an engine, tune its fuel, spark, VE and boost tables, then test it on the dyno.">
+      <PageHead crumbs={["ECU Lab"]} tag="Software" title="ECU Lab" lead="Choose an engine, adjust its fuel, spark, VE and boost tables, and test the result on the dyno.">
         <a className="btn" href={site.ecuLabUrl} target="_blank" rel="noopener">Open in a new tab</a>
       </PageHead>
       <section className="section" style={{ paddingTop: 32 }}><div className="wrap">
@@ -48,7 +48,7 @@ export function EcuLab() {
           <table className="dl"><tbody>
             <tr><th>Nissan engines</th><td>VQ35DE Rev-Up, VQ35HR</td></tr>
             <tr><th>Tools</th><td>Tune tables, live engine, dyno, drag strip</td></tr>
-            <tr><th>Approach</th><td>Parts change airflow, pressure, temperature or fuel; power comes from the physics</td></tr>
+            <tr><th>Physics</th><td>Power comes from airflow, pressure, temperature and fuel. No part adds horsepower on its own.</td></tr>
           </tbody></table>
         </div>
       </div></section>
@@ -61,15 +61,15 @@ export const consultMail = `mailto:${site.email}?subject=${encodeURIComponent("C
 export function Consulting() {
   return (
     <>
-      <PageHead crumbs={["Consulting"]} tag="Consulting" title="Tuning and performance consulting" lead="One-on-one help with your car from Caribou Tuning in San Antonio, TX. Talk it through before you spend the money." />
+      <PageHead crumbs={["Consulting"]} tag="Consulting" title="Tuning and performance consulting" lead="One-on-one help with your car, from planning a build to sorting out a tune. Based in San Antonio, TX." />
       <section className="section" style={{ paddingTop: 32 }}><div className="wrap cols2">
         <div>
           <ul className="svc">{site.services.map(([n, d]) => <li key={n}><h2 className="t-h3">{n}</h2><p className="t-muted">{d}</p></li>)}</ul>
         </div>
         <div className="prose">
           <h2 className="t-h2" style={{ marginBottom: 16 }}>How it works</h2>
-          <p>Email me with your car, what it has now and what you want from it. I'll reply to say whether I can help and what it would cost before anything is booked.</p>
-          <p>My own builds are Nissan VQ cars, a 350Z and a G37, so that's where I know the most. If your car is something else, ask anyway and I'll tell you straight if it's outside what I know.</p>
+          <p>Email me your car, what's been done to it and what you want from it. I'll reply with whether I can help and what it will cost before anything is booked.</p>
+          <p>My own cars are a VQ35DE 350Z and a VQ37VHR G37, so Nissan VQ platforms are where I know the most. If you drive something else, ask anyway. I'll tell you straight if it's outside what I know.</p>
           <p className="t-muted">Everything I recommend stays within the law. No emissions deletes, no defeat devices.</p>
           <div className="actions" style={{ marginTop: 24 }}><a className="btn primary" href={consultMail}>Email about a consultation</a><Link className="more" to="/story">Who you'd be talking to</Link></div>
           <p className="t-small t-muted" style={{ marginTop: 16 }}>{site.email}</p>
@@ -94,14 +94,13 @@ export function Story() {
         <div>
           <Tag n="03">Today</Tag>
           <div className="prose">
-            <p>Caribou is a one-person operation: me, two cars and a camera. A 2006 350Z that's becoming a drift car one part at a time, and a G37 that gets driven every day. What I learn on them goes into the Garage Log, the ECU Lab and the advice I give.</p>
-            <p>The apparel pays for the builds. Every hat sold goes toward the next part on the 350Z, and the install shows up in the Garage Log.</p>
+            <p>Caribou is a one-person operation: me, two cars and a camera. The 350Z is becoming a drift car, and the G37 gets driven every day. What I learn on both goes into the Garage Log, ECU Lab and the advice I give.</p>
           </div>
         </div>
         <div>
           <Tag n="04">Work with Caribou</Tag>
-          <table className="dl"><tbody>{site.services.map(([n, d]) => <tr key={n}><th>{n}</th><td>{d}</td></tr>)}</tbody></table>
-          <div className="actions" style={{ marginTop: 24 }}><Link className="btn primary" to="/consulting">Book a consultation</Link><Link className="more" to="/shop/rope-hat">Fund the next part</Link></div>
+          <div className="prose"><p>If you want help with your own car, I offer tuning and performance consultations by email.</p></div>
+          <div className="actions" style={{ marginTop: 24 }}><Link className="btn primary" to="/consulting">See consulting</Link><Link className="more" to="/shop/rope-hat">Fund the next part</Link></div>
         </div>
       </div></section>
     </>

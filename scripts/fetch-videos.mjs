@@ -10,7 +10,11 @@ try {
   const xml = await (await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`)).text();
   const vids = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => {
     const vid = (e.match(/<yt:videoId>([^<]+)/) || [])[1];
-    return { id: vid, title: dec((e.match(/<title>([^<]*)/) || [])[1] || ""), published: (e.match(/<published>([^<]+)/) || [])[1], thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` };
+    // Shorts carry hashtags in the title; keep the words, drop the tags, and flag them.
+    const raw = dec((e.match(/<title>([^<]*)/) || [])[1] || "");
+    const short = /(^|\s)#\w/.test(raw);
+    const title = raw.replace(/(^|\s)#\w+/g, " ").replace(/\s{2,}/g, " ").trim();
+    return { id: vid, title, short, published: (e.match(/<published>([^<]+)/) || [])[1], thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` };
   }).filter((v) => v.id);
   writeFileSync(out, JSON.stringify(vids, null, 1));
   console.log(`videos.json: ${vids.length} videos from ${id}`);
