@@ -8,6 +8,16 @@ const videos = existsSync("public/videos.json") ? JSON.parse(readFileSync("publi
 const shell = readFileSync("dist/index.html", "utf8");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
+// Share preview cards (1200x630) live in public/og/, made by scripts/og-cards.mjs.
+// A page uses its own card when one exists, else its section's, else the default.
+function ogImage(path, m) {
+  const slug = path === "/" ? "home" : path.slice(1).replace(/\//g, "-");
+  const section = path.split("/")[1] || "home";
+  for (const name of [slug, section]) if (existsSync(`public/og/${name}.jpg`)) return `/og/${name}.jpg`;
+  if (m.article?.image) return m.article.image;
+  return existsSync("public/og/home.jpg") ? "/og/home.jpg" : "/photos/z-sunset.jpg";
+}
+
 function page(path) {
   const m = metaFor(path, videos);
   const canon = SITE + (path === "/" ? "/" : path + "/");
@@ -20,7 +30,8 @@ function page(path) {
     m.article ? `<meta property="article:published_time" content="${m.article.date}" />` : "",
     `<link rel="alternate" type="application/rss+xml" title="Caribou Tuning Journal" href="${SITE}/feed.xml" />`, `<meta property="og:site_name" content="Caribou Tuning" />`,
     `<meta property="og:title" content="${esc(m.title)}" />`, `<meta property="og:description" content="${esc(m.description)}" />`,
-    `<meta property="og:url" content="${canon}" />`, `<meta property="og:image" content="${SITE}${m.article?.image || "/photos/z-sunset.jpg"}" />`,
+    `<meta property="og:url" content="${canon}" />`, `<meta property="og:image" content="${SITE}${ogImage(path, m)}" />`,
+    `<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     m.noindex ? "" : `<meta name="robots" content="max-image-preview:large" />`,
     `<script type="application/ld+json">${JSON.stringify(schemaFor(path, videos)).replace(/</g, "\\u003c")}</script>`,
@@ -42,6 +53,21 @@ for (const r of routes) {
   writeFileSync(`${dir}/index.html`, page(r));
 }
 writeFileSync("dist/404.html", page("/404"));
+
+// /discord/ — the permanent Discord address. Every link on the site (and anything shared
+// elsewhere) points here; this page forwards to whatever invite is in src/config.js.
+mkdirSync("dist/discord", { recursive: true });
+writeFileSync("dist/discord/index.html", `<!doctype html>
+<html lang="en"><head><meta charset="utf-8" />
+<title>Caribou Tuning Discord</title>
+<meta name="robots" content="noindex" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="refresh" content="0; url=${esc(site.discordInvite)}" />
+<link rel="canonical" href="${esc(site.discordInvite)}" />
+<script>location.replace(${JSON.stringify(site.discordInvite)});</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e0d0c;color:#efe8da;font:18px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#e2382c}</style>
+</head><body><p>Taking you to the Caribou Tuning Discord.<br /><a href="${esc(site.discordInvite)}">Tap here if nothing happens.</a></p></body></html>
+`);
 const today = new Date().toISOString().slice(0, 10);
 const indexable = routes.filter((r) => !metaFor(r, videos).noindex);
 writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((r) => `  <url><loc>${SITE}${r === "/" ? "/" : r + "/"}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);

@@ -4,7 +4,7 @@ import Home from "./pages/Home";
 import { Shop, Product } from "./pages/Shop";
 import { Builds, Build } from "./pages/Builds";
 import { GarageLog, Episode } from "./pages/GarageLog";
-import { Meets, EcuLab, Story, Consulting, Thanks } from "./pages/Other";
+import { Meets, EcuLab, Story, Consulting, Thanks, Privacy } from "./pages/Other";
 import { Journal, Article } from "./pages/Journal";
 import NotFound from "./pages/NotFound";
 
@@ -26,6 +26,7 @@ export default function App() {
         <Route path="consulting" element={<Consulting />} />
         <Route path="story" element={<Story />} />
         <Route path="thanks" element={<Thanks />} />
+        <Route path="privacy" element={<Privacy />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

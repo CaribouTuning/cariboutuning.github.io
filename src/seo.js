@@ -31,10 +31,11 @@ export function metaFor(path, videos = []) {
   if (seg[0] === "garage-log" && seg[1]) { const v = videos.find((q) => q.id === seg[1]); const n = v && (v.short ? "Garage Log short" : v.title); return { title: t(n || "Garage Log episode"), description: v ? (v.short ? "A short from the Caribou Tuning Garage Log." : `Watch "${v.title}" from the Caribou Tuning Garage Log.`) : "A Caribou Tuning Garage Log video.", noindex: !!(v && v.short) }; }
   if (p === "/ecu-lab") return { title: t("ECU Lab — Free ECU Tuning Simulator"), description: "ECU Lab is a free ECU tuning simulator that runs in your browser. Tune fuel, spark and VE tables on the Nissan VQ35DE, VQ35HR, BMW N54 and B58 or VW EA888, make a dyno pull, read what went wrong, and run the quarter mile. Real physics, no horsepower sliders." };
   if (p === "/meets") return { title: t("Car Meets — San Antonio, TX"), description: "Where to find Caribou Tuning, the cars and the hats at car meets around San Antonio, TX. Dates go up here and on Instagram." };
-  if (p === "/consulting") return { title: t("Tuning & Performance Consulting — San Antonio, TX"), description: "One-on-one car tuning consultation, performance consultation and advice from Caribou Tuning in San Antonio, TX. Nissan VQ focus: 350Z, G37 and more. Email to ask." };
+  if (p === "/consulting") return { title: t("Tuning & Performance Consulting — San Antonio, TX"), description: "One-on-one car tuning consultation, performance consultation and advice from Caribou Tuning in San Antonio, TX. Nissan VQ focus: 350Z, G37 and more. Send a request or email to ask." };
   if (p === "/story") return { title: t("Our Story and Mission — Built from the garage. Built for legacy."), description: "Why it's called Caribou: named after the C-7A Caribou cargo plane the founder's grandfather flew in Vietnam. The mission, the values and the one-person operation behind the Nissan VQ builds in San Antonio, TX." };
   if (p === "/journal") return { title: t("Journal — Car Tuning Articles & Research"), description: "Articles from Caribou Tuning on ECU tuning, engine management, Nissan VQ engines and the 350Z and G37 builds. Plain explanations, no gatekeeping.", noindex: ARTICLES.length === 0 };
   if (seg[0] === "journal" && seg[1]) { const a = findArticle(seg[1]); if (a) return { title: t(a.title), description: a.description, noindex: a.draft, article: a }; }
+  if (p === "/privacy") return { title: t("Privacy Policy"), description: "What the Caribou Tuning website collects, where it goes and how to have it removed. No ads, no analytics trackers, no cookies of our own." };
   if (p === "/thanks") return { title: t("Thanks for joining"), description: "You're on the Caribou Tuning list.", noindex: true };
   return { title: t("Page not found"), description: "That page doesn't exist.", noindex: true };
 }
@@ -58,12 +59,14 @@ export function schemaFor(path, videos = []) {
     const a = findArticle(seg[1]);
     if (a) out.push({ "@type": "BlogPosting", headline: a.title, description: a.description, datePublished: a.date, dateModified: a.updated || a.date, url, mainEntityOfPage: url, articleSection: a.category, image: a.image ? site.url + a.image : `${site.url}/crest-512.png`, author: { "@id": `${site.url}/#founder` }, publisher: { "@id": `${site.url}/#org` } });
   }
-  if (p === "/consulting") out.push(...site.services.map(([n, d]) => ({ "@type": "Service", name: n, description: d, serviceType: n, provider: { "@id": `${site.url}/#org` }, areaServed: { "@type": "City", name: "San Antonio, TX" } })));
+  if (p === "/consulting") out.push(...site.services.map(([n, d]) => ({ "@type": "Service", name: n, description: d, serviceType: n, provider: { "@id": `${site.url}/#org` }, areaServed: { "@type": "City", name: "San Antonio, TX" } })), {
+    "@type": "FAQPage", mainEntity: site.consultFaq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  });
   if (p === "/ecu-lab") out.push({ "@type": "SoftwareApplication", name: "ECU Lab", applicationCategory: "SimulationApplication", operatingSystem: "Web browser", url: site.ecuLabUrl, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@id": `${site.url}/#org` } });
   if (seg.length > 1) out.push({ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` }, { "@type": "ListItem", position: 2, name: seg[0].replace("-", " ").replace(/\b\w/g, (c) => c.toUpperCase()), item: `${site.url}/${seg[0]}/` }, { "@type": "ListItem", position: 3, name: metaFor(p, videos).title.split(" | ")[0], item: url }] });
   return { "@context": "https://schema.org", "@graph": out };
 }
 
 export function routesFor(videos = []) {
-  return ["/", "/shop", ...site.products.map((x) => `/shop/${x.id}`), "/builds", ...site.builds.map((b) => `/builds/${b.id}`), "/garage-log", ...videos.map((v) => `/garage-log/${v.id}`), "/ecu-lab", "/journal", ...ALL_ARTICLES.map((a) => `/journal/${a.slug}`), "/meets", "/consulting", "/story", "/thanks"];
+  return ["/", "/shop", ...site.products.map((x) => `/shop/${x.id}`), "/builds", ...site.builds.map((b) => `/builds/${b.id}`), "/garage-log", ...videos.map((v) => `/garage-log/${v.id}`), "/ecu-lab", "/journal", ...ALL_ARTICLES.map((a) => `/journal/${a.slug}`), "/meets", "/consulting", "/story", "/privacy", "/thanks"];
 }

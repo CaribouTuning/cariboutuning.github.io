@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { PHOTOS, site } from "../config";
 import Photo from "../components/Photo";
 import Join from "../components/Join";
+import ConsultForm from "../components/ConsultForm";
 import { PageHead } from "../components/Layout";
 import { Eyebrow, Plate } from "../components/Brand";
 
@@ -80,8 +81,6 @@ export function EcuLab() {
   );
 }
 
-export const consultMail = `mailto:${site.email}?subject=${encodeURIComponent("Consultation")}&body=${encodeURIComponent("Car (year, model, engine):\nWhat it has now:\nWhat you want from it:\nBudget:\n")}`;
-
 export function Consulting() {
   return (
     <>
@@ -90,7 +89,7 @@ export function Consulting() {
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>Consulting</span></nav>
           <h1 className="t-hero">Tuning and performance <i>consulting.</i></h1>
           <p className="t-lead">Get one-on-one help for all your performance questions. Based in San Antonio, TX.</p>
-          <div className="actions"><a className="btn light" href={consultMail}>Email about a consultation</a></div>
+          <div className="actions"><a className="btn light" href="#request">Request a consultation</a></div>
         </div>
         <div className="sh-ph"><Photo src={PHOTOS.zDriver} pos="62% 45%" alt="Matthew Pease, founder, with the 350Z" eager sizes="(max-width: 860px) 100vw, 50vw" /><span className="ph-cap">Matthew Pease, founder, with the 350Z</span></div>
       </section>
@@ -103,15 +102,20 @@ export function Consulting() {
       <section className="sec bone"><div className="wrap how" data-reveal>
         <div><Eyebrow>How it works</Eyebrow><h2 className="t-display">Straight to the point.</h2></div>
         <div className="how-tx">
-          <p className="t-body lg">Email me your car, what's been done to it and what you want from it. I'll reply with whether I can help and what it will cost before anything is booked.</p>
+          <p className="t-body lg">Send the form below or email me with your car, what's been done to it and what you want from it. I'll reply with whether I can help and what it will cost before anything is booked.</p>
           <p className="t-body lg">My own cars are a VQ35DE 350Z and a VQ37VHR G37, so Nissan VQ platforms are where I know the most. If you drive something else, ask anyway. I'll tell you straight if it's outside what I know.</p>
           <Link className="arrow" to="/story">Who you'd be talking to</Link>
         </div>
       </div></section>
 
-      <section className="sec red cta"><div className="wrap cta-in" data-reveal>
-        <h2 className="t-display">Tell me about <i>your car.</i></h2>
-        <div><a className="btn light" href={consultMail}>Email about a consultation</a><p className="cta-mail">{site.email}</p></div>
+<section className="sec dark request" id="request"><div className="wrap req" data-reveal>
+        <div className="req-l"><Eyebrow>Request a consultation</Eyebrow><h2 className="t-display">Tell me about <i>your car.</i></h2><p className="t-body">It goes straight to my inbox. You'll get a reply with whether I can help and what it will cost before anything is booked.</p></div>
+        <ConsultForm />
+      </div></section>
+
+      <section className="sec cream"><div className="wrap faq">
+        <div className="faq-l" data-reveal><Eyebrow>Questions</Eyebrow><h2 className="t-display">Before you <i>ask.</i></h2></div>
+        <div className="faq-list" data-reveal>{site.consultFaq.map(([q, a]) => <details key={q}><summary><span className="t-h3">{q}</span></summary><p className="t-body">{a}</p></details>)}</div>
       </div></section>
     </>
   );
@@ -166,6 +170,49 @@ export function Story() {
           <div className="actions"><Link className="btn" to="/consulting">See consulting</Link><Link className="arrow" to="/shop/rope-hat">Fund the next part</Link></div>
         </div>
       </div></section>
+    </>
+  );
+}
+
+/** Privacy policy. Keep this true: update it whenever the site starts collecting something new. */
+export function Privacy() {
+  return (
+    <>
+      <PageHead crumbs={["Privacy"]} title="Privacy policy" lead="What this site collects, where it goes and how to have it removed. Last updated 7 December 2026." />
+      <section className="sec bone"><div className="wrap"><div className="a-body privacy">
+        <h2>The short version</h2>
+        <p>This site has no ads, no analytics trackers and no cookies of its own. The only personal information it receives is what you choose to type into a form, and that goes to Caribou Tuning's inbox. It is never sold or shared for marketing.</p>
+
+        <h2>What you send us</h2>
+        <h3>Email sign-up</h3>
+        <p>If you subscribe, your email address is emailed to Caribou Tuning and added to our mailing list. We use it only to send Caribou news: new drops, build updates and meet dates. Every email has an unsubscribe link, and unsubscribing takes you off the list for good.</p>
+        <h3>Consultation requests</h3>
+        <p>If you send a consultation request, what you type (your name, email, car details and message) is emailed to Caribou Tuning so we can reply. It is used only to answer your request.</p>
+        <h3>Email</h3>
+        <p>If you email us directly, we keep the conversation in our inbox like any other email.</p>
+        <p>Both forms are delivered by a small mail relay hosted on Floot (floot.com). The relay passes your message on as an email; it does not keep its own database of what you sent.</p>
+
+        <h2>What your browser stores</h2>
+        <p>Your shop cart is saved in your own browser (local storage) so it is still there when you come back. It never leaves your device, and clearing your browser data removes it.</p>
+
+        <h2>Services this site uses</h2>
+        <p>Like any website, these services receive your IP address and basic browser details when your browser loads something from them. Their own privacy policies apply.</p>
+        <ul>
+          <li><strong>GitHub Pages</strong> hosts the site.</li>
+          <li><strong>Google Fonts</strong> serves the typefaces.</li>
+          <li><strong>YouTube</strong> serves video thumbnails, and plays Garage Log videos through its privacy-enhanced (youtube-nocookie.com) player.</li>
+          <li><strong>Stitch Monkeys</strong> (San Antonio) handles checkout, payment and shipping for the shop. When you check out you are on their order page, and your payment details are handled there; this site never sees them.</li>
+          <li><strong>Discord, Instagram, TikTok and YouTube</strong> links take you to those platforms, where their policies apply.</li>
+        </ul>
+        <p>We use Google Search Console to see which searches bring people to the site. It reports totals from Google Search, not information about individual visitors, and it adds nothing to this site.</p>
+
+        <h2>Your choices</h2>
+        <p>To unsubscribe, use the link in any of our emails. To have anything you've sent us deleted, or to ask what we hold about you, email <a href={`mailto:${site.email}`}>{site.email}</a> and we'll take care of it.</p>
+        <p>This site is not aimed at children under 13, and we don't knowingly collect their information.</p>
+
+        <h2>Changes</h2>
+        <p>If what we collect changes, this page changes with it, and the date at the top will say when.</p>
+      </div></div></section>
     </>
   );
 }

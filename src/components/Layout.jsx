@@ -117,7 +117,7 @@ export default function Layout() {
       <div id="menu" className={`menu${menu ? " on" : ""}`} aria-hidden={!menu}>
         <nav aria-label="Menu">{NAV.map(([to, name], i) => <NavLink key={to} to={to} tabIndex={menu ? 0 : -1}><span>{String(i + 1).padStart(2, "0")}</span>{name}</NavLink>)}</nav>
         <div className="menu-foot">
-          {site.socials.filter((s) => s.url && s.url.startsWith("http")).map((s) => <a key={s.name} href={s.url} target="_blank" rel="noopener" tabIndex={menu ? 0 : -1}>{s.name}</a>)}
+          {site.socials.filter((s) => s.url && !s.url.startsWith("mailto")).map((s) => <a key={s.name} href={s.url} target="_blank" rel="noopener" tabIndex={menu ? 0 : -1}>{s.name}</a>)}
           <a href={`mailto:${site.email}`} tabIndex={menu ? 0 : -1}>{site.email}</a>
         </div>
       </div>
@@ -136,7 +136,7 @@ export default function Layout() {
           </div>
         </div>
         <div className="foot-mark" aria-hidden="true"><span>CARIBOU</span></div>
-        <div className="wrap legal"><span>© {new Date().getFullYear()} Caribou Tuning · {site.location}</span><span>{site.brand.tagline.join(" ")}</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+        <div className="wrap legal"><span>© {new Date().getFullYear()} Caribou Tuning · {site.location}</span><span>{site.brand.tagline.join(" ")}</span><a href={`mailto:${site.email}`}>{site.email}</a><Link to="/privacy">Privacy</Link></div>
       </footer>
       <Drawer />
     </>

@@ -59,6 +59,15 @@ export const site = {
     ["Performance consultation", "A parts plan for the power and reliability you want, within your budget: what to change, in what order, and what to skip."],
     ["Second opinion", "On a part you're about to buy, a build plan, a datalog, or a problem you can't track down."],
   ],
+  /* Consulting FAQ: shown on /consulting and given to Google as FAQ data. Only write answers that are true today. */
+  consultFaq: [
+    ["How does a consultation work?", "Fill in the request form on this page, or email me with your car, what's been done to it and what you want from it. I reply with whether I can help and what it will cost. Nothing is booked until you agree to that price."],
+    ["How much does it cost?", "It depends on what you need, so there is no fixed price list. You get a quote first, and you only pay for something you agreed to."],
+    ["Do you only work on Nissans?", "My own cars are a VQ35DE 350Z and a VQ37VHR G37, so Nissan VQ platforms (350Z, G35, G37, 370Z, Q60) are where I know the most. If you drive something else, ask anyway. I'll tell you straight if it's outside what I know."],
+    ["Can you look at my datalog?", "Yes. A datalog review is part of the second-opinion service. Tell me the car, the tune it's running and what you're seeing, and I'll reply with where to send the log file."],
+    ["What should I send you?", "Year, model and engine; the mods it has now; the tune it's on, if any; what you want from the car; and roughly what you want to spend. The more you tell me, the straighter the answer."],
+    ["Will you tell me if a part isn't worth it?", "Yes. I'll tell you when a part isn't worth the money, even if that means you buy nothing."],
+  ],
 
   email: "cariboutuning@gmail.com",
   location: "San Antonio, TX",
@@ -70,15 +79,21 @@ export const site = {
     { name: "YouTube", handle: "@cariboutuning", url: "https://www.youtube.com/@cariboutuning" },
     { name: "Instagram", handle: "@cariboutuning_", url: "https://www.instagram.com/cariboutuning_" },
     { name: "TikTok", handle: "@cariboutuning", url: "https://www.tiktok.com/@cariboutuning" },
-    /* Discord: the old invite (5QKmkx6N4) expired. Put a never-expiring invite link here and every Discord link comes back. */
-    { name: "Discord", handle: "Join the server", url: "" },
+    { name: "Discord", handle: "Join the server", url: "/discord/" },
     { name: "Email", handle: "cariboutuning@gmail.com", url: "mailto:cariboutuning@gmail.com" },
   ],
   youtubeUrl: "https://www.youtube.com/@cariboutuning",
-  discordUrl: "",
+  /* Discord. Every link on the site points at /discord/, a small page on this site that
+     forwards to discordInvite. When an invite expires, paste the new one here and nothing
+     else changes, including links already shared on Instagram, TikTok or YouTube.
+     Current invite expires 6 Jan 2027 unless it is replaced with a never-expiring one. */
+  discordUrl: "/discord/",
+  discordInvite: "https://discord.gg/yFQWQFnt5",
   ecuLabUrl: "https://cariboutuning.github.io/ecu-lab-edits-by-Caribou-/",
   /** Email sign-ups are sent here (a small mail relay on Caribou's Floot app). */
   joinEndpoint: "https://cariboutuning.floot.app/_api/join",
+  /** Consultation requests are emailed through the same relay (Reply-To is the visitor). */
+  consultEndpoint: "https://cariboutuning.floot.app/_api/consult",
 
   hatsSold: 0,
   hatsGoal: 25,
