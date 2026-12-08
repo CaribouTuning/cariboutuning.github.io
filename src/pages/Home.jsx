@@ -4,6 +4,7 @@ import { money } from "../cart";
 import Photo, { bigThumb } from "../components/Photo";
 import { useVideos, fmt } from "./GarageLog";
 import { Banner, Tile } from "../components/Cards";
+import QrWelcome from "../components/QrWelcome";
 
 export default function Home() {
   const hat = site.products[0];
@@ -12,6 +13,7 @@ export default function Home() {
   const [z, g] = site.builds;
   return (
     <>
+      <QrWelcome />
       <section className="hero home-hero">
         <Photo className="hero-ph" src={PHOTOS.hero} pos="42% 64%" alt="The Caribou 350Z at dusk" eager sizes="100vw" />
         <p className="jp" aria-hidden="true">カリブー・チューニング</p>

@@ -68,6 +68,21 @@ writeFileSync("dist/discord/index.html", `<!doctype html>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e0d0c;color:#efe8da;font:18px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#e2382c}</style>
 </head><body><p>Taking you to the Caribou Tuning Discord.<br /><a href="${esc(site.discordInvite)}">Tap here if nothing happens.</a></p></body></html>
 `);
+// /contact.vcf — the "Save contact" card offered to people who scan the Caribou QR code
+// (homepage with ?ref=qr). Built from src/config.js so it never drifts from the site.
+const vEsc = (s) => String(s).replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\;");
+const links = [["Website", SITE + "/"], ...site.socials.filter((s) => s.url.startsWith("http")).map((s) => [s.name, s.url]), ["Discord", SITE + site.discordUrl]];
+writeFileSync("dist/contact.vcf", [
+  "BEGIN:VCARD", "VERSION:3.0",
+  "N:Pease;Matthew;;;", "FN:Matthew Pease", `ORG:${vEsc("Caribou Tuning")}`, "TITLE:Founder",
+  `EMAIL;TYPE=INTERNET,WORK:${site.email}`,
+  "ADR;TYPE=WORK:;;;San Antonio;TX;;USA",
+  ...links.flatMap(([label, url], i) => [`item${i + 1}.URL:${url}`, `item${i + 1}.X-ABLabel:${vEsc(label)}`]),
+  `NOTE:${vEsc("Nissan VQ tuning and performance consulting, San Antonio TX.")}`,
+  // the crest as the contact photo; vCard 3.0 wants base64 folded at 75 characters
+  ("PHOTO;ENCODING=b;TYPE=JPEG:" + readFileSync("public/contact-photo.jpg").toString("base64")).match(/.{1,74}/g).join("\r\n "),
+  "END:VCARD", "",
+].join("\r\n"));
 const today = new Date().toISOString().slice(0, 10);
 const indexable = routes.filter((r) => !metaFor(r, videos).noindex);
 writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((r) => `  <url><loc>${SITE}${r === "/" ? "/" : r + "/"}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
