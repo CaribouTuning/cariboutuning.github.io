@@ -57,7 +57,7 @@ export function schemaFor(path, videos = []) {
   }
   if (seg[0] === "journal" && seg[1]) {
     const a = findArticle(seg[1]);
-    if (a) out.push({ "@type": "BlogPosting", headline: a.title, description: a.description, datePublished: a.date, dateModified: a.updated || a.date, url, mainEntityOfPage: url, articleSection: a.category, image: a.image ? site.url + a.image : `${site.url}/crest-512.png`, author: { "@id": `${site.url}/#founder` }, publisher: { "@id": `${site.url}/#org` } });
+    if (a) out.push({ "@type": "BlogPosting", headline: a.title, description: a.description, datePublished: a.date, dateModified: a.updated || a.date, url, mainEntityOfPage: url, articleSection: a.category, /* the 1200px-wide share card first: Google Discover wants a large, wide image */ image: [`${site.url}/og/journal-${a.slug}.jpg`, ...(a.image ? [site.url + a.image] : [])], author: { "@id": `${site.url}/#founder` }, publisher: { "@id": `${site.url}/#org` } });
   }
   if (p === "/consulting") out.push(...site.services.map(([n, d]) => ({ "@type": "Service", name: n, description: d, serviceType: n, provider: { "@id": `${site.url}/#org` }, areaServed: { "@type": "City", name: "San Antonio, TX" } })), {
     "@type": "FAQPage", mainEntity: site.consultFaq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
