@@ -4,6 +4,7 @@ import { site } from "../config";
 import { cart, money } from "../cart";
 import Photo from "../components/Photo";
 import NotFound from "./NotFound";
+import Join from "../components/Join";
 import { Eyebrow, Plate } from "../components/Brand";
 
 function Fund() {
@@ -22,7 +23,7 @@ export function Shop() {
       <header className="pagehead">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>Shop</span></nav>
-          <div className="ph-row"><div><h1 className="t-hero">Shop.</h1><p className="t-lead">Small runs, made to order in San Antonio. Every hat sold goes toward the next part on the 350Z.</p></div></div>
+          <div className="ph-row"><div><h1 className="t-hero">Shop.</h1><p className="t-lead">Small runs of Caribou gear. Every sale goes toward the next part on the 350Z.</p></div></div>
         </div>
       </header>
       {site.products.map((p) => (
@@ -31,14 +32,15 @@ export function Shop() {
           <div className="feature-tx" data-reveal>
             <Eyebrow>{p.tag}</Eyebrow>
             <h2 className="t-display">{p.name}</h2>
-            <p className="goods-price">{money(p.price)}</p>
+            {p.status === "live" ? <p className="goods-price">{money(p.price)}</p> : <p className="goods-price soon">Back soon</p>}
             <p className="t-body">{p.subtitle}</p>
+            {p.status !== "live" && <p className="t-body">Drop 001 is paused while we move to a new maker. Subscribe and you'll hear the day it's back.</p>}
             <div className="actions"><Link className="btn" to={`/shop/${p.id}`}>View the hat</Link></div>
             <div className="feature-pair">{p.images.slice(1, 3).map((im) => <Link key={im.src} to={`/shop/${p.id}`} className="zoom"><Photo src={im.src} alt={`${p.name}, ${im.label}`} sizes="(max-width: 860px) 50vw, 20vw" /></Link>)}</div>
           </div>
         </div></section>
       ))}
-      <section className="sec ink-strip"><div className="wrap"><p className="t-serif strip-line">Drop 002 is in development. <i>Subscribe below to hear when it's out.</i></p></div></section>
+      <section className="sec ink-strip"><div className="wrap"><p className="t-serif strip-line">Stickers and new drops <i>are on the way.</i> Subscribe below to hear first.</p></div></section>
     </div>
   );
 }
@@ -62,18 +64,30 @@ export function Product() {
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span><Link to="/shop">Shop</Link></span><span>{p.name}</span></nav>
           <Eyebrow>{p.tag}</Eyebrow>
           <h1 className="t-display">{p.name}</h1>
-          <p className="goods-price">{money(p.price)}</p>
+          <p className="goods-price">{p.status === "live" ? money(p.price) : "Back soon"}</p>
           <p className="t-body lg">{p.blurb}</p>
           {Object.entries(p.options).map(([k, vals]) => (
             <div key={k} className="field"><span className="f-k">{k}</span>{vals.map((v) => <span key={v} className="chip">{v}</span>)}</div>
           ))}
-          <div className="buy">
-            <div className="qty"><button onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Decrease">−</button><span>{qty}</span><button onClick={() => setQty(Math.min(20, qty + 1))} aria-label="Increase">+</button></div>
-            <button className="btn grow" onClick={() => cart.add(p.id, opt, qty)}>Add to cart · {money(p.price * qty)}</button>
-          </div>
-          <p className="note">Made to order. Ships in about 7–10 business days.</p>
-          <Plate rows={p.specs} />
-          <Fund />
+          {p.status === "live" ? (
+            <>
+              <div className="buy">
+                <div className="qty"><button onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Decrease">−</button><span>{qty}</span><button onClick={() => setQty(Math.min(20, qty + 1))} aria-label="Increase">+</button></div>
+                <button className="btn grow" onClick={() => cart.add(p.id, opt, qty)}>Add to cart · {money(p.price * qty)}</button>
+              </div>
+              <p className="note">Made to order. Ships in about 7–10 business days.</p>
+              <Plate rows={p.specs} />
+              <Fund />
+            </>
+          ) : (
+            <>
+              <div className="paused">
+                <p className="t-body"><b>Paused while we move to a new maker.</b> Subscribe and you'll get one email the day it's back.</p>
+                <Join source="hat-waitlist" cta="Notify me" />
+              </div>
+              <Plate rows={p.specs} />
+            </>
+          )}
         </div>
       </div>
     </div>

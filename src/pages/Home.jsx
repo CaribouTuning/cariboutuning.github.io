@@ -70,7 +70,7 @@ export default function Home() {
 
         <section className="block">
           <div className="pair rail">
-            <Tile to={`/shop/${hat.id}`} img={PHOTOS.hatSpoiler} pos="50% 35%" alt="The Caribou rope hat on the 350Z" title={<>Drop 001 <i>rope hat</i></>} text={`${money(hat.price)} · Every hat funds the next part on the 350Z.`} cta="Shop now" />
+            <Tile to={`/shop/${hat.id}`} img={PHOTOS.hatSpoiler} pos="50% 35%" alt="The Caribou rope hat on the 350Z" title={<>Drop 001 <i>rope hat</i></>} text={hat.status === "live" ? `${money(hat.price)} · Every hat funds the next part on the 350Z.` : "Back soon with a new maker. Get notified when it returns."} cta={hat.status === "live" ? "Shop now" : "See the hat"} />
             <Tile to="/story" img={PHOTOS.zHelmet} pos="50% 40%" alt="Matthew strapped into the 350Z" title={<>Named after <i>a workhorse.</i></>} text="Why it's called Caribou, and what it stands for." cta="Read the story" />
           </div>
         </section>

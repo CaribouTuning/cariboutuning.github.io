@@ -23,14 +23,14 @@ export function metaFor(path, videos = []) {
   const seg = p.split("/").filter(Boolean);
   const t = (s) => (s.length + BRAND.length + 3 > 65 ? s : `${s} | ${BRAND}`); // keep titles inside what Google shows
   if (p === "/") return { title: `${BRAND} | Nissan VQ Tuning & Consulting, San Antonio TX`, description: "Nissan VQ tuning and performance consulting from San Antonio, TX. Verified information, the free ECU Lab tuning simulator, and the 350Z and G37 builds." };
-  if (p === "/shop") return { title: t("Shop — Car Culture Apparel"), description: "Caribou Tuning apparel, made to order in San Antonio, TX. Drop 001: the Caribou rope hat, $35. Every hat funds the next part on the 350Z." };
-  if (seg[0] === "shop" && seg[1]) { const x = site.products.find((q) => q.id === seg[1]); if (x) return { title: t(`${x.name} — $${x.price}`), description: `${x.blurb} $${x.price}, made to order in San Antonio, TX.` }; }
+  if (p === "/shop") return { title: t("Shop — Car Culture Apparel"), description: "Caribou Tuning gear from San Antonio, TX. Drop 001, the Caribou rope hat, is back soon with a new maker. Stickers and new drops are on the way." };
+  if (seg[0] === "shop" && seg[1]) { const x = site.products.find((q) => q.id === seg[1]); if (x) return x.status === "live" ? { title: t(`${x.name} — $${x.price}`), description: `${x.blurb} $${x.price}, made to order in San Antonio, TX.` } : { title: t(`${x.name} — Back Soon`), description: `${x.blurb} Back soon with a new maker; get notified when it returns.` }; }
   if (p === "/builds") return { title: t("Builds — Nissan 350Z Drift Project & Infiniti G37"), description: "The Caribou Tuning builds: a 2006 Nissan 350Z project drift car (VQ35DE) and an Infiniti G37 daily (VQ37VHR). Specs, mod lists and photos." };
   if (seg[0] === "builds" && seg[1]) { const b = site.builds.find((q) => q.id === seg[1]); if (b) return { title: t(b.seoTitle || `${b.car} — Mods & Specs`), description: `${b.car}, ${b.role.toLowerCase()}. ${b.summary} Mods: ${b.modsLine.charAt(0).toLowerCase() + b.modsLine.slice(1)}.` }; }
   if (p === "/garage-log") return { title: t("Garage Log — Car Tuning Videos"), description: "Every Caribou Tuning video: builds, tuning, the 350Z and G37, and the ECU Lab simulator. Newest first." };
   if (seg[0] === "garage-log" && seg[1]) { const v = videos.find((q) => q.id === seg[1]); const n = v && (v.short ? "Garage Log short" : v.title); return { title: t(n || "Garage Log episode"), description: v ? (v.short ? "A short from the Caribou Tuning Garage Log." : `Watch "${v.title}" from the Caribou Tuning Garage Log.`) : "A Caribou Tuning Garage Log video.", noindex: !!(v && v.short) }; }
   if (p === "/ecu-lab") return { title: t("ECU Lab — Free ECU Tuning Simulator"), description: "A free ECU tuning simulator in your browser. Tune fuel, spark and VE tables on Nissan VQ, BMW and VW engines, make a dyno pull and see what went wrong." };
-  if (p === "/meets") return { title: t("Car Meets — San Antonio, TX"), description: "Where to find Caribou Tuning, the cars and the hats at car meets around San Antonio, TX. Dates go up here and on Instagram." };
+  if (p === "/meets") return { title: t("Car Meets — San Antonio, TX"), description: "Where to find Caribou Tuning and the cars at car meets around San Antonio, TX. Dates go up here and on Instagram." };
   if (p === "/consulting") return { title: t("Tuning & Performance Consulting — San Antonio, TX"), description: "One-on-one tuning and performance consulting from Caribou Tuning in San Antonio, TX. Nissan VQ focus (350Z, G35, G37), and other cars are welcome to ask." };
   if (p === "/story") return { title: t("Our Story — Built from the garage. Built for legacy."), description: "Named after the C-7A Caribou cargo plane the founder's grandfather flew in Vietnam. The mission and values behind Caribou Tuning in San Antonio, TX." };
   if (p === "/journal") return { title: t("Journal — Car Tuning Articles & Research"), description: "Articles from Caribou Tuning on ECU tuning, engine management, Nissan VQ engines and the 350Z and G37 builds. Plain explanations, no gatekeeping.", noindex: ARTICLES.length === 0 };
@@ -49,7 +49,7 @@ export function schemaFor(path, videos = []) {
   if (seg[0] === "shop" && seg[1]) {
     const x = site.products.find((q) => q.id === seg[1]);
     if (x) out.push({ "@type": "Product", name: x.name, description: x.blurb, image: x.images.map((i) => site.url + i.src), brand: { "@type": "Brand", name: BRAND },
-      offers: { "@type": "Offer", price: x.price.toFixed(2), priceCurrency: "USD", availability: "https://schema.org/MadeToOrder", url, seller: { "@id": `${site.url}/#org` } } });
+      offers: { "@type": "Offer", price: x.price.toFixed(2), priceCurrency: "USD", availability: x.status === "live" ? "https://schema.org/MadeToOrder" : "https://schema.org/OutOfStock", url, seller: { "@id": `${site.url}/#org` } } });
   }
   if (seg[0] === "garage-log" && seg[1]) {
     const v = videos.find((q) => q.id === seg[1]);

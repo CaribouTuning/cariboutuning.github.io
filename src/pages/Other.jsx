@@ -13,7 +13,7 @@ export function Meets() {
   const upcoming = site.meets.filter((m) => m.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   return (
     <>
-      <PageHead crumbs={["Meets"]} title="Meets" lead="Car meets and events where you can find the cars and the hats." />
+      <PageHead crumbs={["Meets"]} title="Meets" lead="Car meets and events where you can find the cars." />
       <section className="sec cream tight-top"><div className="wrap">
         {upcoming.length === 0 ? (
           <div className="empty">
@@ -167,7 +167,7 @@ export function Story() {
           <h2 className="t-display">Me, two cars <i>and a camera.</i></h2>
           <p className="t-body lg">Caribou is a one-person operation. The 350Z is becoming a drift car, and the G37 gets driven every day. What I learn on both goes into the Garage Log, ECU Lab and the advice I give.</p>
           <p className="t-body lg">If you want help with your own car, I offer tuning and performance consultations by email.</p>
-          <div className="actions"><Link className="btn" to="/consulting">See consulting</Link><Link className="arrow" to="/shop/rope-hat">Fund the next part</Link></div>
+          <div className="actions"><Link className="btn" to="/consulting">See consulting</Link><Link className="arrow" to="/garage-log">Watch the Garage Log</Link></div>
         </div>
       </div></section>
     </>
@@ -178,7 +178,7 @@ export function Story() {
 export function Privacy() {
   return (
     <>
-      <PageHead crumbs={["Privacy"]} title="Privacy policy" lead="What this site collects, where it goes and how to have it removed. Last updated 7 December 2026." />
+      <PageHead crumbs={["Privacy"]} title="Privacy policy" lead="What this site collects, where it goes and how to have it removed. Last updated 8 December 2026." />
       <section className="sec bone"><div className="wrap"><div className="a-body privacy">
         <h2>The short version</h2>
         <p>This site has no ads, no analytics trackers and no cookies of its own. The only personal information it receives is what you choose to type into a form, and that goes to Caribou Tuning's inbox. It is never sold or shared for marketing.</p>
@@ -193,6 +193,7 @@ export function Privacy() {
         <p>Both forms are delivered by a small mail relay hosted on Floot (floot.com). The relay passes your message on as an email; it does not keep its own database of what you sent.</p>
 
         <h2>What your browser stores</h2>
+        <p>The shop is between makers right now, so nothing is sold through this site. When it reopens, this page will name the payment provider before anything goes on sale.</p>
         <p>Your shop cart is saved in your own browser (local storage) so it is still there when you come back. It never leaves your device, and clearing your browser data removes it.</p>
 
         <h2>Services this site uses</h2>
@@ -201,7 +202,6 @@ export function Privacy() {
           <li><strong>GitHub Pages</strong> hosts the site.</li>
           <li><strong>Google Fonts</strong> serves the typefaces.</li>
           <li><strong>YouTube</strong> serves video thumbnails, and plays Garage Log videos through its privacy-enhanced (youtube-nocookie.com) player.</li>
-          <li><strong>Stitch Monkeys</strong> (San Antonio) handles checkout, payment and shipping for the shop. When you check out you are on their order page, and your payment details are handled there; this site never sees them.</li>
           <li><strong>Discord, Instagram, TikTok and YouTube</strong> links take you to those platforms, where their policies apply.</li>
         </ul>
         <p>We use Google Search Console to see which searches bring people to the site. It reports totals from Google Search, not information about individual visitors, and it adds nothing to this site.</p>

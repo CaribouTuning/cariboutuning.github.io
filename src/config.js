@@ -86,9 +86,9 @@ export const site = {
   /* Discord. Every link on the site points at /discord/, a small page on this site that
      forwards to discordInvite. When an invite expires, paste the new one here and nothing
      else changes, including links already shared on Instagram, TikTok or YouTube.
-     Current invite expires 6 Jan 2027 unless it is replaced with a never-expiring one. */
+     Discord reports this invite expiring 7 Jan 2027; swap in a "Never" invite here when you make one. */
   discordUrl: "/discord/",
-  discordInvite: "https://discord.gg/yFQWQFnt5",
+  discordInvite: "https://discord.gg/QYD3fCuka",
   ecuLabUrl: "https://cariboutuning.github.io/ecu-lab-edits-by-Caribou-/",
   /** Email sign-ups are sent here (a small mail relay on Caribou's Floot app). */
   joinEndpoint: "https://cariboutuning.floot.app/_api/join",
@@ -104,7 +104,8 @@ export const site = {
       id: "rope-hat",
       name: "Caribou Rope Hat",
       price: 35,
-      status: "live",
+      /* Paused Dec 2026: moving to a new maker. Set back to "live" with a checkout link when it returns. */
+      status: "soon",
       tag: "Drop 001",
       subtitle: "Richardson rope cap · White / Black",
       blurb: "Embroidered Caribou crest on a white Richardson rope cap. Every hat sold funds the next part on the 350Z.",
@@ -120,10 +121,8 @@ export const site = {
         ["Front", "Cotton/poly twill"],
         ["Back", "Mesh, adjustable snapback"],
         ["Rope", "Black"],
-        ["Made by", "Stitch Monkeys, San Antonio, TX"],
       ],
-      /* checkout currently runs on the maker's order page */
-      checkoutUrl: "https://caribou.deco-apparel.com/shop/view_product/25675061/Caribou-Tuning-Rope-Hat",
+      checkoutUrl: "",
     },
   ],
 

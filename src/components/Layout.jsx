@@ -12,7 +12,7 @@ export const NAV = [
   ["/builds", "Builds", "The 350Z project and the G37 daily"],
   ["/ecu-lab", "ECU Lab", "Free engine-tuning simulator"],
   ["/garage-log", "Garage Log", "Every video, newest first"],
-  ["/shop", "Shop", "Drop 001, the Caribou rope hat"],
+  ["/shop", "Shop", "Caribou gear"],
   ["/meets", "Meets", "Where to find the cars"],
   ["/story", "Story", "Why Caribou, and the mission"],
 ].map((n) => (n[0] === "/meets" && ARTICLES.length > 0 ? ["/journal", "Journal", "Articles on tuning and the cars"] : n));
@@ -64,9 +64,8 @@ function Drawer() {
             <div className="sum"><span>Subtotal</span><span>{money(sub)}</span></div>
             <div className="sum"><span>Shipping and tax</span><span>Calculated at checkout</span></div>
             <div className="sum total"><span>Total</span><span>{money(sub)}</span></div>
-            <a className="btn full" href={first.checkoutUrl} target="_blank" rel="noopener">Check out</a>
-            <p className="note">Checkout and payment happen on our maker's secure order page (Stitch Monkeys, San Antonio). Your cart doesn't carry over, so add {lines.reduce((n, l) => n + l.qty, 0) === 1 ? "the hat" : `${lines.reduce((n, l) => n + l.qty, 0)} hats`} there.</p>
-            <p className="note">Trouble checking out? <a className="link" href={orderMail(lines)}>Order by email</a> and we'll sort it out.</p>
+            {first.checkoutUrl ? <a className="btn full" href={first.checkoutUrl} target="_blank" rel="noopener">Check out</a> : <a className="btn full" href={orderMail(lines)}>Order by email</a>}
+            <p className="note">Trouble checking out? <a className="link" href={orderMail(lines)}>Email us</a> and we'll sort it out.</p>
           </footer>
         )}
       </aside>

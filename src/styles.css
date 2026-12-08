@@ -667,3 +667,8 @@ main.pad { padding-top: var(--head); }
   .j-join { grid-template-columns: 1fr; }
   .a-author { flex-direction: column; gap: 14px; }
 }
+
+.goods-price.soon { color: var(--red); }
+.paused { margin: 28px 0 32px; padding: 24px; background: var(--cream); }
+.paused .t-body { margin: 0; }
+.paused .signup { margin-top: 18px; }
