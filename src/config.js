@@ -73,7 +73,7 @@ export const site = {
   location: "San Antonio, TX",
   /* The site address. When the new domain is live, change this one line (e.g. "https://cariboutuning.com");
      canonical links, the sitemap, social previews, IndexNow and the CNAME file all follow it. */
-  url: "https://cariboutuning.github.io",
+  url: "https://cariboutuning.com",
 
   socials: [
     { name: "YouTube", handle: "@cariboutuning", url: "https://www.youtube.com/@cariboutuning" },
@@ -89,7 +89,7 @@ export const site = {
      Discord reports this invite expiring 7 Jan 2027; swap in a "Never" invite here when you make one. */
   discordUrl: "/discord/",
   discordInvite: "https://discord.gg/QYD3fCuka",
-  ecuLabUrl: "https://cariboutuning.github.io/ecu-lab-edits-by-Caribou-/",
+  ecuLabUrl: "https://cariboutuning.com/ecu-lab-edits-by-Caribou-/",
   /** Email sign-ups are sent here (a small mail relay on Caribou's Floot app). */
   joinEndpoint: "https://cariboutuning.floot.app/_api/join",
   /** Consultation requests are emailed through the same relay (Reply-To is the visitor). */
