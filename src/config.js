@@ -69,7 +69,7 @@ export const site = {
     ["Will you tell me if a part isn't worth it?", "Yes. I'll tell you when a part isn't worth the money, even if that means you buy nothing."],
   ],
 
-  email: "cariboutuning@gmail.com",
+  email: "matt@cariboutuning.com",
   location: "San Antonio, TX",
   /* The site address. When the new domain is live, change this one line (e.g. "https://cariboutuning.com");
      canonical links, the sitemap, social previews, IndexNow and the CNAME file all follow it. */
@@ -80,7 +80,7 @@ export const site = {
     { name: "Instagram", handle: "@cariboutuning_", url: "https://www.instagram.com/cariboutuning_" },
     { name: "TikTok", handle: "@cariboutuning", url: "https://www.tiktok.com/@cariboutuning" },
     { name: "Discord", handle: "Join the server", url: "/discord/" },
-    { name: "Email", handle: "cariboutuning@gmail.com", url: "mailto:cariboutuning@gmail.com" },
+    { name: "Email", handle: "matt@cariboutuning.com", url: "mailto:matt@cariboutuning.com" },
   ],
   youtubeUrl: "https://www.youtube.com/@cariboutuning",
   /* Discord. Every link on the site points at /discord/, a small page on this site that
