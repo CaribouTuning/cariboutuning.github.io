@@ -1,9 +1,9 @@
 ---
 title: "Cold Air Intake on a 350Z: What It Really Does"
 description: What an aftermarket intake actually changes on a Nissan 350Z or G35, why the gains are smaller than the box says, and when one is worth buying.
-date: 2026-12-07
+date: 2026-12-08
 category: Tuning
-draft: true
+draft: false
 image: /photos/hat-engine.jpg
 imagePos: 50% 50%
 imageAlt: The engine bay of the Caribou 350Z
