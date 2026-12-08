@@ -22,12 +22,24 @@ export default function Home() {
             <p className="hero-kick">Nissan VQ tuning · San Antonio, TX</p>
             <h1 className="t-hero">{B.tagline[0]} <i>{B.tagline[1]}</i></h1>
             <p className="hero-sub">{B.mission}</p>
-            <div className="actions"><Link className="btn" to="/consulting">Book a consultation</Link><Link className="btn ghost" to="/builds">See the builds</Link></div>
+            <div className="actions"><Link className="btn" to="/garage-log">Watch the Garage Log</Link><a className="btn ghost" href={`${site.youtubeUrl}?sub_confirmation=1`} target="_blank" rel="noopener">Subscribe on YouTube</a></div>
           </div>
         </div>
       </section>
 
       <div className="home">
+        {vids.length > 0 && (
+          <section className="block">
+            <div className="block-head"><h2 className="t-h2">Garage Log</h2><div className="block-links"><a className="arrow" href={`${site.youtubeUrl}?sub_confirmation=1`} target="_blank" rel="noopener">Subscribe</a><Link className="arrow" to="/garage-log">All videos</Link></div></div>
+            <ol className="vrail">{vids.map((v, i) => (
+              <li key={v.id}><Link to={`/garage-log/${v.id}`} className="zoom">
+                <Photo src={i === 0 ? bigThumb(v.thumb) : v.thumb} fallback={v.thumb} alt="" sizes="(max-width: 860px) 80vw, 30vw" />
+                <span className="vr-t">{v.title}</span><span className="t-small">{fmt(v.published)}</span>
+              </Link></li>
+            ))}</ol>
+          </section>
+        )}
+
         <Banner to="/consulting" img={PHOTOS.zDriver} pos="50% 42%" alt="Matthew Pease with the 350Z"
           title={<>Talk it through <i>before you spend.</i></>}
           text="Get one-on-one help for all your performance questions."
@@ -58,17 +70,6 @@ export default function Home() {
           </Link>
         </section>
 
-        {vids.length > 0 && (
-          <section className="block">
-            <div className="block-head"><h2 className="t-h2">Garage Log</h2><Link className="arrow" to="/garage-log">All videos</Link></div>
-            <ol className="vrail">{vids.map((v, i) => (
-              <li key={v.id}><Link to={`/garage-log/${v.id}`} className="zoom">
-                <Photo src={i === 0 ? bigThumb(v.thumb) : v.thumb} fallback={v.thumb} alt="" sizes="(max-width: 860px) 80vw, 30vw" />
-                <span className="vr-t">{v.title}</span><span className="t-small">{fmt(v.published)}</span>
-              </Link></li>
-            ))}</ol>
-          </section>
-        )}
 
         <section className="block">
           <div className="pair rail">

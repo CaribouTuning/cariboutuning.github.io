@@ -165,7 +165,7 @@ export function Story() {
         <div className="today-tx" data-reveal>
           <Eyebrow>Today</Eyebrow>
           <h2 className="t-display">Me, two cars <i>and a camera.</i></h2>
-          <p className="t-body lg">Caribou is a one-person operation. The 350Z is becoming a drift car, and the G37 gets driven every day. What I learn on both goes into the Garage Log, ECU Lab and the advice I give.</p>
+          <p className="t-body lg">Caribou is me and a small crew of friends who wrench, film and drive. The 350Z is becoming a drift car, and the G37 gets driven every day. What we learn on both goes into the Garage Log, ECU Lab and the advice I give.</p>
           <p className="t-body lg">If you want help with your own car, I offer tuning and performance consultations by email.</p>
           <div className="actions"><Link className="btn" to="/consulting">See consulting</Link><Link className="arrow" to="/garage-log">Watch the Garage Log</Link></div>
         </div>

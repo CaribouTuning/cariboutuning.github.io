@@ -685,3 +685,5 @@ main.pad { padding-top: var(--head); }
 .qr-card .btn:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .qr-more { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 15px; }
 .qr-more .arrow { color: var(--cream); }
+
+.block-links { display: flex; gap: 22px; align-items: center; }

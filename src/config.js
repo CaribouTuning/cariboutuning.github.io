@@ -52,7 +52,7 @@ export const site = {
     ],
   },
 
-  /* ---- Consulting. Caribou is a one-person operation; these are the services Matthew offers.
+  /* ---- Consulting. Consulting is Matthew's own service; these are what he offers.
      No prices are listed because none have been set; enquiries go to the email below. ---- */
   services: [
     ["Tuning consultation", "We go through your car, your goals and your current tune together: what the tune should do, what hardware it takes, and what to watch for in your logs."],
