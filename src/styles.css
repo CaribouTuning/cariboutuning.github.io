@@ -934,3 +934,20 @@ main.pad { padding-top: var(--head); }
 @media (max-width: 860px) { .hero-play { bottom: auto; top: calc(var(--head) + 14px); } }
 .cyl-wrap { position: relative; }
 .hero-play.cyl-play { top: 50%; bottom: auto; left: 50%; right: auto; transform: translate(-50%, -50%); animation: none; }
+
+/* ---------- Site sound switch (header) ---------- */
+/* Four bars: flat when sound is off, standing when on, moving while a clip is playing sound. */
+.snd { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-right: -10px; border: 0; background: none; color: inherit; cursor: pointer; opacity: .55; transition: opacity .25s; }
+.snd:hover, .snd.on { opacity: 1; }
+.snd .rv-ico { height: 14px; gap: 2.5px; }
+.snd .rv-ico i { width: 2px; height: 2px; transition: height .3s var(--ease); }
+.snd.on .rv-ico i { height: 6px; }
+.snd.on .rv-ico i:nth-child(2), .snd.on .rv-ico i:nth-child(3) { height: 10px; }
+.snd.live .rv-ico i { animation: rv-eq .9s ease-in-out infinite alternate; }
+.snd.live .rv-ico i:nth-child(2) { animation-delay: -.45s; }
+.snd.live .rv-ico i:nth-child(3) { animation-delay: -.2s; }
+.snd.live .rv-ico i:nth-child(4) { animation-delay: -.7s; }
+.rv-hint { margin: 10px 0 0; font-size: 13px; color: var(--ink-3); }
+.dark .rv-hint { color: var(--d-2); }
+@media (max-width: 860px) { .head-r { gap: 18px; } .snd { margin-right: -6px; } }
+@media (prefers-reduced-motion: reduce) { .snd.live .rv-ico i, .rv-ico.on i { animation: none; height: 10px; } }

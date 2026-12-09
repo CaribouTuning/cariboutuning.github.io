@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { SoundButton, claimSound, useSoundGuard } from "./Sound";
+import { SoundButton, soundOnFor, toggleSound, useSoundClip, useVideoSound } from "./Sound";
 
 /*
   A 10-second recording of the real ECU Lab LIVE screen (v1.13, stock VQ35DE preset): idle,
   held wide open to the rev limiter, released, one short blip. Picture and sound were captured
   together from the live app in Dec 2026: the audio is the app's own engine sound from that run,
-  taken from its audio output, and nothing is drawn or edited. Two takes: the app's desktop
-  layout, and its own phone layout (`-m`) so the numbers stay readable on a small screen.
-  Starts muted (browsers only autoplay silently), plays only while on screen, and goes quiet
-  again when it leaves the screen. People who prefer reduced motion see the still frame until
-  they press play.
+  taken from its audio output. Nothing is drawn or edited in the picture; the sound was only
+  mastered (raised to streaming loudness, with its mid-range harmonics lifted so a phone speaker
+  can reproduce an engine that sits mostly below 500 Hz). Two takes: the app's desktop layout,
+  and its own phone layout (`-m`) so the numbers stay readable on a small screen.
+
+  Plays silently while on screen; gets its sound from the site-wide sound rules in Sound.jsx
+  (sound while it's the clip you're looking at, quiet when you scroll away). People who prefer
+  reduced motion see the still frame until they press play.
 */
 const TAKES = { d: { w: 1280, h: 744 }, m: { w: 720, h: 916 } };
 let seq = 0;
@@ -19,7 +22,6 @@ export default function LabClip({ className = "" }) {
   const wrap = useRef(null);
   const id = useRef(`lab-${++seq}`);
   const [take, setTake] = useState("d");
-  const [muted, setMuted] = useState(true);
   useEffect(() => { if (matchMedia("(max-width: 860px)").matches) setTake("m"); }, []);
 
   useEffect(() => {
@@ -31,15 +33,8 @@ export default function LabClip({ className = "" }) {
     return () => io.disconnect();
   }, [take]);
 
-  useSoundGuard(wrap, id.current, () => { if (v.current) v.current.muted = true; setMuted(true); });
-
-  const toggle = () => {
-    const el = v.current;
-    const next = !muted;
-    el.muted = next;
-    if (!next) { el.play().catch(() => {}); claimSound(id.current); }
-    setMuted(next);
-  };
+  const [audible, blocked, setAudible, bless] = useVideoSound(v);
+  useSoundClip(id.current, wrap, setAudible, bless);
 
   const f = take === "m" ? "lab-live-m" : "lab-live";
   return (
@@ -49,7 +44,7 @@ export default function LabClip({ className = "" }) {
         <source src={`/video/${f}.webm`} type="video/webm" />
         <source src={`/video/${f}.mp4`} type="video/mp4" />
       </video>
-      <SoundButton muted={muted} onClick={toggle} className="on-clip" />
+      <SoundButton audible={audible} blocked={blocked} onClick={() => (audible ? toggleSound() : soundOnFor(id.current))} className="on-clip" />
     </div>
   );
 }

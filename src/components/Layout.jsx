@@ -7,6 +7,7 @@ import Join from "./Join";
 import { Eyebrow } from "./Brand";
 import { ARTICLES } from "../journal";
 import Split from "./Split";
+import { SoundSwitch } from "./Sound";
 
 export const NAV = [
   ["/consulting", "Consulting", "Tuning and performance advice, one on one"],
@@ -114,6 +115,7 @@ export default function Layout() {
           <Link to="/" className="mark" aria-label="Caribou Tuning, home"><img src="/crest.svg" alt="" width="40" height="43" /><span>Caribou <em>Tuning</em></span></Link>
           <nav className="nav" aria-label="Main">{NAV.map(([to, name]) => <NavLink key={to} to={to}>{name}</NavLink>)}</nav>
           <div className="head-r">
+            <SoundSwitch />
             <button className="cartbtn" onClick={cart.open}>Cart{count > 0 && <span className="count">{count}</span>}</button>
             <button className="menubtn" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>{menu ? "Close" : "Menu"}</button>
           </div>
