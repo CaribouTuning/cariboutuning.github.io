@@ -6,6 +6,8 @@ import ConsultForm from "../components/ConsultForm";
 import { PageHead } from "../components/Layout";
 import { Eyebrow, Plate } from "../components/Brand";
 import LabClip from "../components/LabClip";
+import LiveCylinder from "../components/LiveCylinder";
+import Split from "../components/Split";
 
 const fmtDay = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }); } catch { return d; } };
 
@@ -81,7 +83,7 @@ export function EcuLab() {
         <div className="lab-hero-grid">
           <div>
             <p className="lab-mark">ECU&nbsp;Lab</p>
-            <h1 className="t-hero">An engine you can <i>learn on.</i></h1>
+            <h1 className="t-hero split-in"><Split>An engine you can <i>learn on.</i></Split></h1>
             <p className="t-lead">An educational engine-physics simulator and ECU emulator. It models what the engine does and what the ECU decides, so you can learn how a calibration works before you touch a real car. Free, in your browser, no account.</p>
             <LabLinks />
           </div>
@@ -100,7 +102,7 @@ export function EcuLab() {
       <section className="lab-sec">
         <div className="wrap">
           <p className="lab-k">The loop</p>
-          <h2 className="t-display">Build it. Tune it. <i>Run it.</i></h2>
+          <h2 className="t-display split" data-reveal><Split>Build it. Tune it. <i>Run it.</i></Split></h2>
           <ol className="loop">{LAB_LOOP.map(([k, h, t, img, cap], i) => (
             <li key={k} className={i % 2 ? "flip" : ""} data-reveal>
               <div className="loop-tx">
@@ -114,10 +116,24 @@ export function EcuLab() {
         </div>
       </section>
 
-      <section className="lab-sec alt">
+      <section className="lab-sec alt" id="live-cylinder">
+        <div className="wrap">
+          <div className="lc-head">
+            <div>
+              <p className="lab-k">Live model · runs in your browser</p>
+              <h2 className="t-display split" data-reveal><Split>Find MBT <i>yourself.</i></Split></h2>
+            </div>
+            <p className="t-lead">One VQ35DE cylinder at wide-open throttle. Move the spark: too early and the burn fights the piston on its way up, too late and it burns into a cylinder that is already expanding. Best torque, MBT, is where those two losses balance, and the model finds it by sweeping spark, not from a rule of thumb.</p>
+          </div>
+          <LiveCylinder />
+          <p className="lc-note">A single-zone version of the closed cycle ECU Lab runs: slider-crank geometry, Wiebe burn, the first law and Woschni wall heat, using ECU Lab&apos;s constants and the VQ35DE&apos;s published 95.5 × 81.4 mm bore and stroke. It leaves out the end-gas zone (so no knock), crevices, blowby, pumping and friction, so the numbers are gross indicated, not wheel power. <a className="link" href="https://github.com/CaribouTuning/cariboutuning.github.io/blob/main/src/lib/cycle.js" target="_blank" rel="noopener">Read the code</a>.</p>
+        </div>
+      </section>
+
+      <section className="lab-sec">
         <div className="wrap">
           <p className="lab-k">Under the hood</p>
-          <h2 className="t-display">Nothing adds <i>horsepower.</i></h2>
+          <h2 className="t-display split" data-reveal><Split>Nothing adds <i>horsepower.</i></Split></h2>
           <p className="t-lead">Every part changes airflow, pressure, temperature or fuel delivery. Power is whatever falls out of the physics, which is why the numbers mean something.</p>
           <dl className="physics">{LAB_PHYSICS.map(([k, eq, t]) => (
             <div key={k} data-reveal><dt>{k}</dt><dd className="eq">{eq}</dd><dd>{t}</dd></div>
@@ -125,11 +141,11 @@ export function EcuLab() {
         </div>
       </section>
 
-      <section className="lab-sec">
+      <section className="lab-sec alt">
         <div className="wrap lab-split">
           <div>
             <p className="lab-k">Engines</p>
-            <h2 className="t-display">Thirteen real engines. <i>Or your own.</i></h2>
+            <h2 className="t-display split" data-reveal><Split>Thirteen real engines. <i>Or your own.</i></Split></h2>
             <p className="t-body">Each preset starts from the factory hardware and rating. Or pick a layout (I4, I6, V6 or V8) and enter your own engine's specs. Fuels: 91, 93, 100 octane and E85.</p>
           </div>
           <table className="engines">
@@ -139,21 +155,21 @@ export function EcuLab() {
         </div>
       </section>
 
-      <section className="lab-sec alt">
+      <section className="lab-sec">
         <div className="wrap">
           <div className="lab-try-head">
-            <div><p className="lab-k">Try it here</p><h2 className="t-display">Pick an engine. <i>Make a pull.</i></h2></div>
+            <div><p className="lab-k">Try it here</p><h2 className="t-display split" data-reveal><Split>Pick an engine. <i>Make a pull.</i></Split></h2></div>
             <a className="btn" href={site.ecuLabUrl} target="_blank" rel="noopener">Open full screen</a>
           </div>
           <div className="app"><iframe src={site.ecuLabUrl} title="ECU Lab" loading="lazy" /></div>
         </div>
       </section>
 
-      <section className="lab-sec">
+      <section className="lab-sec alt">
         <div className="wrap lab-split">
           <div>
             <p className="lab-k">Open source</p>
-            <h2 className="t-display">Built in <i>the open.</i></h2>
+            <h2 className="t-display split" data-reveal><Split>Built in <i>the open.</i></Split></h2>
           </div>
           <div>
             <p className="t-body">ECU Lab is built by Caribou Tuning and Turtle.GTI and published under the MIT licence. Caribou started it: the concept, the engine model, the calibration tables and the teaching material. Turtle.GTI develops and maintains it, including the physics added since, the test suite and the tooling. Questions, bugs and ideas go in the Discord.</p>
@@ -172,7 +188,7 @@ export function Consulting() {
       <section className="split-hero">
         <div className="sh-tx">
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>Consulting</span></nav>
-          <h1 className="t-hero">Tuning and performance <i>consulting.</i></h1>
+          <h1 className="t-hero split-in"><Split>Tuning and performance <i>consulting.</i></Split></h1>
           <p className="t-lead">Get one-on-one help for all your performance questions. <b>All consultations are free.</b> Just email <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
           <div className="actions"><a className="btn light" href="#request">Request a consultation</a></div>
         </div>
@@ -180,12 +196,12 @@ export function Consulting() {
       </section>
 
       <section className="sec cream"><div className="wrap consult-grid">
-        <div className="consult-l" data-reveal><Eyebrow>What I offer</Eyebrow><h2 className="t-display">Three ways <i>I can help.</i></h2></div>
+        <div className="consult-l" data-reveal><Eyebrow>What I offer</Eyebrow><h2 className="t-display split" data-reveal><Split>Three ways <i>I can help.</i></Split></h2></div>
         <ol className="rows" data-reveal>{site.services.map(([n, d], i) => <li key={n}><span className="row-n">{String(i + 1).padStart(2, "0")}</span><div><h3 className="t-h3">{n}</h3><p className="t-body">{d}</p></div></li>)}</ol>
       </div></section>
 
       <section className="sec bone"><div className="wrap how" data-reveal>
-        <div><Eyebrow>How it works</Eyebrow><h2 className="t-display">Straight to the point.</h2></div>
+        <div><Eyebrow>How it works</Eyebrow><h2 className="t-display split" data-reveal><Split>Straight to the point.</Split></h2></div>
         <div className="how-tx">
           <p className="t-body lg">Send the form below or email me with your car, what's been done to it and what you want from it. I'll reply with whether I can help and what comes next. It's free.</p>
           <p className="t-body lg">My own cars are a VQ35DE 350Z and a VQ37VHR G37, so Nissan VQ platforms are where I know the most. If you drive something else, ask anyway. I'll tell you straight if it's outside what I know.</p>
@@ -194,12 +210,12 @@ export function Consulting() {
       </div></section>
 
 <section className="sec dark request" id="request"><div className="wrap req" data-reveal>
-        <div className="req-l"><Eyebrow>Request a consultation</Eyebrow><h2 className="t-display">Tell me about <i>your car.</i></h2><p className="t-body">It goes straight to my inbox. Consultations are free. You'll get a reply with whether I can help, or email <a className="link" href={`mailto:${site.email}`}>{site.email}</a> directly.</p></div>
+        <div className="req-l"><Eyebrow>Request a consultation</Eyebrow><h2 className="t-display split" data-reveal><Split>Tell me about <i>your car.</i></Split></h2><p className="t-body">It goes straight to my inbox. Consultations are free. You'll get a reply with whether I can help, or email <a className="link" href={`mailto:${site.email}`}>{site.email}</a> directly.</p></div>
         <ConsultForm />
       </div></section>
 
       <section className="sec cream"><div className="wrap faq">
-        <div className="faq-l" data-reveal><Eyebrow>Questions</Eyebrow><h2 className="t-display">Before you <i>ask.</i></h2></div>
+        <div className="faq-l" data-reveal><Eyebrow>Questions</Eyebrow><h2 className="t-display split" data-reveal><Split>Before you <i>ask.</i></Split></h2></div>
         <div className="faq-list" data-reveal>{site.consultFaq.map(([q, a]) => <details key={q}><summary><span className="t-h3">{q}</span></summary><p className="t-body">{a}</p></details>)}</div>
       </div></section>
     </>
@@ -215,7 +231,7 @@ export function Story() {
         <div className="hero-in">
           <div className="hero-bot wrap col">
             <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>Story</span></nav>
-            <h1 className="t-hero">{B.tagline[0]} <i>{B.tagline[1]}</i></h1>
+            <h1 className="t-hero split-in"><Split>{B.tagline[0]} <i>{B.tagline[1]}</i></Split></h1>
           </div>
         </div>
       </section>
@@ -232,7 +248,7 @@ export function Story() {
         </div>
         <div className="why-tx" data-reveal>
           <Eyebrow>Why “Caribou”</Eyebrow>
-          <h2 className="t-display">{B.nameTitle}</h2>
+          <h2 className="t-display split" data-reveal><Split>{B.nameTitle}</Split></h2>
           {B.nameStory.map((p, i) => <p key={i} className="t-body lg">{p}</p>)}
           <p className="sig t-serif"><i>{B.nameBy}</i></p>
         </div>
@@ -241,15 +257,15 @@ export function Story() {
       <section className="sec red quote"><div className="wrap" data-reveal><p className="t-serif quote-q">{B.oneOfUs}</p></div></section>
 
       <section className="sec dark"><div className="wrap">
-        <div className="sec-head" data-reveal><Eyebrow>Principles</Eyebrow><h2 className="t-display">How Caribou <i>works.</i></h2></div>
+        <div className="sec-head" data-reveal><Eyebrow>Principles</Eyebrow><h2 className="t-display split" data-reveal><Split>How Caribou <i>works.</i></Split></h2></div>
         <ol className="rows dark-rows" data-reveal>{B.values.map(([h, t], i) => <li key={h}><span className="row-n">{String(i + 1).padStart(2, "0")}</span><div><h3 className="t-h3">{h}</h3><p className="t-body">{t}</p></div></li>)}</ol>
       </div></section>
 
       <section className="sec cream"><div className="wrap today">
-        <div className="today-ph zoom" data-reveal><Photo src={PHOTOS.g37Rock} pos="50% 60%" alt="The G37 and the 350Z parked together outside the apartments" sizes="(max-width: 860px) 100vw, 45vw" /></div>
+        <div className="today-ph zoom unveil" data-reveal><Photo src={PHOTOS.g37Rock} pos="50% 60%" alt="The G37 and the 350Z parked together outside the apartments" sizes="(max-width: 860px) 100vw, 45vw" /></div>
         <div className="today-tx" data-reveal>
           <Eyebrow>Today</Eyebrow>
-          <h2 className="t-display">A small crew, two cars <i>and a camera.</i></h2>
+          <h2 className="t-display split" data-reveal><Split>A small crew, two cars <i>and a camera.</i></Split></h2>
           <p className="t-body lg">Caribou is me and a small crew of friends who wrench, film and drive. The 350Z is becoming a drift car, and the G37 gets driven every day. What we learn on both goes into the Garage Log, ECU Lab and the advice I give.</p>
           <p className="t-body lg">If you want help with your own car, consultations are free. Just email <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
           <div className="actions"><Link className="btn" to="/consulting">See consulting</Link><Link className="arrow" to="/garage-log">Watch the Garage Log</Link></div>
@@ -305,7 +321,7 @@ export function Privacy() {
 export function Thanks() {
   return (
     <section className="sec cream"><div className="wrap narrow">
-      <h1 className="t-hero">You're subscribed.</h1>
+      <h1 className="t-hero split-in"><Split>You're subscribed.</Split></h1>
       <p className="t-lead">You'll get new drops, build updates and meet dates. Every email has an unsubscribe link.</p>
       <div className="actions"><a className="btn" href={site.discordUrl} target="_blank" rel="noopener">Join the Discord</a><Link className="arrow" to="/garage-log">Watch the Garage Log</Link></div>
     </div></section>

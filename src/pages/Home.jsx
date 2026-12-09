@@ -8,6 +8,7 @@ import { useStack } from "../components/useStack";
 import LabClip from "../components/LabClip";
 import { ARTICLES } from "../journal";
 import { fmtDate } from "./Journal";
+import Split from "../components/Split";
 
 /*
   The homepage is full-screen panels that stack: each one slides up over the last as you
@@ -58,7 +59,7 @@ export default function Home() {
             <div className="hero-in">
               <div className="hero-bot wrap col">
                 <p className="hero-kick rise">Nissan VQ tuning · San Antonio, TX</p>
-                <h1 className="t-hero rise d1">{B.tagline[0]} <i>{B.tagline[1]}</i></h1>
+                <h1 className="t-hero split-in"><Split>{B.tagline[0]} <i>{B.tagline[1]}</i></Split></h1>
                 <div className="actions rise d2"><Link className="btn" to="/garage-log">Watch the Garage Log</Link><a className="btn ghost" href={`${site.youtubeUrl}?sub_confirmation=1`} target="_blank" rel="noopener">Subscribe on YouTube</a></div>
               </div>
               <nav className="chapters wrap rise d3" aria-label="On this page">
@@ -91,7 +92,7 @@ export default function Home() {
           <div className="panel-in"><div className="wrap">
             <Chapter n="02">Our mission</Chapter>
             <div className="ed-grid">
-              <h2 className="t-statement" data-reveal>Real cars. Real drivers. <i>Real engineering.</i></h2>
+              <h2 className="t-statement split" data-reveal><Split>Real cars. Real drivers. <i>Real engineering.</i></Split></h2>
               <div className="ed-side" data-reveal>
                 <p className="t-lead ink">{B.mission}</p>
                 <p className="t-body">{B.intro}</p>
@@ -106,7 +107,7 @@ export default function Home() {
           <div className="panel-in"><div className="wrap lab-pgrid">
             <div className="lab-ptx">
               <Chapter n="03">ECU Lab</Chapter>
-              <h2 className="t-display" data-reveal>An engine you can <i>learn on.</i></h2>
+              <h2 className="t-display split" data-reveal><Split>An engine you can <i>learn on.</i></Split></h2>
               <p className="t-body">An engine-physics simulator and ECU emulator, free in your browser. Build an engine, tune the fuel and spark tables, then start it, put it on the dyno and run the quarter mile. It never connects to a real car.</p>
               <div className="actions">
                 <a className="btn" href={site.ecuLabUrl} target="_blank" rel="noopener">Open ECU Lab</a>
@@ -131,7 +132,7 @@ export default function Home() {
                   <span className="jr-desc">{lead.description}</span>
                 </Link>
                 <div className="jr-side">
-                  <h2 className="t-display" data-reveal>Straight answers, <i>sources listed.</i></h2>
+                  <h2 className="t-display split" data-reveal><Split>Straight answers, <i>sources listed.</i></Split></h2>
                   {more.length > 0 && <ol className="jr-list">{more.slice(0, 3).map((a) => (
                     <li key={a.slug} data-reveal><Link to={`/journal/${a.slug}`}><span className="jr-meta">{a.category} · {fmtDate(a.date)}</span><span className="jr-t">{a.title}</span></Link></li>
                   ))}</ol>}
@@ -147,7 +148,7 @@ export default function Home() {
           <div className="panel-in"><div className="wrap log-grid">
             <div className="log-tx">
               <Chapter n="05">Garage Log</Chapter>
-              <h2 className="t-display" data-reveal>Every install, <i>on camera.</i></h2>
+              <h2 className="t-display split" data-reveal><Split>Every install, <i>on camera.</i></Split></h2>
               <p className="t-body">A different episode plays each time you visit. The full list lives on the Garage Log.</p>
               <div className="actions"><Link className="btn" to="/garage-log">All episodes</Link><a className="arrow light" href={`${site.youtubeUrl}?sub_confirmation=1`} target="_blank" rel="noopener">YouTube channel</a></div>
             </div>

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { site } from "../config";
 import Photo, { bigThumb } from "../components/Photo";
 import { Eyebrow } from "../components/Brand";
+import Split from "../components/Split";
 
 let cache = typeof window !== "undefined" && Array.isArray(window.__VIDEOS__) ? window.__VIDEOS__ : null;
 /** Used when pages are pre-built so the video list is already in the HTML. */
@@ -31,7 +32,7 @@ export function GarageLog() {
       <header className="lab-head wrap">
         <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>Garage Log</span></nav>
         <div className="ph-row">
-          <div><h1 className="t-hero">Garage <i>Log.</i></h1><p className="t-lead">Every video from the Caribou Tuning YouTube channel, newest first.</p></div>
+          <div><h1 className="t-hero split-in"><Split>Garage <i>Log.</i></Split></h1><p className="t-lead">Every video from the Caribou Tuning YouTube channel, newest first.</p></div>
           <div className="ph-side"><a className="btn light" href={site.youtubeUrl} target="_blank" rel="noopener">Subscribe on YouTube</a></div>
         </div>
       </header>

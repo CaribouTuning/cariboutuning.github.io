@@ -76,7 +76,7 @@ export function Build() {
           const wide = (k + 1) % 3 === 0 || (b.gallery.length === 4 && k === 3);
           const lastWideOnPhone = b.gallery.length === 5 && k === 4;
           const sizes = wide ? "100vw" : lastWideOnPhone ? "(max-width: 860px) 100vw, 50vw" : "50vw";
-          return <figure key={k} className="m-item zoom" data-reveal><Photo src={g.src} pos={g.pos} alt={`${b.name}: ${g.label}`} sizes={sizes} /><figcaption>{g.label}</figcaption></figure>;
+          return <figure key={k} className="m-item zoom unveil" data-reveal><Photo src={g.src} pos={g.pos} alt={`${b.name}: ${g.label}`} sizes={sizes} /><figcaption>{g.label}</figcaption></figure>;
         })}</div>
       </div></section>
 

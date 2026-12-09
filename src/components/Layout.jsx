@@ -6,6 +6,7 @@ import Photo from "./Photo";
 import Join from "./Join";
 import { Eyebrow } from "./Brand";
 import { ARTICLES } from "../journal";
+import Split from "./Split";
 
 export const NAV = [
   ["/consulting", "Consulting", "Tuning and performance advice, one on one"],
@@ -155,7 +156,7 @@ export function PageHead({ crumbs = [], tag, title, lead, children }) {
       <div className="wrap">
         {crumbs.length > 0 && <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link>{crumbs.map((c, i) => <span key={i}>{c}</span>)}</nav>}
         <div className="ph-row">
-          <div>{tag && <Eyebrow>{tag}</Eyebrow>}<h1 className="t-hero">{title}</h1>{lead && <p className="t-lead">{lead}</p>}</div>
+          <div>{tag && <Eyebrow>{tag}</Eyebrow>}<h1 className="t-hero split-in"><Split>{title}</Split></h1>{lead && <p className="t-lead">{lead}</p>}</div>
           {children && <div className="ph-side">{children}</div>}
         </div>
       </div>

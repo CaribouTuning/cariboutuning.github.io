@@ -6,6 +6,7 @@ import Photo from "../components/Photo";
 import NotFound from "./NotFound";
 import Join from "../components/Join";
 import { Eyebrow, Plate } from "../components/Brand";
+import Split from "../components/Split";
 
 function Fund() {
   const pct = Math.min(100, Math.round((site.hatsSold / site.hatsGoal) * 100));
@@ -23,7 +24,7 @@ export function Shop() {
       <header className="pagehead">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>Shop</span></nav>
-          <div className="ph-row"><div><h1 className="t-hero">Shop.</h1><p className="t-lead">Small runs of Caribou gear. Every sale goes toward the next part on the 350Z.</p></div></div>
+          <div className="ph-row"><div><h1 className="t-hero split-in"><Split>Shop.</Split></h1><p className="t-lead">Small runs of Caribou gear. Every sale goes toward the next part on the 350Z.</p></div></div>
         </div>
       </header>
       {site.products.map((p) => (
@@ -31,7 +32,7 @@ export function Shop() {
           <Link to={`/shop/${p.id}`} className="feature-main" data-reveal><Photo src={p.images[0].src} contain alt={p.name} eager sizes="(max-width: 860px) 100vw, 55vw" /></Link>
           <div className="feature-tx" data-reveal>
             <Eyebrow>{p.tag}</Eyebrow>
-            <h2 className="t-display">{p.name}</h2>
+            <h2 className="t-display split" data-reveal><Split>{p.name}</Split></h2>
             {p.status === "live" ? <p className="goods-price">{money(p.price)}</p> : <p className="goods-price soon">Sold out</p>}
             <p className="t-body">{p.subtitle}</p>
             {p.status !== "live" && <p className="t-body">Drop 001 is sold out. Subscribe and you'll hear first when the next run drops.</p>}
@@ -63,7 +64,7 @@ export function Product() {
         <div className="pdp-info">
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span><Link to="/shop">Shop</Link></span><span>{p.name}</span></nav>
           <Eyebrow>{p.tag}</Eyebrow>
-          <h1 className="t-display">{p.name}</h1>
+          <h1 className="t-display split-in"><Split>{p.name}</Split></h1>
           <p className="goods-price">{p.status === "live" ? money(p.price) : "Sold out"}</p>
           <p className="t-body lg">{p.blurb}</p>
           {Object.entries(p.options).map(([k, vals]) => (
