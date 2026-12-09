@@ -6,7 +6,7 @@ import { Eyebrow, Plate, No } from "../components/Brand";
 
 const spec = (b, k) => b.specs.find((s) => s[0] === k)?.[1];
 /* Wide, full-screen crops for the build openers. */
-const COVER = { "350z": [PHOTOS.zField, "50% 68%"], g37: [PHOTOS.g37Wall, "50% 64%"] };
+const COVER = { "350z": [PHOTOS.zField, "50% 68%"], g37: [PHOTOS.g37Yard, "62% 52%"] };
 
 export function Builds() {
   return (

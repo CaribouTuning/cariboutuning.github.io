@@ -20,7 +20,7 @@ const CARDS = [
   ["consulting", "trans-swap.jpg", "50% 35%", "Free one-on-one tuning and performance help", "Tuning and performance <i>consulting.</i>"],
   ["builds", "fleet.jpg", "50% 60%", "Two cars, every mod listed", "The <i>builds.</i>"],
   ["builds-350z", "z-field.jpg", "50% 68%", b["350z"].role || "Project car", `${b["350z"].car.replace(/ 350Z$/, "")} <i>350Z.</i>`],
-  ["builds-g37", "g37-wall.jpg", "50% 55%", b.g37.role || "Daily driver", `Infiniti <i>G37 coupe.</i>`],
+  ["builds-g37", "g37-yard.jpg", "64% 50%", b.g37.role || "Daily driver", `Infiniti <i>G37 coupe.</i>`],
   ["ecu-lab", "ecu-lab.jpg", "50% 50%", "ECU Lab · free tuning simulator", "Learn to tune <i>without risking an engine.</i>"],
   ["garage-log", "z-night.jpg", "50% 55%", "Every episode from the parking lot", "The garage <i>log.</i>"],
   ["shop", "hat-front.jpg", "20% 45%", "Caribou Tuning shop", "Drop 001: <i>the rope hat.</i>"],

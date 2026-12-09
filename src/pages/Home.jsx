@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
 import { PHOTOS, site } from "../config";
 import { money } from "../cart";
-import Photo, { bigThumb } from "../components/Photo";
+import Photo from "../components/Photo";
 import { useVideos, fmt } from "./GarageLog";
 import { Banner, Tile } from "../components/Cards";
 import QrWelcome from "../components/QrWelcome";
 
 export default function Home() {
   const hat = site.products[0];
-  const vids = (useVideos() || []).filter((v) => !v.short).slice(0, 8);
+  const vids = (useVideos() || []).filter((v) => !v.short).slice(0, 5);
   const B = site.brand;
   const [z, g] = site.builds;
   return (
@@ -31,10 +31,10 @@ export default function Home() {
         {vids.length > 0 && (
           <section className="block">
             <div className="block-head"><h2 className="t-h2">Garage Log</h2><div className="block-links"><a className="arrow" href={`${site.youtubeUrl}?sub_confirmation=1`} target="_blank" rel="noopener">Subscribe</a><Link className="arrow" to="/garage-log">All videos</Link></div></div>
-            <ol className="vrail">{vids.map((v, i) => (
-              <li key={v.id}><Link to={`/garage-log/${v.id}`} className="zoom">
-                <Photo src={i === 0 ? bigThumb(v.thumb) : v.thumb} fallback={v.thumb} alt="" sizes="(max-width: 860px) 80vw, 30vw" />
-                <span className="vr-t">{v.title}</span><span className="t-small">{fmt(v.published)}</span>
+            {/* A plain episode list: no YouTube thumbnails on the homepage (Matthew's call, Dec 2026). */}
+            <ol className="eplist">{vids.map((v) => (
+              <li key={v.id}><Link to={`/garage-log/${v.id}`}>
+                <span className="ep-d">{fmt(v.published)}</span><span className="ep-t">{v.title}</span><span className="ep-go" aria-hidden="true">→</span>
               </Link></li>
             ))}</ol>
           </section>
