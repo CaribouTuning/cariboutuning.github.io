@@ -15,21 +15,30 @@ const TAKES = { d: { f: "ecu-cylinder", w: 1118, h: 562 }, m: { f: "ecu-cylinder
 export default function CylClip() {
   const v = useRef(null);
   const [take, setTake] = useState("d");
+  const [blocked, setBlocked] = useState(false);
   useEffect(() => { if (matchMedia("(max-width: 700px)").matches) setTake("m"); }, []);
   useEffect(() => {
     const el = v.current;
     el.muted = true;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) el.play().catch(() => {}); else el.pause(); }, { threshold: 0.25 });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setBlocked(true); return undefined; }
+    // iPhone Low Power Mode refuses play() until a tap: offer the Play button then.
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) el.play().catch(() => setBlocked(true)); else el.pause(); }, { threshold: 0.25 });
     io.observe(el);
     return () => io.disconnect();
   }, [take]);
   const t = TAKES[take];
+  const play = () => v.current?.play().then(() => setBlocked(false)).catch(() => {});
   return (
-    <video key={take} ref={v} className={`cyl-clip ${take}`} muted loop playsInline preload="metadata" poster={`/video/${t.f}-poster.jpg`} width={t.w} height={t.h}
+    <div className="cyl-wrap">
+    <video key={take} ref={v} className={`cyl-clip ${take}`} onPlaying={() => setBlocked(false)} muted loop playsInline preload="metadata" poster={`/video/${t.f}-poster.jpg`} width={t.w} height={t.h}
       aria-label="Recording of ECU Lab's Physics app, One cylinder page: a cutaway of one VQ35DE cylinder runs through intake, compression, power and exhaust while a dot traces the pressure-volume loop">
       <source src={`/video/${t.f}.webm`} type="video/webm" />
       <source src={`/video/${t.f}.mp4`} type="video/mp4" />
     </video>
+    {blocked && <button type="button" className="hero-play cyl-play" onClick={play}>
+      <svg viewBox="0 0 12 14" width="11" height="13" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor" /></svg>
+      Play
+    </button>}
+    </div>
   );
 }

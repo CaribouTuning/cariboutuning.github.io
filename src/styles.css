@@ -927,3 +927,10 @@ main.pad { padding-top: var(--head); }
 .cyl-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 860px) { .cyl-head { grid-template-columns: 1fr; align-items: start; } }
 .cyl-clip.m { aspect-ratio: 552 / 760; max-width: 520px; margin-inline: auto; }
+
+/* Shown on the opening photo only when the phone won't autoplay the drift loop. */
+.hero-play { position: absolute; z-index: 2; right: var(--gut); bottom: clamp(24px, 4vh, 40px); display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px 11px 16px; border-radius: 999px; border: 1px solid rgba(239, 232, 218, .55); background: rgba(8, 7, 6, .45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--d-text, #efe8da); font: 600 13px/1 var(--sans, inherit); letter-spacing: .02em; cursor: pointer; animation: page-in .6s var(--ease) both; }
+.hero-play:hover { background: rgba(8, 7, 6, .65); }
+@media (max-width: 860px) { .hero-play { bottom: auto; top: calc(var(--head) + 14px); } }
+.cyl-wrap { position: relative; }
+.hero-play.cyl-play { top: 50%; bottom: auto; left: 50%; right: auto; transform: translate(-50%, -50%); animation: none; }
