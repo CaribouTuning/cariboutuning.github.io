@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { PHOTOS, site } from "../config";
 import Photo from "../components/Photo";
@@ -10,6 +11,52 @@ import CylClip from "../components/CylClip";
 import Split from "../components/Split";
 
 const fmtDay = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }); } catch { return d; } };
+
+const clock = (t) => { const [h, mm] = t.split(":").map(Number); return `${h % 12 || 12}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${h < 12 ? "AM" : "PM"}`; };
+
+/** "In 12 days" / "Tomorrow" / "Today". Worked out in the visitor's browser, so it's never stale. */
+function Countdown({ date }) {
+  const [txt, setTxt] = useState("");
+  useEffect(() => {
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    const days = Math.round((new Date(date + "T00:00:00") - now) / 86400000);
+    setTxt(days === 0 ? "Today" : days === 1 ? "Tomorrow" : days > 1 ? `In ${days} days` : "");
+  }, [date]);
+  return txt ? <span className="md-c">{txt}</span> : null;
+}
+
+/** One event: a big date block, the facts, and the three things people want (tickets, directions, calendar). */
+function Meet({ m }) {
+  const d = new Date(m.date + "T12:00:00");
+  const part = (o) => d.toLocaleDateString("en-US", o);
+  const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.place)}`;
+  return (
+    <li className="meet">
+      <div className="meet-date" aria-label={fmtDay(m.date)}>
+        <span className="md-m">{part({ month: "short" })}</span>
+        <span className="md-d">{String(d.getDate()).padStart(2, "0")}</span>
+        <span className="md-w">{part({ weekday: "short" })} · {d.getFullYear()}</span>
+        <Countdown date={m.date} />
+      </div>
+      <div className="meet-body">
+        {m.host && <p className="meet-host">{m.host}</p>}
+        <h2 className="meet-title">{m.title || m.name}</h2>
+        <dl className="meet-facts">
+          {m.start && <><dt>When</dt><dd>{fmtDay(m.date)}, {clock(m.start)}{m.end ? ` to ${clock(m.end)}` : ""}</dd></>}
+          <dt>Where</dt><dd>{m.place}</dd>
+          {m.what && <><dt>What</dt><dd>{m.what}</dd></>}
+          {m.tickets && <><dt>Tickets</dt><dd>{m.tickets}</dd></>}
+          {m.note && <><dt>Notes</dt><dd>{m.note}</dd></>}
+        </dl>
+        <div className="actions meet-actions">
+          {m.url && <a className="btn" href={m.url} target="_blank" rel="noopener">Tickets and details</a>}
+          <a className="arrow" href={maps} target="_blank" rel="noopener">Directions</a>
+          {m.start && <a className="arrow" href={`/meets/${m.date}.ics`} download>Add to calendar</a>}
+        </div>
+      </div>
+    </li>
+  );
+}
 
 export function Meets() {
   const today = new Date().toISOString().slice(0, 10);
@@ -26,9 +73,7 @@ export function Meets() {
             {site.discordUrl && <p style={{ marginTop: 28 }}><a className="arrow" href={site.discordUrl} target="_blank" rel="noopener">Join the Discord</a></p>}
           </div>
         ) : (
-          <ol className="meets">{upcoming.map((m, i) => (
-            <li key={i}><span className="m-date">{fmtDay(m.date)}</span><div><h2 className="t-h3">{m.name}</h2><p className="t-body">{m.place}{m.note ? ` · ${m.note}` : ""}</p>{m.url && <a className="arrow" href={m.url} target="_blank" rel="noopener">Details</a>}</div></li>
-          ))}</ol>
+          <ol className="meets">{upcoming.map((m) => <Meet key={m.date + m.name} m={m} />)}</ol>
         )}
       </div></section>
     </>

@@ -96,17 +96,27 @@ export default function Layout() {
   useCart();
   const { count } = cart.totals();
   const [scrolled, setScrolled] = useState(false);
+  const [tuck, setTuck] = useState(false);
   const [menu, setMenu] = useState(false);
   const over = OVER.test(pathname);
-  useEffect(() => { window.scrollTo(0, 0); setMenu(false); }, [pathname]);
+  useEffect(() => { window.scrollTo(0, 0); setMenu(false); setTuck(false); }, [pathname]);
   useEffect(() => {
-    const f = () => setScrolled(window.scrollY > 24);
+    // The bar slides away while reading down and comes back the moment you scroll up.
+    let last = window.scrollY;
+    const f = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (y < 160) setTuck(false);
+      else if (y > last + 6) setTuck(true);
+      else if (y < last - 6) setTuck(false);
+      if (Math.abs(y - last) > 6) last = y;
+    };
     f(); window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
   useEffect(() => { document.body.style.overflow = menu ? "hidden" : ""; }, [menu]);
   useReveal(pathname);
-  const cls = ["head", over ? "on-dark" : "on-light", over && !scrolled && !menu && !SOLID.test(pathname) ? "clear" : "", menu ? "menu-open" : ""].filter(Boolean).join(" ");
+  const cls = ["head", over ? "on-dark" : "on-light", over && !scrolled && !menu && !SOLID.test(pathname) ? "clear" : "", menu ? "menu-open" : "", tuck && !menu ? "tuck" : ""].filter(Boolean).join(" ");
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -130,6 +140,7 @@ export default function Layout() {
       </div>
       {/* key={pathname}: each page fades in on navigation (see .page-in) */}
       <main id="main" key={pathname} className={`page-in${over ? "" : " pad"}`}><Outlet /></main>
+      {!/^\/meets/.test(pathname) && <NextMeet />}
       <footer className="foot">
         <div className="wrap foot-top">
           <div className="foot-news">
@@ -163,5 +174,27 @@ export function PageHead({ crumbs = [], tag, title, lead, children }) {
         </div>
       </div>
     </header>
+  );
+}
+
+/** A slim "next meet" bar above the footer on every page. Chosen in the browser so a past date never shows. */
+function NextMeet() {
+  const [m, setM] = useState(null);
+  useEffect(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    setM(site.meets.filter((x) => x.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0] || null);
+  }, []);
+  if (!m) return null;
+  const d = new Date(m.date + "T12:00:00");
+  return (
+    <Link to="/meets" className="next-meet">
+      <span className="wrap nm-in">
+        <span className="nm-k">Next meet</span>
+        <span className="nm-d">{d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</span>
+        <span className="nm-t">{m.name}</span>
+        <span className="nm-p">{m.venue || m.place}</span>
+        <span className="nm-go" aria-hidden="true">→</span>
+      </span>
+    </Link>
   );
 }

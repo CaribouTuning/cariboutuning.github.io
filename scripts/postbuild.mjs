@@ -68,6 +68,33 @@ writeFileSync("dist/discord/index.html", `<!doctype html>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e0d0c;color:#efe8da;font:18px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#e2382c}</style>
 </head><body><p>Taking you to the Caribou Tuning Discord.<br /><a href="${esc(site.discordInvite)}">Tap here if nothing happens.</a></p></body></html>
 `);
+// /meets/<date>.ics: an "Add to calendar" file for each upcoming meet in src/config.js.
+// Times in the config are San Antonio local; the file stores them in UTC so every calendar agrees.
+const utc = (date, hm) => {
+  const [y, mo, d] = date.split("-").map(Number), [h, mi] = hm.split(":").map(Number);
+  const guess = Date.UTC(y, mo - 1, d, h, mi);
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(guess)).map((p) => [p.type, p.value]));
+  const local = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute);
+  return new Date(guess - (local - guess)).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+};
+const icsText = (t) => String(t).replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
+mkdirSync("dist/meets", { recursive: true });
+for (const m of site.meets.filter((x) => x.start)) {
+  writeFileSync(`dist/meets/${m.date}.ics`, [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Caribou Tuning//Meets//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    `UID:${m.date}-${m.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}@${new URL(SITE).hostname}`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`,
+    `DTSTART:${utc(m.date, m.start)}`,
+    `DTEND:${utc(m.date, m.end || m.start)}`,
+    `SUMMARY:${icsText(m.name)}`,
+    `LOCATION:${icsText(m.place)}`,
+    `DESCRIPTION:${icsText([m.what, m.tickets, m.url].filter(Boolean).join("\n"))}`,
+    ...(m.url ? [`URL:${m.url}`] : []),
+    "END:VEVENT", "END:VCALENDAR", "",
+  ].join("\r\n"));
+}
+
 // /contact.vcf — the "Save contact" card offered to people who scan the Caribou QR code
 // (homepage with ?ref=qr). Built from src/config.js so it never drifts from the site.
 const vEsc = (s) => String(s).replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\;");
