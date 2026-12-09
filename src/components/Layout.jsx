@@ -31,6 +31,7 @@ const SOLID = /^\/consulting\/?$/;
   were on that page. Positions are kept per history entry for this tab, so a reload keeps them too.
 */
 const SPOTS = "caribou-scroll";
+const USER = ["wheel", "touchstart", "keydown", "pointerdown"];
 const spots = (() => { try { return JSON.parse(sessionStorage.getItem(SPOTS)) || {}; } catch { return {}; } })();
 function useScrollPlace() {
   const { pathname, hash, key } = useLocation();
@@ -46,11 +47,14 @@ function useScrollPlace() {
   useEffect(() => {
     const instant = (y) => window.scrollTo({ top: y, behavior: "instant" });
     if (type === "POP" && spots[key] != null) {
-      // Photos and panels can still be growing the page, so keep trying until the spot exists.
-      const y = spots[key]; let n = 0;
-      const go = () => { instant(y); if (Math.abs(scrollY - y) > 2 && n++ < 20) setTimeout(go, 50); };
-      requestAnimationFrame(go);
-      return;
+      // The page is still settling (photos, panels, the browser's own scroll anchoring), so hold
+      // the spot for a moment, and let go the instant the visitor scrolls themselves.
+      const y = spots[key]; const until = performance.now() + 900; let t = 0, raf = 0;
+      const stop = () => { clearTimeout(t); cancelAnimationFrame(raf); USER.forEach((e) => removeEventListener(e, stop)); };
+      const go = () => { if (Math.abs(scrollY - y) > 1) instant(y); if (performance.now() < until) t = setTimeout(go, 40); else stop(); };
+      USER.forEach((e) => addEventListener(e, stop, { passive: true }));
+      raf = requestAnimationFrame(go);
+      return stop;
     }
     // A plain #link on the same page has already been scrolled (smoothly) by the browser.
     if (type === "POP" && hash) return;
