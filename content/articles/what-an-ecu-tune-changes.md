@@ -4,7 +4,7 @@ description: What a tuner actually edits in a 350Z, G35 or G37 ECU (fuel, timing
 date: 2026-12-07
 category: Tuning
 draft: true
-image: /photos/ecu-dyno.jpg
+image: /photos/lab-dyno.jpg
 imagePos: 50% 40%
 imageAlt: A dyno pull in ECU Lab
 ---
