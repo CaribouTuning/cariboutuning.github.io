@@ -919,3 +919,11 @@ main.pad { padding-top: var(--head); }
   .split-in .w > span { animation: none; }
   .read-bar { display: none; }
 }
+
+/* ---------- ECU Lab page: the Physics app preview (open PR, recorded from its build) ---------- */
+.cyl-head { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(20px, 4vw, 64px); align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+.cyl-clip { display: block; width: 100%; height: auto; aspect-ratio: 1118 / 562; background: var(--lab-2); box-shadow: 0 0 0 1px var(--lab-line), 0 30px 70px rgba(0, 0, 0, .4); }
+.cyl-note { margin-top: 18px; font-size: 14px; color: rgba(239, 232, 218, .62); }
+.cyl-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 860px) { .cyl-head { grid-template-columns: 1fr; align-items: start; } }
+.cyl-clip.m { aspect-ratio: 552 / 760; max-width: 520px; margin-inline: auto; }

@@ -6,6 +6,7 @@ import ConsultForm from "../components/ConsultForm";
 import { PageHead } from "../components/Layout";
 import { Eyebrow, Plate } from "../components/Brand";
 import LabClip from "../components/LabClip";
+import CylClip from "../components/CylClip";
 import Split from "../components/Split";
 
 const fmtDay = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }); } catch { return d; } };
@@ -115,7 +116,24 @@ export function EcuLab() {
         </div>
       </section>
 
-      <section className="lab-sec alt">
+      <section className="lab-sec alt" id="physics-app">
+        <div className="wrap">
+          <div className="cyl-head">
+            <div>
+              <p className="lab-k">Coming next · in review</p>
+              <h2 className="t-display split" data-reveal><Split>One cylinder, <i>firing.</i></Split></h2>
+            </div>
+            <p className="t-lead">The next ECU Lab adds a Physics app: the engine you built, opened up. One cylinder runs through intake, compression, power and exhaust while its pressure-volume loop draws beside it, with the crank angle, piston position, volume and spark worked out on screen. Move the RPM and throttle and every number follows. Cutaways of the intake manifold, the exhaust header and the exhaust run live on the same gas exchange.</p>
+          </div>
+          <figure className="lab-fig cyl-fig" data-reveal>
+            <CylClip />
+            <figcaption>PHYSICS › ONE CYLINDER · stock VQ35DE at 4600 rpm, wide open. Recorded from the build of an open pull request, not yet in the released app.</figcaption>
+          </figure>
+          <p className="cyl-note">In review as <a href="https://github.com/DNiev/ecu-lab/pull/176" target="_blank" rel="noopener">pull request #176</a> on DNiev/ecu-lab. It reaches the app at Open ECU Lab once it's merged and released.</p>
+        </div>
+      </section>
+
+      <section className="lab-sec">
         <div className="wrap">
           <p className="lab-k">Under the hood</p>
           <h2 className="t-display split" data-reveal><Split>Nothing adds <i>horsepower.</i></Split></h2>
@@ -126,7 +144,7 @@ export function EcuLab() {
         </div>
       </section>
 
-      <section className="lab-sec">
+      <section className="lab-sec alt">
         <div className="wrap lab-split">
           <div>
             <p className="lab-k">Engines</p>
@@ -140,7 +158,7 @@ export function EcuLab() {
         </div>
       </section>
 
-      <section className="lab-sec alt">
+      <section className="lab-sec">
         <div className="wrap">
           <div className="lab-try-head">
             <div><p className="lab-k">Try it here</p><h2 className="t-display split" data-reveal><Split>Pick an engine. <i>Make a pull.</i></Split></h2></div>
@@ -150,7 +168,7 @@ export function EcuLab() {
         </div>
       </section>
 
-      <section className="lab-sec">
+      <section className="lab-sec alt">
         <div className="wrap lab-split">
           <div>
             <p className="lab-k">Open source</p>
