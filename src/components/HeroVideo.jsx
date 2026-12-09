@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from "react";
   so what you see first is the loop, and it simply starts moving. Pauses while off screen.
 
   iPhone Low Power Mode blocks every web video until a tap. Animated images are not blocked, so
-  on a phone a refused video is swapped for the same loop as an animated WebP (hero-m.webp:
+  on a phone a refused video is swapped for the same loop as an animated WebP (hero-loop-m.webp:
   full size, 20 frames a second). It only downloads in that case. On a wide screen a refused
   video shows a Play button instead, and the first tap anywhere starts it. Visitors who've asked
   their device for reduced motion get the still frame and the button.
@@ -81,7 +81,7 @@ export default function HeroVideo() {
         <source media={CUTS.m.media} src={`/video/${CUTS.m.f}.mp4`} type="video/mp4" />
         <source src={`/video/${CUTS.d.f}.mp4`} type="video/mp4" />
       </video>
-      {anim && <img className="hero-anim" src={`/video/${CUTS.m.f}.webp`} alt="" aria-hidden="true" decoding="async" />}
+      {anim && <img className="hero-anim" src="/video/hero-loop-m.webp" alt="" aria-hidden="true" decoding="async" />}
       {blocked && !anim && (
         <button type="button" className="hero-play" onClick={() => v.current?.play().catch(() => {})}>
           <svg viewBox="0 0 12 14" width="11" height="13" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor" /></svg>
