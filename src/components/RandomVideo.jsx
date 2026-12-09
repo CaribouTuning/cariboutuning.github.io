@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useVideos } from "../pages/GarageLog";
-import { SoundButton, claimActive, soundOnFor, toggleSound, useSoundClip } from "./Sound";
+import { SoundButton, claimActive, refused, soundOnFor, toggleSound, useSoundClip } from "./Sound";
 
 /*
   Plays one of the channel's long-form videos, picked at random on every visit. It starts
@@ -69,13 +69,13 @@ export default function RandomVideo() {
       setA(true); setBlocked(false);
       // If YouTube is still muted (or stopped) a moment later, the phone refused: say so.
       check.current = setTimeout(() => {
-        if (info.current.muted || info.current.state === 2) { setA(false); setBlocked(true); send("mute"); send("playVideo"); }
+        if (info.current.muted || info.current.state === 2) { setA(false); setBlocked(true); send("mute"); send("playVideo"); refused(); }
       }, 1200);
     } else {
       send("mute"); setA(false);
     }
   };
-  useSoundClip(ID, box, setAudible, () => { send("unMute"); send("playVideo"); });
+  const { unlocked } = useSoundClip(ID, box, setAudible, () => { send("unMute"); send("playVideo"); });
 
   const src = v && `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=${v.id}&enablejsapi=1`;
   return (
@@ -91,7 +91,7 @@ export default function RandomVideo() {
         <p className="rv-title">{v ? <>Now playing: <b>{v.title}</b></> : " "}</p>
         {v && near && <SoundButton audible={audible} blocked={blocked} onClick={() => (audible ? toggleSound() : soundOnFor(ID))} />}
       </div>
-      {blocked && <p className="rv-hint">Your phone only lets YouTube play sound after a tap on the video itself: tap the player once.</p>}
+      {blocked && unlocked && <p className="rv-hint">Your phone only lets YouTube play sound after a tap on the video itself: tap the player once.</p>}
     </div>
   );
 }

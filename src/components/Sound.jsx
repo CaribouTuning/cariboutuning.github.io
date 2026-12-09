@@ -6,9 +6,12 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
   - One site-wide switch (the speaker in the header, and each clip's own button). It starts on
     and is remembered on this device.
-  - Browsers refuse sound until the visitor has tapped, clicked or pressed a key on the page
-    once; no site can get round that. So the first such tap anywhere "unlocks" sound, and in
-    that same tap every clip is given permission to play with sound later (iPhones keep that
+  - Sound is tried straight away. Where the browser allows it (it remembers sites you've
+    listened to before), the clip simply plays with sound. Most browsers refuse sound until the
+    visitor has tapped, clicked or pressed a key on the page once, and no site can get round
+    that; scrolling doesn't count. So when the first try is refused the clip keeps playing
+    silently, and the first tap anywhere on the page (not just the sound button) turns sound on.
+    In that same tap every clip is given permission to play with sound later (iPhones keep that
     permission per video, so they don't need a tap per clip).
   - After that, whichever clip is most visible, and actually on top (the homepage panels slide
     over each other, so "on screen" is not enough), gets sound. Scroll away, switch tabs, or let
@@ -20,6 +23,7 @@ const listeners = new Set();
 const clips = new Map(); // id -> { box: () => Element, setAudible(bool), bless() }
 let pref = true;
 let unlocked = false;
+let denied = false; // the browser refused sound before the first tap
 let active = null;
 let forced = null;
 let snap = "1|0|";
@@ -38,6 +42,7 @@ export function useSound() {
 function unlock() {
   if (unlocked) return;
   unlocked = true;
+  denied = false;
   clips.forEach((c) => { try { c.bless?.(); } catch { /* one clip failing must not stop the rest */ } });
 }
 
@@ -61,6 +66,13 @@ export function claimActive(id) {
   unlocked = true; forced = id; setPref(true);
 }
 
+/** A clip's attempt at sound was refused. Before the first tap that's expected: stop trying until then. */
+export function refused() {
+  if (unlocked || denied) return;
+  denied = true;
+  recompute();
+}
+
 /** How much of `box` is in the viewport AND topmost there, 0-1, from a 3x3 grid of samples. */
 function seen(box) {
   if (!box || !box.isConnected) return 0;
@@ -78,7 +90,7 @@ function seen(box) {
 
 function recompute() {
   let next = null;
-  if (unlocked && pref && !document.hidden) {
+  if ((unlocked || !denied) && pref && !document.hidden) {
     let best = 0.5;
     clips.forEach((c, id) => {
       const s = seen(c.box());
@@ -150,6 +162,11 @@ export function useVideoSound(video) {
     };
     fade.current = requestAnimationFrame(step);
   };
+  // Refused: carry on silently. Some browsers pause the clip a beat after refusing, so check again.
+  const silent = (el) => {
+    el.muted = true; el.play().catch(() => {}); setBlocked(true); setA(false); refused();
+    setTimeout(() => { if (el.muted && el.paused && el.isConnected) el.play().catch(() => {}); }, 300);
+  };
   const setAudible = (v) => {
     const el = video.current;
     if (!el) return;
@@ -159,10 +176,10 @@ export function useVideoSound(video) {
       const p = el.play();
       p?.then(() => { setBlocked(false); setA(true); ramp(1); }).catch(() => {
         // Refused (no permission yet): fall back to silent playback and say so on the button.
-        el.muted = true; el.play().catch(() => {}); setBlocked(true); setA(false);
+        silent(el);
       });
       // Some phones pause instead of refusing.
-      setTimeout(() => { if (!el.muted && el.paused) { el.muted = true; el.play().catch(() => {}); setBlocked(true); setA(false); } }, 400);
+      setTimeout(() => { if (!el.muted && el.paused) silent(el); }, 400);
     } else {
       setA(false);
       ramp(0, () => { el.muted = true; });
