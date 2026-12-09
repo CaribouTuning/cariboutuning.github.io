@@ -108,7 +108,7 @@ export default function Home() {
             <div className="lab-ptx">
               <Chapter n="03">ECU Lab</Chapter>
               <h2 className="t-display split" data-reveal><Split>An engine you can <i>learn on.</i></Split></h2>
-              <p className="t-body">An engine-physics simulator and ECU emulator, free in your browser. Build an engine, tune the fuel and spark tables, then start it, put it on the dyno and run the quarter mile. It never connects to a real car.</p>
+              <p className="t-body">An engine-physics simulator and ECU emulator, free in your browser. Build an engine, tune the fuel and spark tables, then start it and put it on the dyno. It never connects to a real car.</p>
               <div className="actions">
                 <a className="btn" href={site.ecuLabUrl} target="_blank" rel="noopener">Open ECU Lab</a>
                 <Link className="arrow light" to="/ecu-lab">How it works</Link>

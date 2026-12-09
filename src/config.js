@@ -12,7 +12,7 @@ export const PHOTOS = {
   g37Yard: P("g37-yard.jpg"),
   /* Screenshots of the live ECU Lab app (v1.13, stock VQ35DE preset), taken Dec 2026. */
   labVe: P("lab-ve.jpg"), labSpark: P("lab-spark.jpg"), labDyno: P("lab-dyno.jpg"),
-  labLive: P("lab-live.jpg"), labDrag: P("lab-drag.jpg"), labBuild: P("lab-build.jpg"),
+  labLive: P("lab-live.jpg"), labBuild: P("lab-build.jpg"),
   zNight: P("z-night.jpg"),
   g37Rock: P("g37-rock.jpg"),
   g37Shell: P("g37-shell.jpg"),

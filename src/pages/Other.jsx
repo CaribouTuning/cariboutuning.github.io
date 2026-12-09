@@ -89,7 +89,6 @@ const LAB_LOOP = [
   ["Tune", "Edit the tables.", "Fuel, spark and VE on 16 × 16 RPM and load maps, plus boost, VVT, idle, protection and torque management. Work in the table or in 3-D, and the advisor tells you when a map asks for more than the hardware can give.", PHOTOS.labSpark, "TUNE › SPARK · ignition map in 3-D, advisor: within the knock limit"],
   ["Live", "Start it up.", "A running engine with real crankshaft dynamics. It warms up, idles, revs, stalls, hits the limiter and cuts fuel on overrun, while the sensors and fuel trims respond like a real ECU's would. Logs export to CSV.", PHOTOS.labLive, "LIVE · engine warming up on the stock calibration"],
   ["Dyno", "Make a pull.", "Wide-open throttle, start to redline. You get power and torque curves, a pull log that explains what happened, the datalog and a score, and every pull is kept in your history.", PHOTOS.labDyno, "DYNO · stock VQ35DE preset on 91 octane: 233 whp and 212 lb-ft, as the app worked it out"],
-  ["Drag", "Run the quarter.", "The torque curve you just measured goes into a car. Grip, weight transfer, aerodynamic drag and gearing decide what reaches the road, which is why the shape of the powerband matters more than its peak.", PHOTOS.labDrag, "DRAG · quarter-mile run in a 1,610 kg sports coupe"],
 ];
 
 const LAB_PHYSICS = [

@@ -922,7 +922,6 @@ main.pad { padding-top: var(--head); }
 }
 
 /* ---------- Motion: headlines rise word by word out of a mask ---------- */
-/* Right padding is wide so italic letters (the slanted T in BUILT) are not clipped by the mask. */
 .w { display: inline-block; vertical-align: top; padding: .1em 0 .14em; margin: -.1em 0 -.14em; -webkit-clip-path: inset(-.6em -.6em 0 -.6em); clip-path: inset(-.6em -.6em 0 -.6em); }
 /* Safari paints an animating word on its own layer sized to the word's box and cuts off anything
    outside it, including the tips of slanted capitals. Padding makes the box wide enough for the
@@ -933,6 +932,12 @@ main.pad { padding-top: var(--head); }
 .reveal-on .split[data-watch]:not([data-in]) .w > span { transform: translateY(112%); }
 .reveal-on .split[data-reveal] .w > span { transition: transform 1.05s var(--ease) calc(var(--i) * 55ms); }
 @keyframes word-up { from { transform: translateY(112%); } }
+/* Anton has no italic, so browsers fake one by slanting the letters, and iPhone Safari cuts the
+   slanted tips off at the edge of each word's box (the T in BUILT, the Y in LEGACY). Inside an
+   animated headline the letters therefore stay upright and the word's whole box is slanted
+   instead, at the same 14° Chrome uses: nothing can stick out of a box that leans with it. */
+.split i, .split-in i { font-style: normal; }
+.split i .w, .split-in i .w { transform: skewX(-14deg); transform-origin: 0 86%; }
 
 /* ---------- Motion: photos unveil and settle as they arrive ---------- */
 .reveal-on .unveil[data-reveal] { transition: clip-path 1.3s var(--ease), opacity .6s ease; }
