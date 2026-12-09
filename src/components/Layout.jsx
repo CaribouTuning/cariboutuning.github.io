@@ -32,9 +32,13 @@ const SOLID = /^\/consulting\/?$/;
 */
 const SPOTS = "caribou-scroll";
 const USER = ["wheel", "touchstart", "keydown", "pointerdown"];
+// The first page of a visit opens fresh unless the browser itself is going back, forward or reloading.
+let firstLoad = true;
+const browserReturn = () => { try { return ["reload", "back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type); } catch { return false; } };
 const spots = (() => { try { return JSON.parse(sessionStorage.getItem(SPOTS)) || {}; } catch { return {}; } })();
 function useScrollPlace() {
-  const { pathname, hash, key } = useLocation();
+  const { pathname, hash, key: entry } = useLocation();
+  const key = `${entry}${pathname}`; // the first entry of every tab is called "default", so add the page
   const type = useNavigationType();
   useEffect(() => { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; }, []);
   useEffect(() => {
@@ -46,7 +50,9 @@ function useScrollPlace() {
   }, [key]);
   useEffect(() => {
     const instant = (y) => window.scrollTo({ top: y, behavior: "instant" });
-    if (type === "POP" && spots[key] != null) {
+    const restore = type === "POP" && spots[key] != null && (!firstLoad || browserReturn());
+    firstLoad = false;
+    if (restore) {
       // The page is still settling (photos, panels, the browser's own scroll anchoring), so hold
       // the spot for a moment, and let go the instant the visitor scrolls themselves.
       const y = spots[key]; const until = performance.now() + 900; let t = 0, raf = 0;
