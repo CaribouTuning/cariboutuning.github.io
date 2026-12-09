@@ -13,9 +13,11 @@ import { useEffect, useRef, useState } from "react";
   and the still underneath is the loop's own first frame: there is no other photo to swap out,
   so what you see first is the loop, and it simply starts moving. Pauses while off screen.
 
-  If a phone won't autoplay (iPhone Low Power Mode blocks every web video until a tap), a Play
-  button appears and the first tap anywhere starts it. Visitors who've asked their device for
-  reduced motion get the still frame and the button.
+  iPhone Low Power Mode blocks every web video until a tap. Animated images are not blocked, so
+  on a phone a refused video is swapped for the same loop as an animated WebP (hero-m.webp:
+  full size, 20 frames a second). It only downloads in that case. On a wide screen a refused
+  video shows a Play button instead, and the first tap anywhere starts it. Visitors who've asked
+  their device for reduced motion get the still frame and the button.
 */
 const CUTS = { d: { f: "hero", media: "(min-aspect-ratio: 1/1)" }, m: { f: "hero-m", media: "(max-aspect-ratio: 1/1)" } };
 
@@ -32,6 +34,8 @@ export function HeroStill() {
 export default function HeroVideo() {
   const v = useRef(null);
   const [blocked, setBlocked] = useState(false);
+  const [anim, setAnim] = useState(false);
+  const calm = useRef(false);
 
   useEffect(() => {
     const el = v.current;
@@ -40,7 +44,8 @@ export default function HeroVideo() {
     // Browsers that ignore `media` on <source> take the first one; make sure the shape matches.
     const want = matchMedia(CUTS.m.media).matches ? CUTS.m.f : CUTS.d.f;
     if (el.currentSrc && !el.currentSrc.includes(`/${want}.mp4`)) { el.src = `/video/${want}.mp4`; el.load(); }
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.pause(); setBlocked(true); return undefined; }
+    calm.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calm.current) { el.pause(); setBlocked(true); return undefined; }
 
     let wanted = true;
     const tryPlay = () => el.play().catch(() => setBlocked(true));
@@ -55,23 +60,29 @@ export default function HeroVideo() {
     return () => { io.disconnect(); clearTimeout(t); };
   }, []);
 
+  // Refused on a phone: switch to the animated image, which plays without permission.
+  useEffect(() => {
+    if (blocked && !calm.current && matchMedia(CUTS.m.media).matches) setAnim(true);
+  }, [blocked]);
+
   // Autoplay was refused: the first tap anywhere on the page counts as permission.
   useEffect(() => {
-    if (!blocked) return undefined;
+    if (!blocked || anim) return undefined;
     const go = () => v.current?.play().catch(() => {});
     document.addEventListener("pointerup", go, { once: true });
     document.addEventListener("touchend", go, { once: true });
     return () => { document.removeEventListener("pointerup", go); document.removeEventListener("touchend", go); };
-  }, [blocked]);
+  }, [blocked, anim]);
 
   return (
     <>
-      <video ref={v} className="hero-vid" muted loop playsInline autoPlay preload="auto" aria-hidden="true" tabIndex={-1}
+      <video ref={v} className={`hero-vid${anim ? " off" : ""}`} muted loop playsInline autoPlay preload="auto" aria-hidden="true" tabIndex={-1}
         onPlaying={() => setBlocked(false)}>
         <source media={CUTS.m.media} src={`/video/${CUTS.m.f}.mp4`} type="video/mp4" />
         <source src={`/video/${CUTS.d.f}.mp4`} type="video/mp4" />
       </video>
-      {blocked && (
+      {anim && <img className="hero-anim" src={`/video/${CUTS.m.f}.webp`} alt="" aria-hidden="true" decoding="async" />}
+      {blocked && !anim && (
         <button type="button" className="hero-play" onClick={() => v.current?.play().catch(() => {})}>
           <svg viewBox="0 0 12 14" width="11" height="13" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor" /></svg>
           Play the drift loop
