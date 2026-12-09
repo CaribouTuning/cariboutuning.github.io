@@ -6,7 +6,6 @@ import ConsultForm from "../components/ConsultForm";
 import { PageHead } from "../components/Layout";
 import { Eyebrow, Plate } from "../components/Brand";
 import LabClip from "../components/LabClip";
-import LiveCylinder from "../components/LiveCylinder";
 import Split from "../components/Split";
 
 const fmtDay = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }); } catch { return d; } };
@@ -116,21 +115,7 @@ export function EcuLab() {
         </div>
       </section>
 
-      <section className="lab-sec alt" id="live-cylinder">
-        <div className="wrap">
-          <div className="lc-head">
-            <div>
-              <p className="lab-k">Live model · runs in your browser</p>
-              <h2 className="t-display split" data-reveal><Split>Find MBT <i>yourself.</i></Split></h2>
-            </div>
-            <p className="t-lead">One VQ35DE cylinder at wide-open throttle. Move the spark: too early and the burn fights the piston on its way up, too late and it burns into a cylinder that is already expanding. Best torque, MBT, is where those two losses balance, and the model finds it by sweeping spark, not from a rule of thumb.</p>
-          </div>
-          <LiveCylinder />
-          <p className="lc-note">A single-zone version of the closed cycle ECU Lab runs: slider-crank geometry, Wiebe burn, the first law and Woschni wall heat, using ECU Lab&apos;s constants and the VQ35DE&apos;s published 95.5 × 81.4 mm bore and stroke. It leaves out the end-gas zone (so no knock), crevices, blowby, pumping and friction, so the numbers are gross indicated, not wheel power. <a className="link" href="https://github.com/CaribouTuning/cariboutuning.github.io/blob/main/src/lib/cycle.js" target="_blank" rel="noopener">Read the code</a>.</p>
-        </div>
-      </section>
-
-      <section className="lab-sec">
+      <section className="lab-sec alt">
         <div className="wrap">
           <p className="lab-k">Under the hood</p>
           <h2 className="t-display split" data-reveal><Split>Nothing adds <i>horsepower.</i></Split></h2>
@@ -141,7 +126,7 @@ export function EcuLab() {
         </div>
       </section>
 
-      <section className="lab-sec alt">
+      <section className="lab-sec">
         <div className="wrap lab-split">
           <div>
             <p className="lab-k">Engines</p>
@@ -155,7 +140,7 @@ export function EcuLab() {
         </div>
       </section>
 
-      <section className="lab-sec">
+      <section className="lab-sec alt">
         <div className="wrap">
           <div className="lab-try-head">
             <div><p className="lab-k">Try it here</p><h2 className="t-display split" data-reveal><Split>Pick an engine. <i>Make a pull.</i></Split></h2></div>
@@ -165,7 +150,7 @@ export function EcuLab() {
         </div>
       </section>
 
-      <section className="lab-sec alt">
+      <section className="lab-sec">
         <div className="wrap lab-split">
           <div>
             <p className="lab-k">Open source</p>
