@@ -5,6 +5,7 @@ import Join from "../components/Join";
 import ConsultForm from "../components/ConsultForm";
 import { PageHead } from "../components/Layout";
 import { Eyebrow, Plate } from "../components/Brand";
+import LabClip from "../components/LabClip";
 
 const fmtDay = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }); } catch { return d; } };
 
@@ -107,7 +108,7 @@ export function EcuLab() {
                 <h3 className="t-h1">{h}</h3>
                 <p className="t-body">{t}</p>
               </div>
-              <figure className="lab-fig"><Photo src={img} alt={cap} sizes="(max-width: 860px) 100vw, 56vw" /><figcaption>{cap}</figcaption></figure>
+              <figure className="lab-fig">{k === "Live" ? <LabClip /> : <Photo src={img} alt={cap} sizes="(max-width: 860px) 100vw, 56vw" />}<figcaption>{k === "Live" ? "LIVE · stock VQ35DE preset, revved to the limiter and back. Screen recording from the live app." : cap}</figcaption></figure>
             </li>
           ))}</ol>
         </div>
@@ -175,7 +176,7 @@ export function Consulting() {
           <p className="t-lead">Get one-on-one help for all your performance questions. <b>All consultations are free.</b> Just email <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
           <div className="actions"><a className="btn light" href="#request">Request a consultation</a></div>
         </div>
-        <div className="sh-ph"><Photo src={PHOTOS.transSwap} pos="50% 30%" alt="Matthew Pease holding a transmission during a swap in a parking lot at night" eager sizes="(max-width: 860px) 100vw, 50vw" /><span className="ph-cap">Matthew Pease, founder, mid transmission swap</span></div>
+        <div className="sh-ph"><Photo src={PHOTOS.g37Wall} pos="55% 58%" alt="The Caribou G37 coupe parked under a blue sky" eager sizes="(max-width: 860px) 100vw, 50vw" /><span className="ph-cap">The G37, project No. 02</span></div>
       </section>
 
       <section className="sec cream"><div className="wrap consult-grid">

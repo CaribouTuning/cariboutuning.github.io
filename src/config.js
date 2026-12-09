@@ -95,7 +95,9 @@ export const site = {
   discordUrl: "/discord/",
   discordInvite: "https://discord.gg/QYD3fCuka",
   ecuLabUrl: "https://cariboutuning.com/ecu-lab-edits-by-Caribou-/",
-  /* ECU Lab source code. The live app is built from this repository (MIT licence). */
+  /* ECU Lab source code: the main repository, DNiev/ecu-lab (MIT licence). Caribou's edits are
+     made in its fork, CaribouTuning/ecu-lab-edits-by-Caribou-, and sent upstream. Matthew's call
+     (Dec 2026): public links point at the main repository. */
   ecuLabRepo: "https://github.com/DNiev/ecu-lab",
   /** Email sign-ups are sent here (a small mail relay on Caribou's Floot app). */
   joinEndpoint: "https://cariboutuning.floot.app/_api/join",

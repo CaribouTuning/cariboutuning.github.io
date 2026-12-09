@@ -843,3 +843,57 @@ main.pad { padding-top: var(--head); }
   .engines th:nth-child(2), .engines td:nth-child(2) { display: none; }
   .lab-page .app { height: 70svh; }
 }
+
+/* ---------- motion: chapter rules draw in, photos uncover ---------- */
+.chap-rule { transform-origin: left; transition: transform 1.1s var(--ease) .15s; }
+.reveal-on .chap[data-watch]:not([data-in]) .chap-rule { transform: scaleX(0); }
+.reveal-on .chap[data-watch]:not([data-in]) { transform: none; }
+.reveal-on .car-feat[data-watch], .reveal-on .lab-shot[data-watch] { transition: clip-path 1.3s var(--ease), opacity .6s ease; }
+.reveal-on .car-feat[data-watch]:not([data-in]), .reveal-on .lab-shot[data-watch]:not([data-in]) { opacity: 1; transform: none; }
+.reveal-on .car-feat[data-watch]:not([data-in]) { clip-path: inset(0 0 100% 0); }
+.reveal-on .car-feat[data-watch][data-in] { clip-path: inset(0 0 0 0); }
+/* the screenshot's shadow and the gauge sit outside its box, so the end state is a wider inset */
+.reveal-on .lab-shot[data-watch]:not([data-in]) { clip-path: inset(-120px -120px 100% -120px); }
+.reveal-on .lab-shot[data-watch][data-in] { clip-path: inset(-120px -120px -120px -120px); }
+.reveal-on .car-feat[data-watch] img { transition: transform 1.8s var(--ease); }
+.reveal-on .car-feat[data-watch]:not([data-in]) img { transform: scale(1.12); }
+
+/* ---------- ECU Lab screen recording ---------- */
+.lab-clip { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 744; background: var(--lab-2, #10182a); box-shadow: 0 0 0 1px rgba(75, 157, 255, .22), 0 40px 80px rgba(0, 0, 0, .45); }
+.lab-clip.m { aspect-ratio: 720 / 916; max-width: 480px; }
+
+.lab-shot, .lab-fig { position: relative; }
+
+/* ---------- ECU Lab band: secondary links ---------- */
+.lab-more { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 22px; font-size: 14px; font-weight: 600; }
+.lab-more a { padding: 8px 0; color: rgba(239, 232, 218, .8); border-bottom: 1px solid rgba(75, 157, 255, .4); transition: color .2s, border-color .2s; }
+.lab-more a:hover { color: #fff; border-color: var(--lab-blue, #4b9dff); }
+
+/* ---------- Garage Log: one random episode ---------- */
+.log .log-grid { grid-template-columns: 7fr 5fr; align-items: center; }
+.rv-frame { position: relative; aspect-ratio: 16 / 9; background: var(--ink); overflow: hidden; }
+.rv-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.rv-wait { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(239, 232, 218, .55); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.rv-sound { flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 600 13px/1 var(--sans); cursor: pointer; transition: background .2s; }
+.rv-sound:hover { background: var(--red); }
+.rv-ico { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.rv-ico i { width: 3px; height: 4px; background: currentColor; }
+.rv-ico.on i { animation: rv-eq .9s ease-in-out infinite alternate; }
+.rv-ico.on i:nth-child(2) { animation-delay: -.3s; }
+.rv-ico.on i:nth-child(3) { animation-delay: -.6s; }
+@keyframes rv-eq { from { height: 3px; } to { height: 12px; } }
+.rv-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 12px; min-height: 44px; }
+.rv-title { margin: 0; font-size: 14px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.rv-title b { color: var(--ink); font-weight: 600; }
+
+/* ---------- join: social row ---------- */
+.socials { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 40px 0 0; padding: 24px 0 0; border-top: 1px solid rgba(239, 232, 218, .2); }
+.socials a { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; color: var(--cream); font-size: 15px; font-weight: 600; transition: color .2s; }
+.socials a span { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(239, 232, 218, .55); }
+.socials a:hover { color: #ff5a4c; }
+
+@media (max-width: 860px) {
+  .log .log-grid { grid-template-columns: 1fr; }
+  .log-tx { order: -1; }
+  .socials { gap: 4px 24px; }
+}
