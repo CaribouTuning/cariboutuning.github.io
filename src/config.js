@@ -108,8 +108,9 @@ export const site = {
       id: "rope-hat",
       name: "Caribou Rope Hat",
       price: 35,
-      /* Paused Dec 2026: moving to a new maker. Set back to "live" with a checkout link when it returns. */
-      status: "soon",
+      /* "live" = for sale, "soldout" = shown as sold out with a notify-me signup.
+         Sold out from Dec 2026 while direct payment is set up. Set back to "live" with a checkout link when it returns. */
+      status: "soldout",
       tag: "Drop 001",
       subtitle: "Richardson rope cap · White / Black",
       blurb: "Embroidered Caribou crest on a white Richardson rope cap. Every hat sold funds the next part on the 350Z.",
@@ -189,6 +190,9 @@ export const site = {
 
   /* Meets & events — add one per line, e.g.
      { date: "2027-01-10", name: "Cars & Coffee", place: "San Antonio, TX", note: "Hats on hand", url: "https://..." } */
-  meets: [],
+  meets: [
+    /* Matthew, Dec 2026. Venue and times come from River City Drift; link to their page for details. */
+    { date: "2027-01-06", name: "River City Drift at the mall", place: "San Antonio area", note: "Venue, times and tickets from River City Drift", url: "https://www.instagram.com/rivercitydrift/" },
+  ],
 
 };

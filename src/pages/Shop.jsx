@@ -32,9 +32,9 @@ export function Shop() {
           <div className="feature-tx" data-reveal>
             <Eyebrow>{p.tag}</Eyebrow>
             <h2 className="t-display">{p.name}</h2>
-            {p.status === "live" ? <p className="goods-price">{money(p.price)}</p> : <p className="goods-price soon">Back soon</p>}
+            {p.status === "live" ? <p className="goods-price">{money(p.price)}</p> : <p className="goods-price soon">Sold out</p>}
             <p className="t-body">{p.subtitle}</p>
-            {p.status !== "live" && <p className="t-body">Drop 001 is paused while we move to a new maker. Subscribe and you'll hear the day it's back.</p>}
+            {p.status !== "live" && <p className="t-body">Drop 001 is sold out. Subscribe and you'll hear first when the next run drops.</p>}
             <div className="actions"><Link className="btn" to={`/shop/${p.id}`}>View the hat</Link></div>
             <div className="feature-pair">{p.images.slice(1, 3).map((im) => <Link key={im.src} to={`/shop/${p.id}`} className="zoom"><Photo src={im.src} alt={`${p.name}, ${im.label}`} sizes="(max-width: 860px) 50vw, 20vw" /></Link>)}</div>
           </div>
@@ -64,7 +64,7 @@ export function Product() {
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span><Link to="/shop">Shop</Link></span><span>{p.name}</span></nav>
           <Eyebrow>{p.tag}</Eyebrow>
           <h1 className="t-display">{p.name}</h1>
-          <p className="goods-price">{p.status === "live" ? money(p.price) : "Back soon"}</p>
+          <p className="goods-price">{p.status === "live" ? money(p.price) : "Sold out"}</p>
           <p className="t-body lg">{p.blurb}</p>
           {Object.entries(p.options).map(([k, vals]) => (
             <div key={k} className="field"><span className="f-k">{k}</span>{vals.map((v) => <span key={v} className="chip">{v}</span>)}</div>
@@ -82,7 +82,7 @@ export function Product() {
           ) : (
             <>
               <div className="paused">
-                <p className="t-body"><b>Paused while we move to a new maker.</b> Subscribe and you'll get one email the day it's back.</p>
+                <p className="t-body"><b>Sold out.</b> Subscribe and you'll get one email the day the next run drops.</p>
                 <Join source="hat-waitlist" cta="Notify me" />
               </div>
               <Plate rows={p.specs} />

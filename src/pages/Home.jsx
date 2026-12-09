@@ -40,7 +40,7 @@ export default function Home() {
     { to: "/consulting", name: "Consulting", line: "One-on-one tuning and performance help for your car.", tag: "Free", img: PHOTOS.hatEngine, pos: "50% 60%" },
     { to: "/ecu-lab", name: "ECU Lab", line: "An engine-physics simulator for learning to tune.", tag: "Free", img: PHOTOS.labVe, pos: "50% 50%" },
     { to: "/journal", name: "Journal", line: "Tuning answers with the sources listed under every article.", tag: "Read", img: PHOTOS.g37Shell, pos: "50% 50%" },
-    { to: `/shop/${hat.id}`, name: "Apparel", line: "Drop 001 rope hat. Sales fund the next part on the 350Z.", tag: hat.status === "live" ? "Shop" : "Back soon", img: PHOTOS.hatSpoiler, pos: "50% 35%" },
+    { to: `/shop/${hat.id}`, name: "Apparel", line: "Drop 001 rope hat. Sales fund the next part on the 350Z.", tag: hat.status === "live" ? "Shop" : "Sold out", img: PHOTOS.hatSpoiler, pos: "50% 35%" },
   ];
 
   return (
