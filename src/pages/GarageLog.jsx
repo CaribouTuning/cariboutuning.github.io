@@ -16,7 +16,6 @@ export function useVideos() {
   return v;
 }
 /** Display name: Shorts are captioned by date rather than by their hashtag captions. */
-export const vTitle = (v) => (v.short ? `Short · ${fmt(v.published)}` : v.title);
 export const fmt = (d) => { try { return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); } catch { return ""; } };
 
 const Tile = ({ v }) => (

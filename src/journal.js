@@ -36,6 +36,7 @@ function inline(s) {
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
+      if (!/^(https?:|mailto:|\/|#)/.test(u)) return t; // anything else (javascript:, data:) stays plain text
       const ext = /^https?:/.test(u);
       return `<a href="${u.replace(/"/g, "%22")}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`;
     });

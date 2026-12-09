@@ -13,8 +13,8 @@ export default function Join({ source = "website", cta = "Subscribe" }) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setState("bad"); return; }
     setState("busy");
     try {
-      await fetch(site.joinEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ json: { email: email.trim(), source, company } }) });
-      nav("/thanks");
+      const r = await fetch(site.joinEndpoint, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ json: { email: email.trim(), source, company } }) });
+      if (r.ok) nav("/thanks"); else setState("err");
     } catch { setState("err"); }
   };
   return (
