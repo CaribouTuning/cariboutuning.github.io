@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 
 /*
-  The homepage's opening loop: about 8 silent seconds of the 350Z, cut from Caribou's own
-  footage (a slide at the karting complex, then a smoke donut and close pass on the pad). Two
-  cuts: 16:9 for wide screens, and a 9:16 version whose frame follows the car for phones.
+  The homepage's opening loop: 5.5 silent seconds of the 350Z sliding through the corner at the
+  karting complex, from Caribou's own 60 fps screen recording (2.0-7.0 s of it), played at 80%
+  speed; its last 0.75 s dissolves into its first so it loops without a jump. Both cuts are
+  windows taken straight out of the 2282 x 1284 picture with no upscaling, which is what keeps
+  them sharp: 1600 x 900 for wide screens with the car held right of the headline, and 720 x 1280
+  for phones, the window following the car. (The earlier smoke-pad footage was a 636 x 358
+  Instagram export, stretched about 3x; it is no longer used.)
 
   It sits on top of the still photo and fades in once it is actually playing. When the phone
   won't autoplay (iPhone Low Power Mode blocks every web video until a tap) or the visitor has

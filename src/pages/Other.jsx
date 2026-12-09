@@ -127,7 +127,7 @@ export function EcuLab() {
           </div>
           <figure className="lab-fig cyl-fig" data-reveal>
             <CylClip />
-            <figcaption>PHYSICS › ONE CYLINDER · stock VQ35DE at 4600 rpm, wide open. Recorded from the build of an open pull request, not yet in the released app.</figcaption>
+            <figcaption>PHYSICS › ONE CYLINDER · stock VQ35DE at 4600 rpm, wide open, stepped through one cycle 6° at a time. Captured from the build of an open pull request, not yet in the released app.</figcaption>
           </figure>
           <p className="cyl-note">In review as <a href="https://github.com/DNiev/ecu-lab/pull/176" target="_blank" rel="noopener">pull request #176</a> on DNiev/ecu-lab. It reaches the app at Open ECU Lab once it's merged and released.</p>
         </div>

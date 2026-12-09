@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 
 /*
-  A 9.4-second recording of the "One cylinder" page in ECU Lab's Physics app, which is in an
-  open pull request on DNiev/ecu-lab (#176, part of the #174-#179 stack) and not yet in the
-  released app. Recorded in Dec 2026 from a build of that pull request, stock VQ35DE preset at
-  4600 RPM and wide-open throttle, exactly as the app draws it: six whole engine cycles, so it
-  loops without a jump. Two cuts of the same take: the panel as the app lays it out, and for
-  phones the cylinder with its pressure-volume chart stacked underneath, so the labels stay
-  readable. Nothing drawn or edited. No sound: the page has none. Plays only while on screen;
-  reduced-motion visitors see the still frame.
+  One engine cycle from the "One cylinder" page in ECU Lab's Physics app, which is in an open
+  pull request on DNiev/ecu-lab (#176, part of the #174-#179 stack) and not yet in the released
+  app. Captured in Dec 2026 from a build of that pull request, stock VQ35DE preset at 4600 RPM
+  and wide-open throttle: the app's own Pause and crank-angle slider stepped it through 0-714°
+  in 6° steps, one 2x screenshot per step (120 frames, played at 30 fps = 4 s a cycle, so it
+  loops exactly). Every frame is the app's drawing at that angle; nothing drawn or edited.
+  Two cuts: the panel as the app lays it out, and for phones the cylinder with its
+  pressure-volume chart stacked underneath, so the labels stay readable. No sound: the page has
+  none. Plays only while on screen; reduced-motion visitors see the still frame.
 */
-const TAKES = { d: { f: "ecu-cylinder", w: 1118, h: 562 }, m: { f: "ecu-cylinder-m", w: 552, h: 760 } };
+const TAKES = { d: { f: "ecu-cylinder", w: 2236, h: 1060 }, m: { f: "ecu-cylinder-m", w: 1104, h: 1520 } };
 
 export default function CylClip() {
   const v = useRef(null);
