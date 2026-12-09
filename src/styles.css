@@ -118,7 +118,7 @@ main.pad { padding-top: var(--head); }
 .cartbtn, .menubtn { font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; height: 40px; }
 .cartbtn .count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; }
 .menubtn { display: none; }
-@media (max-width: 1080px) {
+@media (max-width: 1200px) {
   .bar { grid-template-columns: 1fr auto; }
   .nav { display: none; }
   .menubtn { display: inline-flex; }
@@ -135,7 +135,7 @@ main.pad { padding-top: var(--head); }
 .menu nav a.active, .menu nav a:hover { color: var(--red); }
 .menu-foot { display: flex; flex-wrap: wrap; gap: 0 24px; padding-top: 24px; font-size: 14px; color: var(--d-2); }
 .menu-foot a { display: block; padding: 11px 0; }
-@media (min-width: 1081px) { .menu { display: none; } }
+@media (min-width: 1201px) { .menu { display: none; } }
 
 /* ---------- sections ---------- */
 .sec { padding: clamp(88px, 10vw, 152px) 0; position: relative; }
@@ -678,7 +678,8 @@ main.pad { padding-top: var(--head); }
 }
 .a-body.privacy { margin-top: 0; }
 .a-body.privacy h2:first-child { margin-top: 0; }
-#request { scroll-margin-top: var(--head); }
+/* html already leaves room for the header (scroll-padding-top), so the form needs no extra margin. */
+#request { scroll-margin-top: 0; }
 
 /* ---------- Journal ---------- */
 .journal-hero .t-lead { margin-top: 22px; color: rgba(239, 232, 218, .86); max-width: 46ch; }

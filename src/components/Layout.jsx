@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { cart, useCart, money } from "../cart";
 import { site } from "../config";
 import Photo from "./Photo";
@@ -15,15 +15,51 @@ export const NAV = [
   ["/ecu-lab", "ECU Lab", "Free engine-tuning simulator"],
   ["/garage-log", "Garage Log", "Every video, newest first"],
   ["/shop", "Shop", "Caribou gear"],
+  ...(ARTICLES.length > 0 ? [["/journal", "Journal", "Articles on tuning and the cars"]] : []),
   ["/meets", "Meets", "Where to find the cars"],
   ["/story", "Story", "Why Caribou, and the mission"],
-].map((n) => (n[0] === "/meets" && ARTICLES.length > 0 ? ["/journal", "Journal", "Articles on tuning and the cars"] : n));
-// Once the first article is published, Journal takes Meets' place in the menus (Meets stays in the footer).
+];
 
 /* Pages that open on a full-bleed dark image or a dark section: the header sits over them, transparent, until you scroll. */
 const OVER = /^\/(?:|story|consulting|builds(?:\/[^/]+)?|garage-log(?:\/[^/]+)?|ecu-lab|journal(?:\/[^/]+)?)\/?$/;
 /* ...except where the top of the page is half bright photo: there the header stays solid so the links stay readable. */
 const SOLID = /^\/consulting\/?$/;
+
+/*
+  Where each page should open. A new page opens at the top, or at its #section when the link
+  names one (e.g. /consulting#request opens on the form). Back and Forward return to where you
+  were on that page. Positions are kept per history entry for this tab, so a reload keeps them too.
+*/
+const SPOTS = "caribou-scroll";
+const spots = (() => { try { return JSON.parse(sessionStorage.getItem(SPOTS)) || {}; } catch { return {}; } })();
+function useScrollPlace() {
+  const { pathname, hash, key } = useLocation();
+  const type = useNavigationType();
+  useEffect(() => { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; }, []);
+  useEffect(() => {
+    // Remember the latest position for this entry as you scroll (not on leaving: by then the next page is on screen).
+    let t = 0;
+    const save = () => { clearTimeout(t); t = setTimeout(() => { spots[key] = Math.round(scrollY); try { sessionStorage.setItem(SPOTS, JSON.stringify(spots)); } catch { /* private mode */ } }, 80); };
+    addEventListener("scroll", save, { passive: true });
+    return () => { clearTimeout(t); removeEventListener("scroll", save); };
+  }, [key]);
+  useEffect(() => {
+    const instant = (y) => window.scrollTo({ top: y, behavior: "instant" });
+    if (type === "POP" && spots[key] != null) {
+      // Photos and panels can still be growing the page, so keep trying until the spot exists.
+      const y = spots[key]; let n = 0;
+      const go = () => { instant(y); if (Math.abs(scrollY - y) > 2 && n++ < 20) setTimeout(go, 50); };
+      requestAnimationFrame(go);
+      return;
+    }
+    // A plain #link on the same page has already been scrolled (smoothly) by the browser.
+    if (type === "POP" && hash) return;
+    const el = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (el) { requestAnimationFrame(() => el.scrollIntoView({ behavior: "instant", block: "start" })); return; }
+    instant(0);
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  return pathname;
+}
 
 /** A pre-filled order email, used when the maker's checkout page gives someone trouble. */
 const orderMail = (lines) => `mailto:${site.email}?subject=${encodeURIComponent("Hat order")}&body=${encodeURIComponent(
@@ -99,7 +135,15 @@ export default function Layout() {
   const [tuck, setTuck] = useState(false);
   const [menu, setMenu] = useState(false);
   const over = OVER.test(pathname);
-  useEffect(() => { window.scrollTo(0, 0); setMenu(false); setTuck(false); }, [pathname]);
+  const { key } = useLocation();
+  useScrollPlace();
+  // Any navigation closes the menu, including a tap on the page you're already on.
+  useEffect(() => { setMenu(false); setTuck(false); }, [key]);
+  useEffect(() => {
+    if (!menu) return undefined;
+    const k = (e) => { if (e.key === "Escape") { setMenu(false); document.querySelector(".menubtn")?.focus(); } };
+    addEventListener("keydown", k); return () => removeEventListener("keydown", k);
+  }, [menu]);
   useEffect(() => {
     // The bar slides away while reading down and comes back the moment you scroll up.
     let last = window.scrollY;
@@ -150,7 +194,7 @@ export default function Layout() {
             <Join source="footer" />
           </div>
           <div className="foot-links">
-            <div><h4>Caribou</h4><ul><li><Link to="/">Home</Link></li>{NAV.map(([to, n]) => <li key={to}><Link to={to}>{n}</Link></li>)}{!NAV.some((n) => n[0] === "/meets") && <li><Link to="/meets">Meets</Link></li>}</ul></div>
+            <div><h4>Caribou</h4><ul><li><Link to="/">Home</Link></li>{NAV.map(([to, n]) => <li key={to}><Link to={to}>{n}</Link></li>)}</ul></div>
             <div><h4>Follow</h4><ul>{site.socials.filter((s) => s.url).map((s) => <li key={s.name}><a href={s.url} target={s.url.startsWith("mailto") ? undefined : "_blank"} rel="noopener">{s.name}</a></li>)}</ul></div>
           </div>
         </div>
