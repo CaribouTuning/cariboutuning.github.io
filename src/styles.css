@@ -526,7 +526,7 @@ main.pad { padding-top: var(--head); }
 .jp { position: absolute; z-index: 1; right: var(--gut); top: calc(var(--head) + 40px); writing-mode: vertical-rl; font-size: 13px; font-weight: 700; letter-spacing: .4em; color: rgba(255, 255, 255, .72); }
 
 /* chapter index along the bottom of the opening photo */
-.chapters { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255, 255, 255, .22); padding-bottom: 8px; }
+.chapters { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(255, 255, 255, .22); padding-bottom: 8px; }
 .chapters a { display: flex; gap: 10px; align-items: baseline; padding: 16px 12px 14px 0; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .78); transition: color .2s; }
 .chapters a span { font-size: 12px; color: #ff5a4c; font-variant-numeric: tabular-nums; }
 .chapters a:hover { color: #fff; }
@@ -856,4 +856,36 @@ main.pad { padding-top: var(--head); }
 @media (prefers-reduced-motion: reduce) {
   .panel { position: relative; transform: none; }
   .panel::before { display: none; }
+}
+
+/* Homepage 03 ECU Lab and 04 Journal panels */
+.lab-panel { background: var(--lab); }
+.lab-panel .chap { color: var(--d-text); }
+.lab-panel .chap-n { color: var(--lab-blue); }
+.lab-pgrid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 88px); align-items: center; }
+.lab-ptx .t-display { margin-bottom: 22px; }
+.lab-ptx .t-body { max-width: 46ch; }
+.lab-plinks { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 22px; }
+.lab-plinks a { font-family: var(--mono); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(239, 232, 218, .72); padding: 8px 0; border-bottom: 1px solid var(--lab-line); transition: color .2s, border-color .2s; }
+.lab-plinks a:hover { color: var(--lab-blue); border-color: var(--lab-blue); }
+.jr-grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 5vw, 88px); align-items: end; }
+.jr-lead { display: grid; gap: 12px; color: var(--ink); }
+.jr-ph { display: block; overflow: hidden; }
+.jr-ph .ph { aspect-ratio: 16 / 10; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.jr-lead:hover .jr-ph .ph { transform: scale(1.03); }
+.jr-meta { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.jr-title { font-family: var(--serif); font-weight: 400; text-transform: uppercase; text-wrap: balance; font-size: clamp(30px, 3.2vw, 48px); line-height: 1.02; transition: color .2s; }
+.jr-lead:hover .jr-title { color: var(--red); }
+.jr-desc { font-size: 16px; line-height: 1.55; color: rgba(14, 13, 12, .7); max-width: 60ch; }
+.jr-side { display: grid; gap: 24px; align-content: end; }
+.jr-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid rgba(14, 13, 12, .16); }
+.jr-list li { border-bottom: 1px solid rgba(14, 13, 12, .16); }
+.jr-list a { display: grid; gap: 6px; padding: 18px 0; color: var(--ink); }
+.jr-t { font-size: clamp(18px, 1.6vw, 22px); font-weight: 700; line-height: 1.25; transition: color .2s; }
+.jr-list a:hover .jr-t { color: var(--red); }
+@media (max-width: 860px) {
+  .lab-pgrid, .jr-grid { grid-template-columns: 1fr; gap: 28px; }
+  .lab-panel .lab-clip-w { max-width: 420px; }
+  .jr-side { align-content: start; }
+  .jr-ph .ph { aspect-ratio: 3 / 2; }
 }
