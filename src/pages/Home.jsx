@@ -3,6 +3,7 @@ import { PHOTOS, site } from "../config";
 import Photo from "../components/Photo";
 import QrWelcome from "../components/QrWelcome";
 import RandomVideo from "../components/RandomVideo";
+import HeroVideo from "../components/HeroVideo";
 import { useStack } from "../components/useStack";
 import LabClip from "../components/LabClip";
 import { ARTICLES } from "../journal";
@@ -52,6 +53,7 @@ export default function Home() {
         <section className="panel hero home-hero">
           <div className="panel-in">
             <Photo className="hero-ph kb" src={PHOTOS.hero} pos="42% 64%" alt="The Caribou 350Z at dusk" eager sizes="100vw" />
+            <HeroVideo />
             <p className="jp" aria-hidden="true">カリブー・チューニング</p>
             <div className="hero-in">
               <div className="hero-bot wrap col">

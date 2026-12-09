@@ -191,8 +191,8 @@ export const site = {
   /* Meets & events — add one per line, e.g.
      { date: "2027-01-10", name: "Cars & Coffee", place: "San Antonio, TX", note: "Hats on hand", url: "https://..." } */
   meets: [
-    /* Matthew, Dec 2026. Venue and times come from River City Drift; link to their page for details. */
-    { date: "2027-01-06", name: "River City Drift at the mall", place: "San Antonio area", note: "Venue, times and tickets from River City Drift", url: "https://www.instagram.com/rivercitydrift/" },
+    /* Date from Matthew (Dec 2026). River City Drift's ticket page has the details; it lists no venue or times yet. */
+    { date: "2027-01-09", name: "River City Drift: Mall Rats 3.0", place: "San Antonio area", note: "Driver tickets $150 from River City Drift; spectators pay at the gate", url: "https://rivercitydrift.bigcartel.com/product/mall-rats-30-drivers-ticket" },
   ],
 
 };
