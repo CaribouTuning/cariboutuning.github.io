@@ -6,7 +6,7 @@ import { Eyebrow, Plate, No } from "../components/Brand";
 
 const spec = (b, k) => b.specs.find((s) => s[0] === k)?.[1];
 /* Wide, full-screen crops for the build openers. */
-const COVER = { "350z": [PHOTOS.zField, "50% 68%"], g37: [PHOTOS.g37Yard, "62% 52%"] };
+const COVER = { "350z": [PHOTOS.zField, "50% 68%"], g37: [PHOTOS.g37Austin, "60% 46%"] };
 
 export function Builds() {
   return (
@@ -71,9 +71,12 @@ export function Build() {
       <section className="sec dark"><div className="wrap">
         <div className="sec-head" data-reveal><Eyebrow>Photos</Eyebrow></div>
         <div className={`mosaic n${b.gallery.length}`}>{b.gallery.map((g, k) => {
-          // Every third tile (and the last of four) spans the full row, so it needs the full-size file.
+          // Every third tile, and the last of four, spans the full row, so it needs the full-size file.
+          // The last of four or five spans the row on phones.
           const wide = (k + 1) % 3 === 0 || (b.gallery.length === 4 && k === 3);
-          return <figure key={k} className="m-item zoom" data-reveal><Photo src={g.src} pos={g.pos} alt={`${b.name}: ${g.label}`} sizes={wide ? "100vw" : "50vw"} /><figcaption>{g.label}</figcaption></figure>;
+          const lastWideOnPhone = b.gallery.length === 5 && k === 4;
+          const sizes = wide ? "100vw" : lastWideOnPhone ? "(max-width: 860px) 100vw, 50vw" : "50vw";
+          return <figure key={k} className="m-item zoom" data-reveal><Photo src={g.src} pos={g.pos} alt={`${b.name}: ${g.label}`} sizes={sizes} /><figcaption>{g.label}</figcaption></figure>;
         })}</div>
       </div></section>
 

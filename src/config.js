@@ -8,8 +8,12 @@ const P = (f) => `/photos/${f}`;
 export const PHOTOS = {
   hero: P("z-sunset.jpg"),
   g37Wall: P("g37-wall.jpg"),
+  /* Yard shoot: the G37 with a Mustang alongside. Used in the G37 gallery, not as the cover. */
   g37Yard: P("g37-yard.jpg"),
   ecuLab: P("ecu-lab.jpg"),
+  /* Screenshots of the live ECU Lab app (v1.13, stock VQ35DE preset), taken Dec 2026. */
+  labVe: P("lab-ve.jpg"), labSpark: P("lab-spark.jpg"), labDyno: P("lab-dyno.jpg"),
+  labLive: P("lab-live.jpg"), labDrag: P("lab-drag.jpg"), labBuild: P("lab-build.jpg"),
   zNight: P("z-night.jpg"),
   zDriver: P("z-driver.jpg"),
   /* Frame from the Garage Log transmission-swap video (Matthew, apartment parking lot, night). Plate cropped out. */
@@ -91,6 +95,8 @@ export const site = {
   discordUrl: "/discord/",
   discordInvite: "https://discord.gg/QYD3fCuka",
   ecuLabUrl: "https://cariboutuning.com/ecu-lab-edits-by-Caribou-/",
+  /* ECU Lab source code. The live app is built from this repository (MIT licence). */
+  ecuLabRepo: "https://github.com/DNiev/ecu-lab",
   /** Email sign-ups are sent here (a small mail relay on Caribou's Floot app). */
   joinEndpoint: "https://cariboutuning.floot.app/_api/join",
   /** Consultation requests are emailed through the same relay (Reply-To is the visitor). */
@@ -164,7 +170,7 @@ export const site = {
       car: "Infiniti G37 coupe",
       role: "Daily driver",
       status: "On the road",
-      img: PHOTOS.g37Yard, pos: "66% 50%",
+      img: PHOTOS.g37Austin, pos: "60% 48%",
       seoTitle: "Infiniti G37 Coupe Daily Driver — Mods & Specs",
       summary: "Light bolt-ons on a VQ37VHR coupe. It's the car that gets driven to meets.",
       modsLine: "Aftermarket wheels, headlights and exhaust",
@@ -180,7 +186,7 @@ export const site = {
       gallery: [
         { src: PHOTOS.g37Rock, label: "With the Z" },
         { src: PHOTOS.g37Shell, label: "Fuel stop" },
-        { src: PHOTOS.g37Austin, label: "Austin skyline" },
+        { src: PHOTOS.g37Yard, label: "Yard shoot", pos: "70% 50%" },
         { src: PHOTOS.fleet, label: "The lot", pos: "30% 50%" },
         { src: PHOTOS.g37Wall, label: "Parked" },
       ],

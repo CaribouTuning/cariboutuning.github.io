@@ -125,7 +125,8 @@ export default function Layout() {
           <a href={`mailto:${site.email}`} tabIndex={menu ? 0 : -1}>{site.email}</a>
         </div>
       </div>
-      <main id="main" className={over ? "" : "pad"}><Outlet /></main>
+      {/* key={pathname}: each page fades in on navigation (see .page-in) */}
+      <main id="main" key={pathname} className={`page-in${over ? "" : " pad"}`}><Outlet /></main>
       <footer className="foot">
         <div className="wrap foot-top">
           <div className="foot-news">

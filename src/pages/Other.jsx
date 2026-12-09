@@ -32,51 +32,135 @@ export function Meets() {
   );
 }
 
-/* Every claim here is taken from ECU Lab's own README and source (engine presets, fuels, modes). */
-const LAB_WHY = [
-  ["Nothing adds horsepower", "Every part changes airflow, pressure, temperature or fuel delivery, and the power is whatever the physics works out to. A stock VQ35DE on 91 octane makes about 250 whp because the math says so, not because someone typed in 250."],
-  ["The tables a real tuner edits", "Fuel, spark and VE, laid out on the RPM and load axes a real ECU uses. What you learn here is how a real calibration works."],
-  ["Every pull explains itself", "After each dyno pull, the log tells you where it ran lean, where it knocked and why. The advisor compares what your hardware needs with what your tables are asking for."],
-  ["Knock you can't cheat", "Knock is worked out from the pressure inside the cylinder, so octane, compression, intake temperature and mixture all matter, the same way they do on a real engine."],
-  ["From the dyno to the drag strip", "Fire up the live engine and rev it, then put your tune in a car and run a quarter mile with real grip, weight transfer, gearing and drag."],
+/* ---------------------------------------------------------------------------------------------
+   ECU Lab. Every claim on this page comes from ECU Lab's README and source, or from the live app
+   (v1.13, checked Dec 2026). It is an educational simulator: it never connects to a car.
+   --------------------------------------------------------------------------------------------- */
+const LAB_LOOP = [
+  ["Build", "Design the engine.", "Start from a real engine or enter your own specs. Bore, stroke, compression, cam duration, valve springs, valvetrain and bottom end all change the physics somewhere else, the same way they would in metal.", PHOTOS.labBuild, "BUILD · Garage, VQ35DE Rev-Up preset"],
+  ["Tune", "Edit the tables.", "Fuel, spark and VE on 16 × 16 RPM and load maps, plus boost, VVT, idle, protection and torque management. Work in the table or in 3-D, and the advisor tells you when a map asks for more than the hardware can give.", PHOTOS.labSpark, "TUNE › SPARK · ignition map in 3-D, advisor: within the knock limit"],
+  ["Live", "Start it up.", "A running engine with real crankshaft dynamics. It warms up, idles, revs, stalls, hits the limiter and cuts fuel on overrun, while the sensors and fuel trims respond like a real ECU's would. Logs export to CSV.", PHOTOS.labLive, "LIVE · engine warming up on the stock calibration"],
+  ["Dyno", "Make a pull.", "Wide-open throttle, start to redline. You get power and torque curves, a pull log that explains what happened, the datalog and a score, and every pull is kept in your history.", PHOTOS.labDyno, "DYNO · stock VQ35DE preset on 91 octane: 233 whp and 212 lb-ft, as the app worked it out"],
+  ["Drag", "Run the quarter.", "The torque curve you just measured goes into a car. Grip, weight transfer, aerodynamic drag and gearing decide what reaches the road, which is why the shape of the powerband matters more than its peak.", PHOTOS.labDrag, "DRAG · quarter-mile run in a 1,610 kg sports coupe"],
 ];
+
+const LAB_PHYSICS = [
+  ["Air charge", "ρ = MAP / (R·T)\nm = VE × V_cyl × ρ", "The ideal gas law sets how much air each cylinder traps. Volumetric efficiency is the table you tune."],
+  ["Fuel", "m_fuel = m_air / (λ × AFR_stoich)", "Fuel mass from lambda and each fuel's real stoichiometric ratio, density and heating value, so E85 needs about 1.5× the injector."],
+  ["Combustion", "Wiebe heat release\n2° crank steps, IVC → EVO", "The closed cycle is integrated two crank degrees at a time on a real slider-crank volume."],
+  ["Work", "W = ∮ p dV", "Indicated work is the area of the pressure-volume loop. Peak pressure, where it happens and MBT timing all come off that trace."],
+  ["Knock", "∫ dt / τ(p, T) ≥ 1", "An autoignition integral over the unburned end gas. Octane, compression, charge temperature and mixture reach it through the pressure history."],
+  ["Losses", "BMEP = IMEP − FMEP − PMEP", "Friction and pumping work come off the top. Pumping keeps its real sign, so turbine backpressure is a cost."],
+  ["Torque", "T = BMEP × V_d / 4π", "Brake torque from mean effective pressure. Units are real throughout: kPa, K, grams, ms, joules, newton-metres."],
+];
+
+const LAB_ENGINES = [
+  ["Nissan VQ35DE Rev-Up", "3.5 L V6", "300 hp"], ["Nissan VQ35HR", "3.5 L V6", "306 hp"],
+  ["BMW N54", "3.0 L I6 turbo", "302 hp"], ["BMW B58B30M0", "3.0 L I6 turbo", "320 hp"], ["BMW B58B30M1", "3.0 L I6 turbo", "382 hp"],
+  ["VW EA888.3 (GTI)", "2.0 L I4 turbo", "220 hp"], ["VW EA888.3 (Golf R)", "2.0 L I4 turbo", "292 hp"],
+  ["GM LS1 (C5 Corvette)", "5.7 L V8", "350 hp"], ["GM LS6 (Cadillac CTS-V)", "5.7 L V8", "400 hp"], ["GM LQ4 Vortec 6000", "6.0 L V8", "325 hp"],
+  ["GM LM7 Vortec 5300", "5.3 L V8", "295 hp"], ["GM LR4 Vortec 4800", "4.8 L V8", "285 hp"], ["Chrysler 6.4 HEMI (392)", "6.4 L V8", "475 hp"],
+];
+
+function LabLinks({ lead = "btn" }) {
+  return (
+    <div className="actions">
+      <a className={lead} href={site.ecuLabUrl} target="_blank" rel="noopener">Open ECU Lab</a>
+      <a className="arrow light" href={site.ecuLabRepo} target="_blank" rel="noopener">Source on GitHub</a>
+      <a className="arrow light" href={site.discordUrl} target="_blank" rel="noopener">Discord</a>
+    </div>
+  );
+}
 
 export function EcuLab() {
   return (
-    <div className="dark-page">
-      <header className="lab-head wrap">
+    <div className="lab-page">
+      <header className="lab-hero wrap">
         <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>ECU Lab</span></nav>
-        <div className="ph-row">
+        <div className="lab-hero-grid">
           <div>
             <p className="lab-mark">ECU&nbsp;Lab</p>
-            <h1 className="t-hero">Learn to tune <i>without risking an engine.</i></h1>
-            <p className="t-lead">ECU Lab is a free engine-tuning simulator that runs in your browser. Build an engine, tune its fuel, spark and VE tables, make a pull on the dyno and see exactly what your changes did. It's the way to learn what a tune really does before you touch a real car.</p>
+            <h1 className="t-hero">An engine you can <i>learn on.</i></h1>
+            <p className="t-lead">An educational engine-physics simulator and ECU emulator. It models what the engine does and what the ECU decides, so you can learn how a calibration works before you touch a real car. Free, in your browser, no account.</p>
+            <LabLinks />
           </div>
-          <div className="ph-side"><a className="btn" href={site.ecuLabUrl} target="_blank" rel="noopener">Open ECU Lab full screen</a></div>
+          <figure className="lab-fig hero-fig">
+            <Photo src={PHOTOS.labDyno} alt="ECU Lab dyno screen showing a power and torque pull" eager sizes="(max-width: 860px) 100vw, 58vw" />
+            <figcaption>DYNO · stock VQ35DE preset on 91 octane. Screenshot from the live app.</figcaption>
+          </figure>
         </div>
       </header>
-      <section className="wrap lab-app-wrap">
-        <div className="app"><iframe src={site.ecuLabUrl} title="ECU Lab" loading="lazy" /></div>
+
+      <section className="wrap lab-is">
+        <div><p className="lab-k">What it is</p><p>A teaching tool with real physics. Every number comes out of the gas law, the combustion cycle and the losses, never out of a horsepower slider.</p></div>
+        <div><p className="lab-k">What it isn't</p><p>A flashing tool. ECU Lab doesn't connect to a car or write to a real ECU, and a calibration from it shouldn't go on one.</p></div>
       </section>
-      <section className="sec dark"><div className="wrap">
-        <div className="sec-head"><Eyebrow>Why ECU Lab</Eyebrow><h2 className="t-display">Built to teach, <i>not to flatter.</i></h2></div>
-        <ol className="rows dark-rows">{LAB_WHY.map(([h, t], i) => <li key={h}><span className="row-n">{String(i + 1).padStart(2, "0")}</span><div><h3 className="t-h3">{h}</h3><p className="t-body">{t}</p></div></li>)}</ol>
-      </div></section>
-      <section className="sec dark tight-top"><div className="wrap lab-facts">
-        <h2 className="t-display">What's in it</h2>
-        <div>
-          <Plate rows={[
-            ["Price", "Free. No account, nothing to install"],
-            ["Modes", "Career, Sandbox and Tutorial"],
-            ["Engines", "Nissan VQ35DE Rev-Up and VQ35HR, BMW N54 and B58, VW EA888.3 (GTI and Golf R)"],
-            ["Fuels", "91, 93, 100 octane and E85"],
-            ["Tools", "Tune tables, advisor, live engine, dyno with pull log, quarter-mile drag strip"],
-            ["Built by", "Caribou Tuning and Turtle.GTI. Open source under the MIT licence"],
-          ]} />
-          <p className="lab-note-d">ECU Lab is a teaching tool. The physics is real enough to learn from, but don't take a calibration from it to a real car.</p>
-          <div className="actions"><a className="btn" href={site.ecuLabUrl} target="_blank" rel="noopener">Open ECU Lab</a><Link className="arrow light" to="/consulting">Tuning a real car? Book a consultation</Link></div>
+
+      <section className="lab-sec">
+        <div className="wrap">
+          <p className="lab-k">The loop</p>
+          <h2 className="t-display">Build it. Tune it. <i>Run it.</i></h2>
+          <ol className="loop">{LAB_LOOP.map(([k, h, t, img, cap], i) => (
+            <li key={k} className={i % 2 ? "flip" : ""} data-reveal>
+              <div className="loop-tx">
+                <p className="loop-k"><span>{String(i + 1).padStart(2, "0")}</span>{k}</p>
+                <h3 className="t-h1">{h}</h3>
+                <p className="t-body">{t}</p>
+              </div>
+              <figure className="lab-fig"><Photo src={img} alt={cap} sizes="(max-width: 860px) 100vw, 56vw" /><figcaption>{cap}</figcaption></figure>
+            </li>
+          ))}</ol>
         </div>
-      </div></section>
+      </section>
+
+      <section className="lab-sec alt">
+        <div className="wrap">
+          <p className="lab-k">Under the hood</p>
+          <h2 className="t-display">Nothing adds <i>horsepower.</i></h2>
+          <p className="t-lead">Every part changes airflow, pressure, temperature or fuel delivery. Power is whatever falls out of the physics, which is why the numbers mean something.</p>
+          <dl className="physics">{LAB_PHYSICS.map(([k, eq, t]) => (
+            <div key={k} data-reveal><dt>{k}</dt><dd className="eq">{eq}</dd><dd>{t}</dd></div>
+          ))}</dl>
+        </div>
+      </section>
+
+      <section className="lab-sec">
+        <div className="wrap lab-split">
+          <div>
+            <p className="lab-k">Engines</p>
+            <h2 className="t-display">Thirteen real engines. <i>Or your own.</i></h2>
+            <p className="t-body">Each preset starts from the factory hardware and rating. Or pick a layout (I4, I6, V6 or V8) and enter your own engine's specs. Fuels: 91, 93, 100 octane and E85.</p>
+          </div>
+          <table className="engines">
+            <thead><tr><th>Engine</th><th>Layout</th><th>Factory rating</th></tr></thead>
+            <tbody>{LAB_ENGINES.map(([n, l, hp]) => <tr key={n}><td>{n}</td><td>{l}</td><td>{hp}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="lab-sec alt">
+        <div className="wrap">
+          <div className="lab-try-head">
+            <div><p className="lab-k">Try it here</p><h2 className="t-display">Pick an engine. <i>Make a pull.</i></h2></div>
+            <a className="btn" href={site.ecuLabUrl} target="_blank" rel="noopener">Open full screen</a>
+          </div>
+          <div className="app"><iframe src={site.ecuLabUrl} title="ECU Lab" loading="lazy" /></div>
+        </div>
+      </section>
+
+      <section className="lab-sec">
+        <div className="wrap lab-split">
+          <div>
+            <p className="lab-k">Open source</p>
+            <h2 className="t-display">Built in <i>the open.</i></h2>
+          </div>
+          <div>
+            <p className="t-body">ECU Lab is built by Caribou Tuning and Turtle.GTI and published under the MIT licence. Caribou started it: the concept, the engine model, the calibration tables and the teaching material. Turtle.GTI develops and maintains it, including the physics added since, the test suite and the tooling. Questions, bugs and ideas go in the Discord.</p>
+            <LabLinks />
+            <p className="lab-note-d">Tuning a real car? <Link className="link" to="/consulting">Consultations are free.</Link></p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
