@@ -144,8 +144,14 @@ export const site = {
       modsLine: "Coilovers, welded diff, cold air intake, full exhaust",
       specs: [
         ["Chassis", "Nissan 350Z (Z33), 2006"],
-        ["Engine", "VQ35DE 3.5L V6"],
+        ["Engine", "VQ35DE 3.5L V6, Rev-Up"],
         ["Transmission", "6-speed manual"],
+        /* Factory figures, from Nissan's 2006 350Z specifications (manual cars got the Rev-Up
+           engine). Ratings are SAE crank figures, not measured on this car. */
+        ["Bore × stroke", "95.5 × 81.4 mm, 3,498 cc"],
+        ["Compression", "10.3:1"],
+        ["Factory rating", "300 hp @ 6,400 rpm, 260 lb-ft @ 4,800 rpm"],
+        ["Redline", "7,000 rpm"],
       ],
       mods: [
         ["Suspension", "Coilovers"],
@@ -172,6 +178,12 @@ export const site = {
       specs: [
         ["Chassis", "Infiniti G37 coupe (V36)"],
         ["Engine", "VQ37VHR 3.7L V6"],
+        /* Factory figures, from Infiniti's G37 coupe specifications. Not measured on this car. */
+        ["Bore × stroke", "95.5 × 86.0 mm, 3,696 cc"],
+        ["Compression", "11.0:1"],
+        ["Valvetrain", "VVEL variable intake lift and duration"],
+        ["Factory rating", "330 hp @ 7,000 rpm, 270 lb-ft @ 5,200 rpm"],
+        ["Redline", "7,500 rpm"],
       ],
       mods: [
         ["Wheels", "Aftermarket"],
