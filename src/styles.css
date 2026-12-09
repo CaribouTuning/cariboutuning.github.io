@@ -177,7 +177,7 @@ main.pad { padding-top: var(--head); }
 .hero-tag i { color: var(--cream); }
 .hero-cta { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
 .hero-mast { font-size: 16.2vw; line-height: .74; color: var(--cream); text-align: center; margin: 0 0 -1.9vw; padding: 0; white-space: nowrap; user-select: none; }
-.hero .crumbs { color: rgba(239, 232, 218, .72); }
+.hero .crumbs { color: rgba(239, 232, 218, .9); text-shadow: 0 1px 10px rgba(0, 0, 0, .7), 0 0 2px rgba(0, 0, 0, .5); }
 .hero .crumbs a:hover { color: var(--cream); }
 
 /* ---------- home: mission ---------- */
@@ -284,6 +284,7 @@ main.pad { padding-top: var(--head); }
 .crumbs > * + *::before { content: "/"; margin-right: 10px; opacity: .6; }
 .crumbs a:hover { color: var(--red); }
 .dark-page .crumbs, .split-hero .crumbs { color: var(--d-2); }
+.lab-head { padding-top: calc(var(--head) + clamp(48px, 7vw, 104px)); padding-bottom: clamp(40px, 5vw, 72px); }
 .ph-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
 .ph-row .t-hero { max-width: 14ch; }
 .ph-row .t-lead { margin-top: 28px; }
@@ -479,7 +480,6 @@ main.pad { padding-top: var(--head); }
   .strip li { scroll-snap-align: start; }
   .log-media { margin-inline: calc(-1 * var(--gut)); }
   .log-cap { margin-top: 18px; }
-  .log-feat .ph { aspect-ratio: 4 / 3; }
   .log-play { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
   .vgrid { grid-template-columns: 1fr; gap: 40px; }
   .sgrid { grid-template-columns: repeat(2, 1fr); }

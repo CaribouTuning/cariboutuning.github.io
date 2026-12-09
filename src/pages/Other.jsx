@@ -249,9 +249,9 @@ export function Story() {
         <div className="today-ph zoom" data-reveal><Photo src={PHOTOS.g37Rock} pos="50% 60%" alt="The G37 and the 350Z parked together outside the apartments" sizes="(max-width: 860px) 100vw, 45vw" /></div>
         <div className="today-tx" data-reveal>
           <Eyebrow>Today</Eyebrow>
-          <h2 className="t-display">Me, two cars <i>and a camera.</i></h2>
+          <h2 className="t-display">A small crew, two cars <i>and a camera.</i></h2>
           <p className="t-body lg">Caribou is me and a small crew of friends who wrench, film and drive. The 350Z is becoming a drift car, and the G37 gets driven every day. What we learn on both goes into the Garage Log, ECU Lab and the advice I give.</p>
-          <p className="t-body lg">If you want help with your own car, I offer tuning and performance consultations by email.</p>
+          <p className="t-body lg">If you want help with your own car, consultations are free. Just email <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
           <div className="actions"><Link className="btn" to="/consulting">See consulting</Link><Link className="arrow" to="/garage-log">Watch the Garage Log</Link></div>
         </div>
       </div></section>
