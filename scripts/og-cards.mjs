@@ -17,7 +17,7 @@ const crest = readFileSync(new URL("public/crest.svg", root), "utf8");
 const b = Object.fromEntries(site.builds.map((x) => [x.id, x]));
 const CARDS = [
   ["home", "z-sunset.jpg", "50% 60%", "Nissan VQ tuning · San Antonio, TX", "Built from the garage. <i>Built for legacy.</i>"],
-  ["consulting", "z-driver.jpg", "62% 40%", "One-on-one tuning and performance help", "Tuning and performance <i>consulting.</i>"],
+  ["consulting", "trans-swap.jpg", "50% 35%", "Free one-on-one tuning and performance help", "Tuning and performance <i>consulting.</i>"],
   ["builds", "fleet.jpg", "50% 60%", "Two cars, every mod listed", "The <i>builds.</i>"],
   ["builds-350z", "z-field.jpg", "50% 68%", b["350z"].role || "Project car", `${b["350z"].car.replace(/ 350Z$/, "")} <i>350Z.</i>`],
   ["builds-g37", "g37-wall.jpg", "50% 55%", b.g37.role || "Daily driver", `Infiniti <i>G37 coupe.</i>`],

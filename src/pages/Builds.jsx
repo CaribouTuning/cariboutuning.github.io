@@ -70,9 +70,11 @@ export function Build() {
 
       <section className="sec dark"><div className="wrap">
         <div className="sec-head" data-reveal><Eyebrow>Photos</Eyebrow></div>
-        <div className={`mosaic n${b.gallery.length}`}>{b.gallery.map((g, k) => (
-          <figure key={k} className="m-item zoom" data-reveal><Photo src={g.src} pos={g.pos} alt={`${b.name}: ${g.label}`} sizes="(max-width: 860px) 100vw, 50vw" /><figcaption>{g.label}</figcaption></figure>
-        ))}</div>
+        <div className={`mosaic n${b.gallery.length}`}>{b.gallery.map((g, k) => {
+          // Every third tile (and the last of four) spans the full row, so it needs the full-size file.
+          const wide = (k + 1) % 3 === 0 || (b.gallery.length === 4 && k === 3);
+          return <figure key={k} className="m-item zoom" data-reveal><Photo src={g.src} pos={g.pos} alt={`${b.name}: ${g.label}`} sizes={wide ? "100vw" : "50vw"} /><figcaption>{g.label}</figcaption></figure>;
+        })}</div>
       </div></section>
 
       {next && next.id !== b.id && (

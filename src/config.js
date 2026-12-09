@@ -11,6 +11,8 @@ export const PHOTOS = {
   ecuLab: P("ecu-lab.jpg"),
   zNight: P("z-night.jpg"),
   zDriver: P("z-driver.jpg"),
+  /* Frame from the Garage Log transmission-swap video (Matthew, apartment parking lot, night). Plate cropped out. */
+  transSwap: P("trans-swap.jpg"),
   zHelmet: P("z-helmet.jpg"),
   g37Rock: P("g37-rock.jpg"),
   g37Shell: P("g37-shell.jpg"),
@@ -29,11 +31,11 @@ export const site = {
   brand: {
     est: "Est. in a parking lot · San Antonio, TX",
     tagline: ["Built from the garage.", "Built for legacy."],
-    /* Matthew's mission statement, word for word. missionHead/missionTail split it for the Story page headline. */
-    mission: "The mission is to bring verified information back to car culture so the average car guy can go back to building in his own garage and not have to pay for gatekept information!",
-    missionHead: "The mission is to bring verified information back to car culture",
-    missionTail: "so the average car guy can go back to building in his own garage and not have to pay for gatekept information!",
-    intro: "Caribou Tuning is one builder working on Nissan VQ cars after hours with whatever's in the toolbox, and helping other owners get more out of theirs. No shop. No sponsor. No excuses.",
+    /* Matthew's mission statement, word for word (Dec 2026). missionHead/missionTail split it for the Story page headline. */
+    mission: "Caribou's mission is to revolutionize the tuning industry by bringing verified information to the average car builder.",
+    missionHead: "Caribou's mission is to revolutionize the tuning industry",
+    missionTail: "by bringing verified information to the average car builder.",
+    intro: "Caribou Tuning is a small crew working on Nissan VQ cars after hours with whatever's in the toolbox, and helping other owners get more out of theirs. No shop. No sponsor. No excuses.",
     nameTitle: "Named after a workhorse.",
     nameStory: [
       "My grandfather flew the C-7A Caribou in Vietnam, a rugged, unglamorous cargo plane built to land on dirt strips nobody else could use. It wasn't the fastest thing in the sky. It just got the job done where it counted.",
@@ -51,7 +53,7 @@ export const site = {
   },
 
   /* ---- Consulting. Consulting is Matthew's own service; these are what he offers.
-     No prices are listed because none have been set; enquiries go to the email below. ---- */
+     Matthew's call (Dec 2026): every consultation is free. ---- */
   services: [
     ["Tuning consultation", "We go through your car, your goals and your current tune together: what the tune should do, what hardware it takes, and what to watch for in your logs."],
     ["Performance consultation", "A parts plan for the power and reliability you want, within your budget: what to change, in what order, and what to skip."],
@@ -59,8 +61,8 @@ export const site = {
   ],
   /* Consulting FAQ: shown on /consulting and given to Google as FAQ data. Only write answers that are true today. */
   consultFaq: [
-    ["How does a consultation work?", "Fill in the request form on this page, or email me with your car, what's been done to it and what you want from it. I reply with whether I can help and what it will cost. Nothing is booked until you agree to that price."],
-    ["How much does it cost?", "It depends on what you need, so there is no fixed price list. You get a quote first, and you only pay for something you agreed to."],
+    ["How does a consultation work?", "Fill in the request form on this page, or email me with your car, what's been done to it and what you want from it. I reply with whether I can help and what comes next."],
+    ["How much does it cost?", "Nothing. All consultations are free. Just email matt@cariboutuning.com or use the form on this page."],
     ["Do you only work on Nissans?", "My own cars are a VQ35DE 350Z and a VQ37VHR G37, so Nissan VQ platforms (350Z, G35, G37, 370Z, Q60) are where I know the most. If you drive something else, ask anyway. I'll tell you straight if it's outside what I know."],
     ["Can you look at my datalog?", "Yes. A datalog review is part of the second-opinion service. Tell me the car, the tune it's running and what you're seeing, and I'll reply with where to send the log file."],
     ["What should I send you?", "Year, model and engine; the mods it has now; the tune it's on, if any; what you want from the car; and roughly what you want to spend. The more you tell me, the straighter the answer."],

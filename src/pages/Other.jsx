@@ -88,10 +88,10 @@ export function Consulting() {
         <div className="sh-tx">
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>Consulting</span></nav>
           <h1 className="t-hero">Tuning and performance <i>consulting.</i></h1>
-          <p className="t-lead">Get one-on-one help for all your performance questions. Based in San Antonio, TX.</p>
+          <p className="t-lead">Get one-on-one help for all your performance questions. <b>All consultations are free.</b> Just email <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
           <div className="actions"><a className="btn light" href="#request">Request a consultation</a></div>
         </div>
-        <div className="sh-ph"><Photo src={PHOTOS.zDriver} pos="62% 45%" alt="Matthew Pease, founder, with the 350Z" eager sizes="(max-width: 860px) 100vw, 50vw" /><span className="ph-cap">Matthew Pease, founder, with the 350Z</span></div>
+        <div className="sh-ph"><Photo src={PHOTOS.transSwap} pos="50% 30%" alt="Matthew Pease holding a transmission during a swap in a parking lot at night" eager sizes="(max-width: 860px) 100vw, 50vw" /><span className="ph-cap">Matthew Pease, founder, mid transmission swap</span></div>
       </section>
 
       <section className="sec cream"><div className="wrap consult-grid">
@@ -102,14 +102,14 @@ export function Consulting() {
       <section className="sec bone"><div className="wrap how" data-reveal>
         <div><Eyebrow>How it works</Eyebrow><h2 className="t-display">Straight to the point.</h2></div>
         <div className="how-tx">
-          <p className="t-body lg">Send the form below or email me with your car, what's been done to it and what you want from it. I'll reply with whether I can help and what it will cost before anything is booked.</p>
+          <p className="t-body lg">Send the form below or email me with your car, what's been done to it and what you want from it. I'll reply with whether I can help and what comes next. It's free.</p>
           <p className="t-body lg">My own cars are a VQ35DE 350Z and a VQ37VHR G37, so Nissan VQ platforms are where I know the most. If you drive something else, ask anyway. I'll tell you straight if it's outside what I know.</p>
           <Link className="arrow" to="/story">Who you'd be talking to</Link>
         </div>
       </div></section>
 
 <section className="sec dark request" id="request"><div className="wrap req" data-reveal>
-        <div className="req-l"><Eyebrow>Request a consultation</Eyebrow><h2 className="t-display">Tell me about <i>your car.</i></h2><p className="t-body">It goes straight to my inbox. You'll get a reply with whether I can help and what it will cost before anything is booked.</p></div>
+        <div className="req-l"><Eyebrow>Request a consultation</Eyebrow><h2 className="t-display">Tell me about <i>your car.</i></h2><p className="t-body">It goes straight to my inbox. Consultations are free. You'll get a reply with whether I can help, or email <a className="link" href={`mailto:${site.email}`}>{site.email}</a> directly.</p></div>
         <ConsultForm />
       </div></section>
 

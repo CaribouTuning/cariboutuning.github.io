@@ -42,7 +42,7 @@ export default function ConsultForm() {
     return (
       <div className="cf-done" role="status">
         <p className="t-h3">Got it, {(v.name || "").trim().split(" ")[0]}.</p>
-        <p className="t-body">Your request is in my inbox. I'll reply to {v.email.trim()} with whether I can help and what it will cost.</p>
+        <p className="t-body">Your request is in my inbox. I'll reply to {v.email.trim()} with whether I can help and what comes next.</p>
       </div>
     );
   }

@@ -40,10 +40,10 @@ export default function Home() {
           </section>
         )}
 
-        <Banner to="/consulting" img={PHOTOS.zDriver} pos="50% 42%" alt="Matthew Pease with the 350Z"
+        <Banner to="/consulting" img={PHOTOS.transSwap} pos="50% 30%" alt="Matthew Pease holding a transmission during a swap"
           title={<>Talk it through <i>before you spend.</i></>}
-          text="Get one-on-one help for all your performance questions."
-          cta="Book a consultation" />
+          text="Get one-on-one help for all your performance questions. All consultations are free."
+          cta="Book a free consultation" />
 
         <section className="block">
           <div className="block-head"><h2 className="t-h2">The cars</h2><Link className="arrow" to="/builds">All builds</Link></div>

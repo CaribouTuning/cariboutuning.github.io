@@ -430,6 +430,8 @@ main.pad { padding-top: var(--head); }
 .foot-mark span { display: inline-block; font-size: 11vw; line-height: .9; color: var(--red); white-space: nowrap; user-select: none; }
 .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 28px; padding-bottom: 28px; font-size: 13px; color: var(--d-2); position: relative; background: var(--ink); }
 .legal a:hover { color: var(--cream); }
+/* bigger tap targets for small text links on phones, without changing the layout */
+.legal a, .crumbs a { padding: 12px 0; margin: -12px 0; }
 
 /* ---------- cart drawer ---------- */
 .scrim { position: fixed; inset: 0; z-index: 70; background: rgba(8, 7, 6, .5); opacity: 0; pointer-events: none; transition: opacity .3s; }
