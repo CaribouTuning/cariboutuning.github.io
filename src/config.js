@@ -204,7 +204,7 @@ export const site = {
      { date: "2027-01-10", name: "Cars & Coffee", place: "San Antonio, TX", note: "Hats on hand", url: "https://..." } */
   meets: [
     /* Date from Matthew (Dec 2026). River City Drift's ticket page has the details; it lists no venue or times yet. */
-    { date: "2027-01-09", name: "River City Drift: Mall Rats 3.0", place: "San Antonio area", note: "Driver tickets $150 from River City Drift; spectators pay at the gate", url: "https://rivercitydrift.bigcartel.com/product/mall-rats-30-drivers-ticket" },
+    { date: "2027-01-09", name: "River City Drift: Mall Rats 3.0", place: "Rolling Oaks Mall, 16919 Nacogdoches Rd, San Antonio, TX", note: "9 AM to 8 PM. Drifting, ride-alongs, vendors, food trucks and raffles. Driver tickets $150 from River City Drift; spectators pay at the gate", url: "https://rivercitydrift.bigcartel.com/product/mall-rats-30-drivers-ticket" },
   ],
 
 };
