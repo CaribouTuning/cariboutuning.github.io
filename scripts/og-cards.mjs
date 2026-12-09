@@ -24,9 +24,9 @@ const CARDS = [
   ["ecu-lab", "ecu-lab.jpg", "50% 50%", "ECU Lab · free tuning simulator", "Learn to tune <i>without risking an engine.</i>"],
   ["garage-log", "z-night.jpg", "50% 55%", "Every episode from the parking lot", "The garage <i>log.</i>"],
   ["shop", "hat-front.jpg", "20% 45%", "Caribou Tuning shop", "Drop 001: <i>the rope hat.</i>"],
-  ["story", "z-walk.jpg", "50% 50%", "The Caribou story", "Named after <i>a workhorse.</i>"],
+  ["story", "z-field.jpg", "50% 68%", "The Caribou story", "Named after <i>a workhorse.</i>"],
   ["meets", "g37-austin.jpg", "50% 55%", "San Antonio car meets", "Where the cars <i>will be.</i>"],
-  ["journal", "ecu-dyno.jpg", "50% 50%", "Tuning answers from the garage", "The <i>journal.</i>"],
+  ["journal", "hat-engine.jpg", "50% 60%", "Tuning answers from the garage", "The <i>journal.</i>"],
 ];
 
 // Articles: the article's own photo when it has one, else a plain dark card. Drafts too, so a card is ready when one is approved.

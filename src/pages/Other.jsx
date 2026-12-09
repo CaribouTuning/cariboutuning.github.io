@@ -246,7 +246,7 @@ export function Story() {
       </div></section>
 
       <section className="sec cream"><div className="wrap today">
-        <div className="today-ph zoom" data-reveal><Photo src={PHOTOS.zHelmet} pos="50% 40%" alt="Matthew strapped into the 350Z" sizes="(max-width: 860px) 100vw, 45vw" /></div>
+        <div className="today-ph zoom" data-reveal><Photo src={PHOTOS.g37Rock} pos="50% 60%" alt="The G37 and the 350Z parked together outside the apartments" sizes="(max-width: 860px) 100vw, 45vw" /></div>
         <div className="today-tx" data-reveal>
           <Eyebrow>Today</Eyebrow>
           <h2 className="t-display">Me, two cars <i>and a camera.</i></h2>
@@ -307,7 +307,7 @@ export function Thanks() {
     <section className="sec cream"><div className="wrap narrow">
       <h1 className="t-hero">You're subscribed.</h1>
       <p className="t-lead">You'll get new drops, build updates and meet dates. Every email has an unsubscribe link.</p>
-      <div className="actions"><Link className="btn" to="/shop">Visit the shop</Link><Link className="arrow" to="/">Back to home</Link></div>
+      <div className="actions"><a className="btn" href={site.discordUrl} target="_blank" rel="noopener">Join the Discord</a><Link className="arrow" to="/garage-log">Watch the Garage Log</Link></div>
     </div></section>
   );
 }

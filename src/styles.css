@@ -424,7 +424,7 @@ main.pad { padding-top: var(--head); }
 .foot-links { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 .foot-links h4 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; color: var(--d-2); margin-bottom: 20px; }
 .foot-links ul { list-style: none; padding: 0; }
-.foot-links a { display: inline-block; padding: 5px 0; font-size: 16px; transition: color .2s; }
+.foot-links a { display: inline-block; padding: 10px 0; font-size: 16px; line-height: 1.5; transition: color .2s; }
 .foot-links a:hover { color: var(--red); }
 .foot-mark { margin-top: clamp(80px, 9vw, 140px); text-align: center; line-height: 0; }
 .foot-mark span { display: inline-block; font-size: 11vw; line-height: .9; color: var(--red); white-space: nowrap; user-select: none; }
@@ -482,7 +482,8 @@ main.pad { padding-top: var(--head); }
   .sgrid { grid-template-columns: repeat(2, 1fr); }
   .heritage-crest { max-width: 220px; justify-self: start; }
   .goods-alt { width: 100%; margin-top: 48px; }
-  .sh-tx { padding: calc(var(--head) + 32px) var(--gut) 48px; min-height: 72svh; }
+  .split-hero { min-height: 0; }
+  .sh-tx { padding: calc(var(--head) + 32px) var(--gut) 48px; min-height: min(72svh, 600px); }
   .sh-ph { min-height: 0; aspect-ratio: 4 / 5; }
   .why-side img { width: 150px; margin-bottom: 36px; }
   .sheet-r { grid-template-columns: 1fr; }
@@ -860,13 +861,17 @@ main.pad { padding-top: var(--head); }
 
 /* ---------- ECU Lab screen recording ---------- */
 .lab-clip { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 744; background: var(--lab-2, #10182a); box-shadow: 0 0 0 1px rgba(75, 157, 255, .22), 0 40px 80px rgba(0, 0, 0, .45); }
-.lab-clip.m { aspect-ratio: 720 / 916; max-width: 480px; }
+.lab-clip-w { position: relative; }
+.lab-clip-w.m { max-width: 480px; }
+.lab-clip.m { aspect-ratio: 720 / 916; }
+.rv-sound.on-clip { position: absolute; right: 14px; bottom: 14px; background: rgba(6, 12, 24, .82); box-shadow: 0 0 0 1px rgba(75, 157, 255, .45); backdrop-filter: blur(6px); }
+.rv-sound.on-clip:hover { background: var(--lab-blue, #4b9dff); color: #06101f; }
 
 .lab-shot, .lab-fig { position: relative; }
 
 /* ---------- ECU Lab band: secondary links ---------- */
 .lab-more { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 22px; font-size: 14px; font-weight: 600; }
-.lab-more a { padding: 8px 0; color: rgba(239, 232, 218, .8); border-bottom: 1px solid rgba(75, 157, 255, .4); transition: color .2s, border-color .2s; }
+.lab-more a { padding: 12px 0 8px; color: rgba(239, 232, 218, .8); border-bottom: 1px solid rgba(75, 157, 255, .4); transition: color .2s, border-color .2s; }
 .lab-more a:hover { color: #fff; border-color: var(--lab-blue, #4b9dff); }
 
 /* ---------- Garage Log: one random episode ---------- */
@@ -897,3 +902,12 @@ main.pad { padding-top: var(--head); }
   .log-tx { order: -1; }
   .socials { gap: 4px 24px; }
 }
+
+/* Touch targets: text links that stand on their own get at least ~44px of height without moving the layout. */
+@media (pointer: coarse) {
+  .arrow { padding-top: 12px; margin-top: -8px; padding-bottom: 8px; }
+  .socials a { padding: 10px 0; }
+}
+
+/* Stacked split hero on tablets: a landscape crop instead of a 4:5 photo taller than the screen. */
+@media (min-width: 600px) and (max-width: 860px) { .sh-ph { aspect-ratio: 4 / 3; } }

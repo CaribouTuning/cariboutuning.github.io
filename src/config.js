@@ -10,15 +10,10 @@ export const PHOTOS = {
   g37Wall: P("g37-wall.jpg"),
   /* Yard shoot: the G37 with a Mustang alongside. Used in the G37 gallery, not as the cover. */
   g37Yard: P("g37-yard.jpg"),
-  ecuLab: P("ecu-lab.jpg"),
   /* Screenshots of the live ECU Lab app (v1.13, stock VQ35DE preset), taken Dec 2026. */
   labVe: P("lab-ve.jpg"), labSpark: P("lab-spark.jpg"), labDyno: P("lab-dyno.jpg"),
   labLive: P("lab-live.jpg"), labDrag: P("lab-drag.jpg"), labBuild: P("lab-build.jpg"),
   zNight: P("z-night.jpg"),
-  zDriver: P("z-driver.jpg"),
-  /* Frame from the Garage Log transmission-swap video (Matthew, apartment parking lot, night). Plate cropped out. */
-  transSwap: P("trans-swap.jpg"),
-  zHelmet: P("z-helmet.jpg"),
   g37Rock: P("g37-rock.jpg"),
   g37Shell: P("g37-shell.jpg"),
   g37Austin: P("g37-austin.jpg"),
@@ -159,10 +154,7 @@ export const site = {
       ],
       gallery: [
         { src: PHOTOS.zNight, label: "Night" },
-        
-        { src: PHOTOS.zHelmet, label: "Strapped in" },
-        { src: PHOTOS.zWalk, label: "Walkaround" },
-        { src: PHOTOS.zDriver, label: "Dirt lot" },
+        { src: PHOTOS.hero, label: "Dusk", pos: "42% 64%" },
         { src: PHOTOS.hatSpoiler, label: "Smoked tails" },
       ],
     },

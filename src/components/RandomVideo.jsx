@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useVideos } from "../pages/GarageLog";
+import { SoundButton, claimSound, useSoundGuard } from "./Sound";
 
 /*
   Plays one of the channel's long-form videos, picked at random on every visit.
@@ -30,11 +31,15 @@ export default function RandomVideo() {
   }, []);
 
   // YouTube's iframe API accepts commands by postMessage when the embed has enablejsapi=1.
+  const send = (func) => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
   const toggle = () => {
     const next = !muted;
-    frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: next ? "mute" : "unMute", args: [] }), "*");
+    send(next ? "mute" : "unMute");
+    if (!next) { send("playVideo"); claimSound("garage-log"); }
     setMuted(next);
   };
+  // Always sent, not only when our button unmuted it: YouTube's own controls can unmute too.
+  useSoundGuard(box, "garage-log", () => { send("mute"); setMuted(true); });
 
   const src = v && `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=${v.id}&enablejsapi=1`;
   return (
@@ -48,12 +53,7 @@ export default function RandomVideo() {
       </div>
       <div className="rv-bar">
         <p className="rv-title">{v ? <>Now playing: <b>{v.title}</b></> : "\u00a0"}</p>
-        {v && near && (
-          <button type="button" className="rv-sound" onClick={toggle} aria-pressed={!muted}>
-            <span className={`rv-ico${muted ? "" : " on"}`} aria-hidden="true"><i /><i /><i /></span>
-            {muted ? "Sound on" : "Mute"}
-          </button>
-        )}
+        {v && near && <SoundButton muted={muted} onClick={toggle} />}
       </div>
     </div>
   );

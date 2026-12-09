@@ -1,31 +1,55 @@
 import { useEffect, useRef, useState } from "react";
+import { SoundButton, claimSound, useSoundGuard } from "./Sound";
 
 /*
-  A 10-second screen recording of the real ECU Lab LIVE screen (v1.13, stock VQ35DE preset):
-  idle, held wide open to the rev limiter, released, one short blip. Captured from the live app
-  in Dec 2026; nothing in it is drawn or edited. Two takes of the same run: the app's desktop
+  A 10-second recording of the real ECU Lab LIVE screen (v1.13, stock VQ35DE preset): idle,
+  held wide open to the rev limiter, released, one short blip. Picture and sound were captured
+  together from the live app in Dec 2026: the audio is the app's own engine sound from that run,
+  taken from its audio output, and nothing is drawn or edited. Two takes: the app's desktop
   layout, and its own phone layout (`-m`) so the numbers stay readable on a small screen.
-  Muted, loops, plays only while on screen; people who prefer reduced motion see the still frame.
+  Starts muted (browsers only autoplay silently), plays only while on screen, and goes quiet
+  again when it leaves the screen. People who prefer reduced motion see the still frame until
+  they press play.
 */
 const TAKES = { d: { w: 1280, h: 744 }, m: { w: 720, h: 916 } };
+let seq = 0;
 
 export default function LabClip({ className = "" }) {
   const v = useRef(null);
+  const wrap = useRef(null);
+  const id = useRef(`lab-${++seq}`);
   const [take, setTake] = useState("d");
+  const [muted, setMuted] = useState(true);
   useEffect(() => { if (matchMedia("(max-width: 860px)").matches) setTake("m"); }, []);
+
   useEffect(() => {
     const el = v.current;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.muted = true;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) el.play().catch(() => {}); else el.pause(); }, { threshold: 0.25 });
     io.observe(el);
     return () => io.disconnect();
   }, [take]);
+
+  useSoundGuard(wrap, id.current, () => { if (v.current) v.current.muted = true; setMuted(true); });
+
+  const toggle = () => {
+    const el = v.current;
+    const next = !muted;
+    el.muted = next;
+    if (!next) { el.play().catch(() => {}); claimSound(id.current); }
+    setMuted(next);
+  };
+
   const f = take === "m" ? "lab-live-m" : "lab-live";
   return (
-    <video key={take} ref={v} className={`lab-clip ${take} ${className}`} muted loop playsInline preload="metadata" poster={`/video/${f}-poster.jpg`} width={TAKES[take].w} height={TAKES[take].h}
-      aria-label="Screen recording of ECU Lab's live engine screen: the rev counter climbs from idle to the limiter and falls back as the throttle is pressed and released">
-      <source src={`/video/${f}.webm`} type="video/webm" />
-      <source src={`/video/${f}.mp4`} type="video/mp4" />
-    </video>
+    <div className={`lab-clip-w ${take} ${className}`} ref={wrap}>
+      <video key={take} ref={v} className={`lab-clip ${take}`} muted loop playsInline preload="metadata" poster={`/video/${f}-poster.jpg`} width={TAKES[take].w} height={TAKES[take].h}
+        aria-label="Recording of ECU Lab's live engine screen with its engine sound: the rev counter climbs from idle to the limiter and falls back as the throttle is pressed and released">
+        <source src={`/video/${f}.webm`} type="video/webm" />
+        <source src={`/video/${f}.mp4`} type="video/mp4" />
+      </video>
+      <SoundButton muted={muted} onClick={toggle} className="on-clip" />
+    </div>
   );
 }

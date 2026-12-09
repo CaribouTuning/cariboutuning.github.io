@@ -14,6 +14,10 @@ function Meta() {
     const m = metaFor(pathname, vids || []);
     document.title = m.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", m.description);
+    // Pre-rendered pages carry these already; keep them right after client-side navigation too.
+    document.querySelector('meta[name="robots"]')?.setAttribute("content", m.noindex ? "noindex" : "max-image-preview:large");
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.setAttribute("href", `https://cariboutuning.com${pathname.replace(/\/?$/, "/")}`);
   }, [pathname, vids]);
   return null;
 }
