@@ -139,6 +139,7 @@ export function Article() {
             <div dangerouslySetInnerHTML={{ __html: toHtml(sources) }} />
           </details>
         )}
+        <p className="t-small a-verify">Written to Caribou's standard: <Link className="link" to="/how-we-verify">how we verify</Link>.</p>
       </div></section>
 
       <section className="sec red cta"><div className="wrap cta-in" data-reveal>

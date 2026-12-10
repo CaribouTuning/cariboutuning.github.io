@@ -35,6 +35,7 @@ export function metaFor(path, videos = []) {
   if (p === "/story") return { title: t("Our Story — Built from the garage. Built for legacy."), description: "Named after the C-7A Caribou cargo plane the founder's grandfather flew in Vietnam. The mission and values behind Caribou Tuning in San Antonio, TX." };
   if (p === "/journal") return { title: t("Journal — Car Tuning Articles & Research"), description: "Articles from Caribou Tuning on ECU tuning, engine management, Nissan VQ engines and the 350Z and G37 builds. Plain explanations, no gatekeeping.", noindex: ARTICLES.length === 0 };
   if (seg[0] === "journal" && seg[1]) { const a = findArticle(seg[1]); if (a) return { title: t(a.title), description: a.description, noindex: a.draft, article: a }; }
+  if (p === "/how-we-verify") return { title: t("How We Verify — Sources, Dyno Sheets and Simulations"), description: "What verified means at Caribou Tuning: every number labelled factory, measured or simulated, sources on every article, full dyno sheets, and an open-source simulator that can't add horsepower." };
   if (p === "/privacy") return { title: t("Privacy Policy"), description: "What the Caribou Tuning website collects, where it goes and how to have it removed. No ads, no analytics trackers, no cookies of our own." };
   if (p === "/thanks") return { title: t("Thanks for joining"), description: "You're on the Caribou Tuning list.", noindex: true };
   return { title: t("Page not found"), description: "That page doesn't exist.", noindex: true };
@@ -68,5 +69,5 @@ export function schemaFor(path, videos = []) {
 }
 
 export function routesFor(videos = []) {
-  return ["/", "/shop", ...site.products.map((x) => `/shop/${x.id}`), "/builds", ...site.builds.map((b) => `/builds/${b.id}`), "/garage-log", ...videos.map((v) => `/garage-log/${v.id}`), "/ecu-lab", "/journal", ...ALL_ARTICLES.map((a) => `/journal/${a.slug}`), "/meets", "/consulting", "/story", "/privacy", "/thanks"];
+  return ["/", "/shop", ...site.products.map((x) => `/shop/${x.id}`), "/builds", ...site.builds.map((b) => `/builds/${b.id}`), "/garage-log", ...videos.map((v) => `/garage-log/${v.id}`), "/ecu-lab", "/journal", ...ALL_ARTICLES.map((a) => `/journal/${a.slug}`), "/meets", "/consulting", "/story", "/how-we-verify", "/privacy", "/thanks"];
 }

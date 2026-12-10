@@ -209,7 +209,7 @@ export default function Layout() {
           </div>
         </div>
         <div className="foot-mark" aria-hidden="true"><span>CARIBOU</span></div>
-        <div className="wrap legal"><span>© {new Date().getFullYear()} Caribou Tuning · {site.location}</span><span>{site.brand.tagline.join(" ")}</span><a href={`mailto:${site.email}`}>{site.email}</a><Link to="/privacy">Privacy</Link></div>
+        <div className="wrap legal"><span>© {new Date().getFullYear()} Caribou Tuning · {site.location}</span><span>{site.brand.tagline.join(" ")}</span><a href={`mailto:${site.email}`}>{site.email}</a><Link to="/how-we-verify">How we verify</Link><Link to="/privacy">Privacy</Link></div>
       </footer>
       <Drawer />
     </>

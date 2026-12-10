@@ -96,7 +96,7 @@ export default function Home() {
               <div className="ed-side" data-reveal>
                 <p className="t-lead ink">{B.mission}</p>
                 <p className="t-body">{B.intro}</p>
-                <Link className="arrow" to="/story">Why it's called Caribou</Link>
+                <div className="ed-links"><Link className="arrow" to="/how-we-verify">How we verify</Link><Link className="arrow" to="/story">Why it's called Caribou</Link></div>
               </div>
             </div>
           </div></div>

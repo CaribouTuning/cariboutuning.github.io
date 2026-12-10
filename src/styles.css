@@ -1028,3 +1028,10 @@ main.pad { padding-top: var(--head); }
 
 /* Big red numerals on dark grounds use the brighter red, which keeps 3:1+ against near-black. */
 .dark .row-n, .dark-page .row-n { color: #ff5a4c; }
+
+/* ---------- How we verify ---------- */
+.rows li .t-body { max-width: 68ch; }
+.rows li .t-body + .t-body { margin-top: 12px; }
+.verify-foot { margin-top: clamp(32px, 4vw, 48px); max-width: 68ch; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.a-verify { margin-top: 24px; }

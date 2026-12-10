@@ -304,7 +304,7 @@ export function Story() {
       <section className="sec red quote"><div className="wrap" data-reveal><p className="t-serif quote-q">{B.oneOfUs}</p></div></section>
 
       <section className="sec dark"><div className="wrap">
-        <div className="sec-head" data-reveal><Eyebrow>Principles</Eyebrow><h2 className="t-display split" data-reveal><Split>How Caribou <i>works.</i></Split></h2></div>
+        <div className="sec-head row" data-reveal><div><Eyebrow>Principles</Eyebrow><h2 className="t-display split" data-reveal><Split>How Caribou <i>works.</i></Split></h2></div><Link className="arrow" to="/how-we-verify">How we verify</Link></div>
         <ol className="rows dark-rows" data-reveal>{B.values.map(([h, t], i) => <li key={h}><span className="row-n">{String(i + 1).padStart(2, "0")}</span><div><h3 className="t-h3">{h}</h3><p className="t-body">{t}</p></div></li>)}</ol>
       </div></section>
 
@@ -317,6 +317,53 @@ export function Story() {
           <p className="t-body lg">If you want help with your own car, consultations are free. Just email <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
           <div className="actions"><Link className="btn" to="/consulting">See consulting</Link><Link className="arrow" to="/garage-log">Watch the Garage Log</Link></div>
         </div>
+      </div></section>
+    </>
+  );
+}
+
+/*
+  How we verify. "Verified" is the brand's central word, so this page defines it (a claim needs
+  a stated basis: FTC substantiation policy). Keep every line true: it describes how the site
+  already labels numbers and cites sources, plus the rules Caribou holds itself to.
+*/
+const VERIFY = [
+  ["Every number says where it came from.", [
+    "A figure on this site carries one of three labels. Factory: the manufacturer's published rating, like the 350Z's 300 hp on its build page. Measured: something we recorded ourselves on a dyno or in a datalog. Simulated: an estimate from ECU Lab's engine model.",
+    "The three are never blended. A simulated number is never called a result, a gain or a guarantee.",
+  ]],
+  ["Every article shows its sources.", [
+    "Each Journal article lists the sources it relies on at the end, with its publish date at the top. If something can't be traced to a source we name, it doesn't go in the article.",
+  ]],
+  ["Dyno numbers come with the whole sheet.", [
+    "When we publish a dyno result, it will come with the dyno type, the correction factor, the date and conditions, the fuel, the mod list, and a before run from the same day on the same dyno. A peak number on its own proves very little.",
+    "We haven't published a dyno sheet yet, so there are no measured power figures on this site.",
+  ]],
+  ["ECU Lab can't add horsepower.", [
+    "ECU Lab's first rule is that nothing adds horsepower. Every part has to change airflow, pressure, temperature or fuel delivery, and the power has to come out of the physics. The code is open on GitHub and checked by automated tests, so anyone can see how a number was produced.",
+    "It is a teaching model, not a car. Its numbers are estimates, and it never connects to or writes to a real ECU.",
+  ]],
+  ["The misses stay in.", [
+    "Parts that didn't help and experiments that went wrong stay in the Garage Log. If an article gets something wrong, we fix it and say on the page what changed and when.",
+  ]],
+  ["Connections get disclosed.", [
+    "Caribou has no sponsors. If that changes, or if a part was given to us, or a builder we feature is a friend, we'll say so wherever it's relevant. We never trade stickers, discounts or anything else for a good review.",
+  ]],
+  ["Car names are used for fitment only.", [
+    "Nissan, Infiniti, NISMO and the model names are trademarks of their owners. We use them only to say which cars something applies to. Caribou isn't affiliated with or endorsed by any manufacturer.",
+  ]],
+];
+
+export function Verify() {
+  return (
+    <>
+      <PageHead crumbs={["How we verify"]} title="How we verify." lead={`${site.brand.mission} This page says exactly what "verified" means here, so you can hold us to it.`} />
+      <section className="sec bone"><div className="wrap">
+        <ol className="rows" data-reveal>{VERIFY.map(([h, ps], i) => (
+          <li key={h}><span className="row-n">{String(i + 1).padStart(2, "0")}</span><div><h3 className="t-h3">{h}</h3>{ps.map((p) => <p key={p} className="t-body">{p}</p>)}</div></li>
+        ))}</ol>
+        <p className="t-body verify-foot" data-reveal>Spot something on the site that doesn't meet this? Email <a className="link" href={`mailto:${site.email}`}>{site.email}</a> and we'll fix it or explain it.</p>
+        <div className="actions" data-reveal><Link className="btn" to="/journal">Read the Journal</Link><Link className="arrow" to="/ecu-lab">How ECU Lab works</Link></div>
       </div></section>
     </>
   );
