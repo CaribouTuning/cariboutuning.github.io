@@ -1035,3 +1035,48 @@ main.pad { padding-top: var(--head); }
 .verify-foot { margin-top: clamp(32px, 4vw, 48px); max-width: 68ch; }
 .ed-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
 .a-verify { margin-top: 24px; }
+
+/* ---------- Aviation system: cheatline, data plate, factory figures ---------- */
+/* The cheatline: one red band at a fixed height, like the stripe along an aircraft's windows.
+   Used sparingly so it stays Caribou's one signature device. */
+.cheatline { height: 6px; background: var(--red); }
+.hero > .cheatline { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; }
+
+/* Data plate: the spec sheet on a riveted black plate, engraved in cream. */
+.dataplate { position: relative; margin: 0; background: var(--ink); color: var(--cream); padding: 26px 28px 28px; border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(239, 232, 218, .22), inset 0 0 0 7px var(--ink), inset 0 0 0 8px rgba(239, 232, 218, .1); }
+.dataplate::before, .dataplate::after, .dp-rv::before, .dp-rv::after {
+  content: ""; position: absolute; width: 7px; height: 7px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #8d877c, #3a3631 70%); box-shadow: 0 1px 0 rgba(0, 0, 0, .6); }
+.dataplate::before { top: 10px; left: 10px; } .dataplate::after { top: 10px; right: 10px; }
+.dp-rv::before { bottom: 10px; left: 10px; } .dp-rv::after { bottom: 10px; right: 10px; }
+.dp-head { display: flex; justify-content: space-between; gap: 16px; padding: 0 8px 14px; margin-bottom: 4px; border-bottom: 2px solid var(--red);
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; color: var(--cream); }
+.dp-head span + span { font-variant-numeric: tabular-nums; color: var(--d-2); }
+.dataplate .specs { padding: 0 8px; }
+.dataplate .specs > div { border-color: var(--d-line); padding: 11px 0; }
+.dataplate .specs > div:first-child { border-top: 0; }
+.dataplate .specs > div:last-child { border-bottom: 0; }
+.dataplate .specs dt { color: var(--d-2); font-size: 11px; letter-spacing: .14em; }
+.dataplate .specs dd { font-size: 15px; font-variant-numeric: tabular-nums; }
+.why-side .dataplate { max-width: 420px; }
+
+/* Factory figures: big number, small unit, one plain label. Labelled as factory ratings. */
+.factory.sec { padding: clamp(56px, 6vw, 88px) 0 clamp(40px, 4vw, 56px); }
+.fig-row { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.fig-row li { padding: 4px clamp(16px, 2.4vw, 36px); border-left: 1px solid var(--d-line); }
+.fig-row li:first-child { padding-left: 0; border-left: 0; }
+.fig { display: flex; align-items: baseline; gap: 6px; line-height: .9; }
+.fig b { font-family: var(--serif); font-weight: 400; font-size: clamp(52px, 6.4vw, 104px); letter-spacing: -.01em; color: var(--cream); font-variant-numeric: tabular-nums; }
+.fig small { font-size: clamp(13px, 1.1vw, 16px); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--d-2); }
+.fig-k { display: block; margin-top: 14px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--d-2); font-variant-numeric: tabular-nums; }
+.fig-src { margin-top: clamp(32px, 4vw, 48px); padding-top: 18px; border-top: 1px solid var(--d-line); font-size: 14px; color: var(--d-2); }
+.fig-src .link { color: var(--cream); margin-left: 6px; }
+@media (max-width: 860px) {
+  .fig-row { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+  .fig-row li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .dataplate { padding: 22px 20px 24px; }
+}
+.sheet-r > .dataplate { grid-column: 1 / -1; }
+.dp-head span:first-child { white-space: nowrap; }
+@media (max-width: 400px) { .dp-head { flex-direction: column; gap: 4px; } }

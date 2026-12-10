@@ -153,6 +153,8 @@ export const site = {
         ["Factory rating", "300 hp @ 6,400 rpm, 260 lb-ft @ 4,800 rpm"],
         ["Redline", "7,000 rpm"],
       ],
+      /* The same factory figures, split into number and unit for the big-number strip on the build page. */
+      factory: { by: "Nissan", rows: [["300", "hp", "@ 6,400 rpm"], ["260", "lb-ft", "@ 4,800 rpm"], ["7,000", "rpm", "Redline"], ["10.3", ":1", "Compression"]] },
       mods: [
         ["Suspension", "Coilovers"],
         ["Differential", "Welded"],
@@ -185,6 +187,7 @@ export const site = {
         ["Factory rating", "330 hp @ 7,000 rpm, 270 lb-ft @ 5,200 rpm"],
         ["Redline", "7,500 rpm"],
       ],
+      factory: { by: "Infiniti", rows: [["330", "hp", "@ 7,000 rpm"], ["270", "lb-ft", "@ 5,200 rpm"], ["7,500", "rpm", "Redline"], ["11.0", ":1", "Compression"]] },
       mods: [
         ["Wheels", "Aftermarket"],
         ["Headlights", "Aftermarket"],

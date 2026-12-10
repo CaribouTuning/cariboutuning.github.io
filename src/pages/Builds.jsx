@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { PHOTOS, site } from "../config";
 import Photo from "../components/Photo";
 import NotFound from "./NotFound";
-import { Eyebrow, Plate, No } from "../components/Brand";
+import { Eyebrow, Plate, No, DataPlate, Cheatline } from "../components/Brand";
 
 const spec = (b, k) => b.specs.find((s) => s[0] === k)?.[1];
 /* Wide, full-screen crops for the build openers. */
@@ -55,7 +55,19 @@ export function Build() {
             <div><No n={i + 1} /><h1 className="build-name">{b.name}</h1><p className="t-lead">{b.car} · {b.role}</p></div>
           </div>
         </div>
+        <Cheatline />
       </section>
+
+      {b.factory && (
+        <section className="sec dark factory"><div className="wrap">
+          <ul className="fig-row" data-reveal>
+            {b.factory.rows.map(([v, u, k]) => (
+              <li key={k}><span className="fig"><b>{v}</b><small>{u}</small></span><span className="fig-k">{k}</span></li>
+            ))}
+          </ul>
+          <p className="fig-src">Factory ratings published by {b.factory.by}. Not measured on this car. <Link className="link" to="/how-we-verify">How we label numbers</Link></p>
+        </div></section>
+      )}
 
       <section className="sec cream"><div className="wrap sheet" data-reveal>
         <div className="sheet-l">
@@ -63,7 +75,7 @@ export function Build() {
           <p className="t-body">Updated as parts go on. Installs are documented in the <Link className="link" to="/garage-log">Garage Log</Link>.</p>
         </div>
         <div className="sheet-r">
-          <div><Eyebrow>Specifications</Eyebrow><Plate rows={b.specs} /></div>
+          <DataPlate title="Caribou Tuning · Data plate" id={`Build No.${String(i + 1).padStart(2, "0")}`} rows={b.specs} />
           <div><Eyebrow>Modifications</Eyebrow><Plate rows={b.mods} /></div>
         </div>
       </div></section>

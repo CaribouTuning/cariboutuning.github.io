@@ -5,7 +5,7 @@ import Photo from "../components/Photo";
 import Join from "../components/Join";
 import ConsultForm from "../components/ConsultForm";
 import { PageHead } from "../components/Layout";
-import { Eyebrow, Plate } from "../components/Brand";
+import { Eyebrow, DataPlate } from "../components/Brand";
 import LabClip from "../components/LabClip";
 import CylClip from "../components/CylClip";
 import Split from "../components/Split";
@@ -291,7 +291,7 @@ export function Story() {
       <section className="sec bone"><div className="wrap why">
         <div className="why-side" data-reveal>
           <img src="/crest.svg" alt="The Caribou crest: a caribou skeleton and a C-7A on approach" width="260" height="276" loading="lazy" />
-          <Plate rows={B.plane} />
+          <DataPlate title="Namesake" id="C-7A" rows={B.plane} />
         </div>
         <div className="why-tx" data-reveal>
           <Eyebrow>Why “Caribou”</Eyebrow>

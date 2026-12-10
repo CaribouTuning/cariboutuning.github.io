@@ -15,6 +15,23 @@ export function Plate({ rows, className = "" }) {
   );
 }
 
+/**
+  Aviation-style data plate: the spec sheet engraved on a riveted black plate, the way
+  the C-7A carried its own. Same rows as Plate; only the presentation changes.
+*/
+export function DataPlate({ title, id, rows, className = "" }) {
+  return (
+    <figure className={`dataplate ${className}`}>
+      <figcaption className="dp-head"><span>{title}</span>{id && <span>{id}</span>}</figcaption>
+      <Plate rows={rows} />
+      <i className="dp-rv" aria-hidden="true" />
+    </figure>
+  );
+}
+
+/** The red cheatline: one band at a fixed height, Caribou's livery stripe. Decorative. */
+export const Cheatline = ({ className = "" }) => <div className={`cheatline ${className}`} aria-hidden="true" />;
+
 /** Race-number style index: "No. 01". */
 export const No = ({ n }) => <span className="no">No.<b>{String(n).padStart(2, "0")}</b></span>;
 
