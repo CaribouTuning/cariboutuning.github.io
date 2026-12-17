@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 
 /*
-  The homepage's opening loop: 6.2 silent seconds of the 350Z drifting a parking lot with a
-  Christmas tree strapped to the roof, from Caribou's own 1080 x 1920 phone recording
-  (22.3-25.6 s, then 0.0-3.9 s, joined with a short dissolve). Its last 0.6 s dissolves into its
-  first, so it loops without a jump. The front and rear licence plates are blurred, frame by
-  frame, wherever they show.
+  The homepage's opening loop: 9.2 silent seconds from Caribou's own phone recordings. Three
+  drifts of the 350Z with a Christmas tree strapped to the roof (1080 x 1920 clip at 3.3-5.6 s,
+  11.3-13.4 s and 19.6-23.2 s), then the tree being strapped down at the garden centre (1920 x 1080
+  clip at 10.8-13.4 s), joined with short dissolves. Its last 0.35 s dissolves into its first, so
+  it loops without a jump. Both clips were shot in iPhone HDR (HLG) and are tone-mapped to
+  standard colour; without that they look washed out. Licence plates are blurred, frame by frame,
+  wherever they show.
 
-  The recording is vertical. Phones get its lower 1080 x 1650 (scaled to 720 x 1100), which puts
-  the car above the headline; wide screens get a 1080 x 608 band out of the middle, scaled to
-  1600 x 900.
+  Wide screens get a 1080 x 608 band around the car from the vertical clip (and the full
+  landscape clip), at 1600 x 900. Phones get a 920 x 1406 window that keeps the car above the
+  headline (and a 707 x 1080 slice of the landscape clip), at 720 x 1100.
 
   It is in the page's HTML from the start, so the browser starts fetching it with the page,
   and the still underneath is the loop's own first frame: there is no other photo to swap out,
@@ -17,7 +19,7 @@ import { useEffect, useRef, useState } from "react";
 
   iPhone Low Power Mode blocks every web video until a tap. Animated images are not blocked, so
   on a phone a refused video is swapped for the same loop as an animated WebP (tree-loop-m.webp:
-  full size, 20 frames a second). It only downloads in that case. On a wide screen a refused
+  full size, 12 frames a second). It only downloads in that case. On a wide screen a refused
   video shows a Play button instead, and the first tap anywhere starts it. Visitors who've asked
   their device for reduced motion get the still frame and the button.
 */
