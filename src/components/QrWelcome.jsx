@@ -20,7 +20,7 @@ export default function QrWelcome() {
       <a className="btn full" href="/contact.vcf" download="Caribou-Tuning.vcf">Save contact</a>
       <div className="qr-more">
         <a className="arrow" href={site.discordUrl}>Join the Discord</a>
-        <Link className="arrow" to="/consulting" onClick={() => setOpen(false)}>Book a consultation</Link>
+        <Link className="arrow" to="/consulting/" onClick={() => setOpen(false)}>Book a consultation</Link>
       </div>
     </aside>
   );

@@ -14,7 +14,7 @@ export default function Join({ source = "website", cta = "Subscribe" }) {
     setState("busy");
     try {
       const r = await fetch(site.joinEndpoint, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ json: { email: email.trim(), source, company } }) });
-      if (r.ok) nav("/thanks"); else setState("err");
+      if (r.ok) nav("/thanks/"); else setState("err");
     } catch { setState("err"); }
   };
   return (

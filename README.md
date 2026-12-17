@@ -39,7 +39,7 @@ suite yet.
 | Styles | `src/styles.css` (colours are CSS variables at the top) |
 | Page titles, descriptions, structured data for Google | `src/seo.js` |
 | Routes | `src/App.jsx` |
-| Photos | `public/photos/` |
+| Photos | `public/photos/` (after adding one, run `python3 scripts/photos.py` to make its WebP sizes) |
 | Share preview images (1200×630) | `public/og/`, made by `node scripts/og-cards.mjs` |
 
 ### Build scripts (`scripts/`)

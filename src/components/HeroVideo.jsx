@@ -1,32 +1,34 @@
 import { useEffect, useRef, useState } from "react";
 
 /*
-  The homepage's opening loop: 5.5 silent seconds of the 350Z sliding through the corner at the
-  karting complex, from Caribou's own 60 fps recording (2.0-7.0 s of it), slowed to 80% and kept
-  at 48 frames a second so every original frame is used. Its last 0.75 s dissolves into its
-  first, so it loops without a jump.
+  The homepage's opening loop: 6.2 silent seconds of the 350Z drifting a parking lot with a
+  Christmas tree strapped to the roof, from Caribou's own 1080 x 1920 phone recording
+  (22.3-25.6 s, then 0.0-3.9 s, joined with a short dissolve). Its last 0.6 s dissolves into its
+  first, so it loops without a jump. The front and rear licence plates are blurred, frame by
+  frame, wherever they show.
 
-  Sharpness: both cuts are windows taken straight out of the 2282 x 1284 picture at full size,
-  never scaled up. Wide screens get 1920 x 1080, phones 722 x 1284 (the full height).
+  The recording is vertical. Phones get its lower 1080 x 1650 (scaled to 720 x 1100), which puts
+  the car above the headline; wide screens get a 1080 x 608 band out of the middle, scaled to
+  1600 x 900.
 
   It is in the page's HTML from the start, so the browser starts fetching it with the page,
   and the still underneath is the loop's own first frame: there is no other photo to swap out,
   so what you see first is the loop, and it simply starts moving. Pauses while off screen.
 
   iPhone Low Power Mode blocks every web video until a tap. Animated images are not blocked, so
-  on a phone a refused video is swapped for the same loop as an animated WebP (hero-loop-m.webp:
+  on a phone a refused video is swapped for the same loop as an animated WebP (tree-loop-m.webp:
   full size, 20 frames a second). It only downloads in that case. On a wide screen a refused
   video shows a Play button instead, and the first tap anywhere starts it. Visitors who've asked
   their device for reduced motion get the still frame and the button.
 */
-const CUTS = { d: { f: "hero", media: "(min-aspect-ratio: 1/1)" }, m: { f: "hero-m", media: "(max-aspect-ratio: 1/1)" } };
+const CUTS = { d: { f: "tree", media: "(min-aspect-ratio: 1/1)" }, m: { f: "tree-m", media: "(max-aspect-ratio: 1/1)" } };
 
 /** The loop's first frame, chosen by screen shape. Sits under the video. */
 export function HeroStill() {
   return (
     <picture className="hero-still">
       <source media={CUTS.m.media} srcSet={`/video/${CUTS.m.f}-poster.jpg`} />
-      <img src={`/video/${CUTS.d.f}-poster.jpg`} alt="The Caribou 350Z drifting through a corner at the karting complex" fetchpriority="high" decoding="async" />
+      <img src={`/video/${CUTS.d.f}-poster.jpg`} alt="The Caribou 350Z drifting a parking lot with a Christmas tree strapped to the roof" width="1600" height="900" fetchpriority="high" decoding="async" />
     </picture>
   );
 }
@@ -81,7 +83,7 @@ export default function HeroVideo() {
         <source media={CUTS.m.media} src={`/video/${CUTS.m.f}.mp4`} type="video/mp4" />
         <source src={`/video/${CUTS.d.f}.mp4`} type="video/mp4" />
       </video>
-      {anim && <img className="hero-anim" src="/video/hero-loop-m.webp" alt="" aria-hidden="true" decoding="async" />}
+      {anim && <img className="hero-anim" src="/video/tree-loop-m.webp" alt="" aria-hidden="true" decoding="async" />}
       {blocked && !anim && (
         <button type="button" className="hero-play" onClick={() => v.current?.play().catch(() => {})}>
           <svg viewBox="0 0 12 14" width="11" height="13" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor" /></svg>

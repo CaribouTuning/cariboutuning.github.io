@@ -27,7 +27,7 @@ export function Builds() {
                 </div>
                 <div className="build-side">
                   <Plate rows={[["Car", b.car], ["Engine", spec(b, "Engine")], ["Role", b.role], ["Status", b.status]]} />
-                  <Link className="btn light" to={`/builds/${b.id}`}>View the build</Link>
+                  <Link className="btn light" to={`/builds/${b.id}/`}>View the build</Link>
                 </div>
               </div>
             </div>
@@ -50,9 +50,9 @@ export function Build() {
       <section className="hero">
         <Photo className="hero-ph" src={src} pos={pos} alt={b.car} eager sizes="100vw" />
         <div className="hero-in">
-          <div className="hero-top wrap"><nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span><Link to="/builds">Builds</Link></span><span>{b.name}</span></nav></div>
+          <div className="hero-top wrap"><nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span><Link to="/builds/">Builds</Link></span><span>{b.name}</span></nav></div>
           <div className="hero-bot wrap build-open">
-            <div><No n={i + 1} /><h1 className="build-name">{b.name}</h1><p className="t-lead">{b.car} · {b.role}</p></div>
+            <div><No n={i + 1} /><h1 className="build-h1"><span className="build-name">{b.name}</span><span className="t-lead">{b.car} · {b.role}</span></h1></div>
           </div>
         </div>
         <Cheatline />
@@ -65,23 +65,23 @@ export function Build() {
               <li key={k}><span className="fig"><b>{v}</b><small>{u}</small></span><span className="fig-k">{k}</span></li>
             ))}
           </ul>
-          <p className="fig-src">Factory ratings published by {b.factory.by}. Not measured on this car. <Link className="link" to="/how-we-verify">How we label numbers</Link></p>
+          <p className="fig-src">Factory ratings published by {b.factory.by}. Not measured on this car. <Link className="link" to="/how-we-verify/">How we label numbers</Link></p>
         </div></section>
       )}
 
       <section className="sec cream"><div className="wrap sheet" data-reveal>
         <div className="sheet-l">
-          <p className="t-serif sheet-sum">{b.summary}</p>
-          <p className="t-body">Updated as parts go on. Installs are documented in the <Link className="link" to="/garage-log">Garage Log</Link>.</p>
+          <h2 className="sr">About the {b.name}</h2><p className="t-serif sheet-sum">{b.summary}</p>
+          <p className="t-body">Updated as parts go on. Installs are documented in the <Link className="link" to="/garage-log/">Garage Log</Link>.</p>
         </div>
         <div className="sheet-r">
           <DataPlate title="Caribou Tuning · Data plate" id={`Build No.${String(i + 1).padStart(2, "0")}`} rows={b.specs} />
-          <div><Eyebrow>Modifications</Eyebrow><Plate rows={b.mods} /></div>
+          <div><Eyebrow as="h2">Modifications</Eyebrow><Plate rows={b.mods} /></div>
         </div>
       </div></section>
 
       <section className="sec dark"><div className="wrap">
-        <div className="sec-head" data-reveal><Eyebrow>Photos</Eyebrow></div>
+        <div className="sec-head" data-reveal><Eyebrow as="h2">{b.name} photos</Eyebrow></div>
         <div className={`mosaic n${b.gallery.length}`}>{b.gallery.map((g, k) => {
           // Every third tile, and the last of four, spans the full row, so it needs the full-size file.
           // The last of four or five spans the row on phones.
@@ -93,7 +93,7 @@ export function Build() {
       </div></section>
 
       {next && next.id !== b.id && (
-        <Link to={`/builds/${next.id}`} className="next-build">
+        <Link to={`/builds/${next.id}/`} className="next-build">
           <Photo src={(COVER[next.id] || [next.img])[0]} pos={(COVER[next.id] || [, next.pos])[1]} alt="" sizes="100vw" />
           <span className="wrap nb-in"><span className="eyebrow">Next build</span><span className="build-name sm">{next.name}</span></span>
         </Link>

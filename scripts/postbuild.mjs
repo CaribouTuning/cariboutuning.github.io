@@ -24,13 +24,13 @@ function page(path) {
   const head = [
     `<title>${esc(m.title)}</title>`,
     `<meta name="description" content="${esc(m.description)}" />`,
-    `<link rel="canonical" href="${canon}" />`,
+    path === "/404" ? "" : `<link rel="canonical" href="${canon}" />`, // the 404 page has no address of its own
     m.noindex ? `<meta name="robots" content="noindex" />` : "",
     `<meta property="og:type" content="${m.article ? "article" : "website"}" />`,
     m.article ? `<meta property="article:published_time" content="${m.article.date}" />` : "",
     `<link rel="alternate" type="application/rss+xml" title="Caribou Tuning Journal" href="${SITE}/feed.xml" />`, `<meta property="og:site_name" content="Caribou Tuning" />`,
     `<meta property="og:title" content="${esc(m.title)}" />`, `<meta property="og:description" content="${esc(m.description)}" />`,
-    `<meta property="og:url" content="${canon}" />`, `<meta property="og:image" content="${SITE}${ogImage(path, m)}" />`,
+    path === "/404" ? "" : `<meta property="og:url" content="${canon}" />`, `<meta property="og:image" content="${SITE}${ogImage(path, m)}" />`,
     `<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     m.noindex ? "" : `<meta name="robots" content="max-image-preview:large" />`,
@@ -110,9 +110,18 @@ writeFileSync("dist/contact.vcf", [
   ("PHOTO;ENCODING=b;TYPE=JPEG:" + readFileSync("public/contact-photo.jpg").toString("base64")).match(/.{1,74}/g).join("\r\n "),
   "END:VCARD", "",
 ].join("\r\n"));
-const today = new Date().toISOString().slice(0, 10);
 const indexable = routes.filter((r) => !metaFor(r, videos).noindex);
-writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((r) => `  <url><loc>${SITE}${r === "/" ? "/" : r + "/"}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+// <lastmod> only where we know a real date (an article's last update, a video's upload date).
+// Stamping every page with the build date tells Google nothing, so it learns to ignore it.
+const lastmod = (r) => {
+  const [, sec, id] = r.split("/");
+  if (sec === "journal" && id) { const a = ARTICLES.find((x) => x.slug === id); return a && (a.updated || a.date); }
+  if (sec === "garage-log" && id) { const v = videos.find((x) => x.id === id); return v && v.published.slice(0, 10); }
+  if (sec === "journal") return ARTICLES.map((a) => a.updated || a.date).sort().pop();
+  if (sec === "garage-log") return videos.map((v) => v.published.slice(0, 10)).sort().pop();
+  return null;
+};
+writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((r) => { const d = lastmod(r); return `  <url><loc>${SITE}${r === "/" ? "/" : r + "/"}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}</url>`; }).join("\n")}\n</urlset>\n`);
 const rssDate = (d) => new Date(d + "T12:00:00Z").toUTCString();
 writeFileSync("dist/feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">

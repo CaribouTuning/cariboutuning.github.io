@@ -20,7 +20,7 @@ export function useVideos() {
 export const fmt = (d) => { try { return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); } catch { return ""; } };
 
 const Tile = ({ v }) => (
-  <Link to={`/garage-log/${v.id}`} className="vtile zoom"><Photo src={bigThumb(v.thumb)} fallback={v.thumb} alt="" sizes="(max-width: 860px) 100vw, 45vw" /><span className="vt-t">{v.title}</span><span className="t-small-d">{fmt(v.published)}</span></Link>
+  <Link to={`/garage-log/${v.id}/`} className="vtile zoom"><Photo src={bigThumb(v.thumb)} fallback={v.thumb} alt="" sizes="(max-width: 860px) 100vw, 45vw" /><span className="vt-t">{v.title}</span><span className="t-small-d">{fmt(v.published)}</span></Link>
 );
 
 export function GarageLog() {
@@ -42,7 +42,7 @@ export function GarageLog() {
         ) : (
           <>
             {long[0] && (
-              <Link to={`/garage-log/${long[0].id}`} className="log-feat zoom">
+              <Link to={`/garage-log/${long[0].id}/`} className="log-feat zoom">
                 <span className="log-media"><Photo src={bigThumb(long[0].thumb)} fallback={long[0].thumb} alt="" eager sizes="(max-width: 860px) 100vw, 1200px" /><span className="log-play" aria-hidden="true" /></span>
                 <span className="log-cap"><span className="t-small-d">Latest · {fmt(long[0].published)}</span><span className="log-title">{long[0].title}</span></span>
               </Link>
@@ -51,7 +51,7 @@ export function GarageLog() {
             {shorts.length > 0 && <>
               <div className="sec-head" style={{ marginTop: 96 }}><Eyebrow>Shorts</Eyebrow></div>
               <div className="sgrid">{shorts.map((v) => (
-                <Link key={v.id} to={`/garage-log/${v.id}`} className="stile zoom"><Photo src={v.thumb} alt="" sizes="(max-width: 860px) 50vw, 22vw" /><span className="t-small-d">{fmt(v.published)}</span></Link>
+                <Link key={v.id} to={`/garage-log/${v.id}/`} className="stile zoom"><Photo src={v.thumb} alt="" sizes="(max-width: 860px) 50vw, 22vw" /><span className="t-small-d">{fmt(v.published)}</span></Link>
               ))}</div>
             </>}
           </>
@@ -70,15 +70,15 @@ export function Episode() {
   return (
     <div className="dark-page">
       <section className="ep wrap">
-        <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span><Link to="/garage-log">Garage Log</Link></span></nav>
+        <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span><Link to="/garage-log/">Garage Log</Link></span></nav>
         {ok ? <div className="video"><iframe src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`} title={v?.title || "Video"} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /></div> : <p className="t-muted-d">Video not found.</p>}
         <div className="ep-meta">
-          {v && <div><h1 className="t-h1">{v.short ? "Garage Log short" : v.title}</h1><p className="t-small-d">{fmt(v.published)}</p></div>}
+          {v && <div><h1 className="t-h1">{v.title}</h1><p className="t-small-d">{fmt(v.published)}</p></div>}
           <a className="arrow light" href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noopener">Watch on YouTube</a>
         </div>
       </section>
       {more.length > 0 && <section className="sec dark"><div className="wrap">
-        <div className="sec-head row"><Eyebrow>More videos</Eyebrow><Link className="arrow light" to="/garage-log">All videos</Link></div>
+        <div className="sec-head row"><Eyebrow>More videos</Eyebrow><Link className="arrow light" to="/garage-log/">All videos</Link></div>
         <div className="vgrid">{more.map((m) => <Tile key={m.id} v={m} />)}</div>
       </div></section>}
     </div>

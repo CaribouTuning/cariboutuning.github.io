@@ -221,7 +221,7 @@ export function EcuLab() {
           <div>
             <p className="t-body">ECU Lab is built by Caribou Tuning and Turtle.GTI and published under the MIT licence. Caribou started it: the concept, the engine model, the calibration tables and the teaching material. Turtle.GTI develops and maintains it, including the physics added since, the test suite and the tooling. Questions, bugs and ideas go in the Discord.</p>
             <LabLinks />
-            <p className="lab-note-d">Tuning a real car? <Link className="link" to="/consulting">Consultations are free.</Link></p>
+            <p className="lab-note-d">Tuning a real car? <Link className="link" to="/consulting/">Consultations are free.</Link></p>
           </div>
         </div>
       </section>
@@ -252,7 +252,7 @@ export function Consulting() {
         <div className="how-tx">
           <p className="t-body lg">Send the form below or email me with your car, what's been done to it and what you want from it. I'll reply with whether I can help and what comes next. It's free.</p>
           <p className="t-body lg">My own cars are a VQ35DE 350Z and a VQ37VHR G37, so Nissan VQ platforms are where I know the most. If you drive something else, ask anyway. I'll tell you straight if it's outside what I know.</p>
-          <Link className="arrow" to="/story">Who you'd be talking to</Link>
+          <Link className="arrow" to="/story/">Who you'd be talking to</Link>
         </div>
       </div></section>
 
@@ -304,7 +304,7 @@ export function Story() {
       <section className="sec red quote"><div className="wrap" data-reveal><p className="t-serif quote-q">{B.oneOfUs}</p></div></section>
 
       <section className="sec dark"><div className="wrap">
-        <div className="sec-head row" data-reveal><div><Eyebrow>Principles</Eyebrow><h2 className="t-display split" data-reveal><Split>How Caribou <i>works.</i></Split></h2></div><Link className="arrow" to="/how-we-verify">How we verify</Link></div>
+        <div className="sec-head row" data-reveal><div><Eyebrow>Principles</Eyebrow><h2 className="t-display split" data-reveal><Split>How Caribou <i>works.</i></Split></h2></div><Link className="arrow" to="/how-we-verify/">How we verify</Link></div>
         <ol className="rows dark-rows" data-reveal>{B.values.map(([h, t], i) => <li key={h}><span className="row-n">{String(i + 1).padStart(2, "0")}</span><div><h3 className="t-h3">{h}</h3><p className="t-body">{t}</p></div></li>)}</ol>
       </div></section>
 
@@ -315,7 +315,7 @@ export function Story() {
           <h2 className="t-display split" data-reveal><Split>A small crew, two cars <i>and a camera.</i></Split></h2>
           <p className="t-body lg">Caribou is me and a small crew of friends who wrench, film and drive. The 350Z is becoming a drift car, and the G37 gets driven every day. What we learn on both goes into the Garage Log, ECU Lab and the advice I give.</p>
           <p className="t-body lg">If you want help with your own car, consultations are free. Just email <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
-          <div className="actions"><Link className="btn" to="/consulting">See consulting</Link><Link className="arrow" to="/garage-log">Watch the Garage Log</Link></div>
+          <div className="actions"><Link className="btn" to="/consulting/">See consulting</Link><Link className="arrow" to="/garage-log/">Watch the Garage Log</Link></div>
         </div>
       </div></section>
     </>
@@ -360,10 +360,10 @@ export function Verify() {
       <PageHead crumbs={["How we verify"]} title="How we verify." lead={`${site.brand.mission} This page says exactly what "verified" means here, so you can hold us to it.`} />
       <section className="sec bone"><div className="wrap">
         <ol className="rows" data-reveal>{VERIFY.map(([h, ps], i) => (
-          <li key={h}><span className="row-n">{String(i + 1).padStart(2, "0")}</span><div><h3 className="t-h3">{h}</h3>{ps.map((p) => <p key={p} className="t-body">{p}</p>)}</div></li>
+          <li key={h}><span className="row-n">{String(i + 1).padStart(2, "0")}</span><div><h2 className="t-h3">{h}</h2>{ps.map((p) => <p key={p} className="t-body">{p}</p>)}</div></li>
         ))}</ol>
         <p className="t-body verify-foot" data-reveal>Spot something on the site that doesn't meet this? Email <a className="link" href={`mailto:${site.email}`}>{site.email}</a> and we'll fix it or explain it.</p>
-        <div className="actions" data-reveal><Link className="btn" to="/journal">Read the Journal</Link><Link className="arrow" to="/ecu-lab">How ECU Lab works</Link></div>
+        <div className="actions" data-reveal><Link className="btn" to="/journal/">Read the Journal</Link><Link className="arrow" to="/ecu-lab/">How ECU Lab works</Link></div>
       </div></section>
     </>
   );
@@ -395,7 +395,6 @@ export function Privacy() {
         <p>Like any website, these services receive your IP address and basic browser details when your browser loads something from them. Their own privacy policies apply.</p>
         <ul>
           <li><strong>GitHub Pages</strong> hosts the site.</li>
-          <li><strong>Google Fonts</strong> serves the typefaces.</li>
           <li><strong>YouTube</strong> serves video thumbnails, and plays Garage Log videos through its privacy-enhanced (youtube-nocookie.com) player.</li>
           <li><strong>Discord, Instagram, TikTok and YouTube</strong> links take you to those platforms, where their policies apply.</li>
         </ul>
@@ -417,7 +416,7 @@ export function Thanks() {
     <section className="sec cream"><div className="wrap narrow">
       <h1 className="t-hero split-in"><Split>You're subscribed.</Split></h1>
       <p className="t-lead">You'll get new drops, build updates and meet dates. Every email has an unsubscribe link.</p>
-      <div className="actions"><a className="btn" href={site.discordUrl} target="_blank" rel="noopener">Join the Discord</a><Link className="arrow" to="/garage-log">Watch the Garage Log</Link></div>
+      <div className="actions"><a className="btn" href={site.discordUrl} target="_blank" rel="noopener">Join the Discord</a><Link className="arrow" to="/garage-log/">Watch the Garage Log</Link></div>
     </div></section>
   );
 }

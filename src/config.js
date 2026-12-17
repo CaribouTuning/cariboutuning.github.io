@@ -139,7 +139,7 @@ export const site = {
       role: "Project drift car",
       status: "In progress",
       img: PHOTOS.hero, pos: "38% 70%",
-      seoTitle: "2006 Nissan 350Z Drift Project — Mods & Specs",
+      seoTitle: "Nissan 350Z Drift Car Build — Mods & Specs",
       summary: "Built one part at a time, with every install filmed for the Garage Log.",
       modsLine: "Coilovers, welded diff, cold air intake, full exhaust",
       specs: [
@@ -174,7 +174,7 @@ export const site = {
       role: "Daily driver",
       status: "On the road",
       img: PHOTOS.g37Austin, pos: "60% 48%",
-      seoTitle: "Infiniti G37 Coupe Daily Driver — Mods & Specs",
+      seoTitle: "Infiniti G37 Coupe Build — Mods & Specs",
       summary: "Light bolt-ons on a VQ37VHR coupe. It's the car that gets driven to meets.",
       modsLine: "Aftermarket wheels, headlights and exhaust",
       specs: [

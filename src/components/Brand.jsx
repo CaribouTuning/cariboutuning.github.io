@@ -1,8 +1,8 @@
 import { site } from "../config";
 
 /** Small section label: an optional index number and a name. Used sparingly. */
-export function Eyebrow({ n, children, className = "" }) {
-  return <p className={`eyebrow ${className}`}>{n && <span className="n">{n}</span>}{children}</p>;
+export function Eyebrow({ n, children, className = "", as: Tag = "p" }) {
+  return <Tag className={`eyebrow ${className}`}>{n && <span className="n">{n}</span>}{children}</Tag>;
 }
 export const Tag = Eyebrow;
 

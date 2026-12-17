@@ -55,7 +55,7 @@ export function Journal() {
         </div></section>
       ) : (
         <>
-          <Banner to={`/journal/${lead.slug}`} img={lead.image || PHOTOS.hero} pos={lead.pos} alt={lead.alt || lead.title}
+          <Banner to={`/journal/${lead.slug}/`} img={lead.image || PHOTOS.hero} pos={lead.pos} alt={lead.alt || lead.title}
             className="j-feature" title={accent(lead.title)} text={`${lead.category} · ${lead.minutes} min read. ${lead.description}`} cta="Read the article" />
 
           {rest.length > 0 && <section className="sec cream"><div className="wrap">
@@ -70,7 +70,7 @@ export function Journal() {
             <ol className="j-rows">
               {list.map((a, i) => (
                 <li key={a.slug} data-reveal>
-                  <Link to={`/journal/${a.slug}`}>
+                  <Link to={`/journal/${a.slug}/`}>
                     <span className="row-n">{String(i + (cat === "All" ? 2 : 1)).padStart(2, "0")}</span>
                     <span className="j-tx">
                       <span className="j-meta">{a.category} · {a.minutes} min read</span>
@@ -88,7 +88,7 @@ export function Journal() {
 
           <section className="sec red cta"><div className="wrap cta-in" data-reveal>
             <h2 className="t-display split" data-reveal><Split>Got a question <i>about your car?</i></Split></h2>
-            <div><Link className="btn light" to="/consulting#request">Request a consultation</Link></div>
+            <div><Link className="btn light" to="/consulting/#request">Request a consultation</Link></div>
           </div></section>
         </>
       )}
@@ -117,7 +117,7 @@ export function Article() {
         <Photo className="hero-ph" src={a.image || PHOTOS.hero} pos={a.pos} alt={a.alt || ""} eager sizes="100vw" />
         <div className="hero-in">
           <div className="hero-bot wrap col">
-            <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span><Link to="/journal">Journal</Link></span></nav>
+            <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span><Link to="/journal/">Journal</Link></span></nav>
             <p className="hero-kick">{a.category}</p>
             <h1 className="t-hero split-in"><Split>{accent(a.title)}</Split></h1>
             <p className="a-by">By Matthew Pease · {fmtDate(a.date)} · {a.minutes} min read</p>
@@ -131,7 +131,7 @@ export function Article() {
         <div className="a-body" dangerouslySetInnerHTML={{ __html: toHtml(main) }} />
         <aside className="a-author">
           <img src="/crest.svg" alt="" width="64" height="68" loading="lazy" />
-          <p><b>Written by Matthew Pease</b>, founder of Caribou Tuning in San Antonio, TX. He drives a VQ35DE 350Z drift project and a VQ37VHR G37 daily, and co-built the free ECU Lab tuning simulator. <Link className="link" to="/story">The story</Link></p>
+          <p><b>Written by Matthew Pease</b>, founder of Caribou Tuning in San Antonio, TX. He drives a VQ35DE 350Z drift project and a VQ37VHR G37 daily, and co-built the free ECU Lab tuning simulator. <Link className="link" to="/story/">The story</Link></p>
         </aside>
         {sources.trim() && (
           <details className="a-sources">
@@ -139,19 +139,19 @@ export function Article() {
             <div dangerouslySetInnerHTML={{ __html: toHtml(sources) }} />
           </details>
         )}
-        <p className="t-small a-verify">Written to Caribou's standard: <Link className="link" to="/how-we-verify">how we verify</Link>.</p>
+        <p className="t-small a-verify">Written to Caribou's standard: <Link className="link" to="/how-we-verify/">how we verify</Link>.</p>
       </div></section>
 
       <section className="sec red cta"><div className="wrap cta-in" data-reveal>
         <h2 className="t-display split" data-reveal><Split>Questions about <i>your car?</i></Split></h2>
-        <div><Link className="btn light" to="/consulting#request">Request a consultation</Link></div>
+        <div><Link className="btn light" to="/consulting/#request">Request a consultation</Link></div>
       </div></section>
 
       {more.length > 0 && (
         <section className="sec dark"><div className="wrap">
-          <div className="sec-head row" data-reveal><div><Eyebrow>Keep reading</Eyebrow><h2 className="t-display split" data-reveal><Split>More from <i>the Journal.</i></Split></h2></div><Link className="arrow" to="/journal">All articles</Link></div>
+          <div className="sec-head row" data-reveal><div><Eyebrow>Keep reading</Eyebrow><h2 className="t-display split" data-reveal><Split>More from <i>the Journal.</i></Split></h2></div><Link className="arrow" to="/journal/">All articles</Link></div>
           <div className="pair rail">
-            {more.map((x) => <Tile key={x.slug} to={`/journal/${x.slug}`} img={x.image || PHOTOS.hero} pos={x.pos} alt={x.alt || ""} title={accent(x.title)} text={`${x.category} · ${x.minutes} min read`} cta="Read the article" />)}
+            {more.map((x) => <Tile key={x.slug} to={`/journal/${x.slug}/`} img={x.image || PHOTOS.hero} pos={x.pos} alt={x.alt || ""} title={accent(x.title)} text={`${x.category} · ${x.minutes} min read`} cta="Read the article" />)}
           </div>
         </div></section>
       )}

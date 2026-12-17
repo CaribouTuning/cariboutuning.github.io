@@ -446,7 +446,7 @@ main.pad { padding-top: var(--head); }
 .foot .eyebrow { color: var(--d-2); }
 .foot-news h2 { font-size: clamp(36px, 4.2vw, 64px); line-height: 1.02; max-width: 15ch; margin-bottom: 16px; }
 .foot-links { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-.foot-links h4 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; color: var(--d-2); margin-bottom: 20px; }
+.foot-links h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; color: var(--d-2); margin-bottom: 20px; }
 .foot-links ul { list-style: none; padding: 0; }
 .foot-links a { display: inline-block; padding: 10px 0; font-size: 16px; line-height: 1.5; transition: color .2s; }
 .foot-links a:hover { color: var(--red); }
@@ -1080,3 +1080,48 @@ main.pad { padding-top: var(--head); }
 .sheet-r > .dataplate { grid-column: 1 / -1; }
 .dp-head span:first-child { white-space: nowrap; }
 @media (max-width: 400px) { .dp-head { flex-direction: column; gap: 4px; } }
+
+/* ---------- Christmas season ----------
+   Everything here only applies while <html data-season="xmas"> (Dec 1 - Jan 6, set in index.html;
+   see src/season.js). Outside the season the site is exactly as it is the rest of the year.
+   Pine green and gold join the red for the holidays; red stays the brand colour. */
+:root { --pine: #1d3d2c; --pine-2: #2f6b48; --gold: #dcb56c; }
+.xmas-tag, .xmas-strip { display: none; }
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+/* A string of lights hanging under the header. */
+[data-season="xmas"] .head::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px; pointer-events: none;
+  background:
+    radial-gradient(circle at 8px 6px, var(--red) 2.4px, transparent 3.2px) 0 0 / 54px 10px repeat-x,
+    radial-gradient(circle at 26px 6px, var(--pine-2) 2.4px, transparent 3.2px) 0 0 / 54px 10px repeat-x,
+    radial-gradient(circle at 44px 6px, var(--gold) 2.4px, transparent 3.2px) 0 0 / 54px 10px repeat-x,
+    linear-gradient(rgba(14, 13, 12, .55), rgba(14, 13, 12, .55)) 0 2px / 100% 1px no-repeat;
+  animation: xmas-twinkle 2.8s ease-in-out infinite alternate;
+}
+[data-season="xmas"] .head.on-dark::after, [data-season="xmas"] .head.clear::after, [data-season="xmas"] .head.menu-open::after {
+  background:
+    radial-gradient(circle at 8px 6px, #e0473c 2.4px, transparent 3.2px) 0 0 / 54px 10px repeat-x,
+    radial-gradient(circle at 26px 6px, #4fa56f 2.4px, transparent 3.2px) 0 0 / 54px 10px repeat-x,
+    radial-gradient(circle at 44px 6px, var(--gold) 2.4px, transparent 3.2px) 0 0 / 54px 10px repeat-x,
+    linear-gradient(rgba(239, 232, 218, .35), rgba(239, 232, 218, .35)) 0 2px / 100% 1px no-repeat;
+}
+@keyframes xmas-twinkle { from { opacity: .7; } to { opacity: 1; } }
+
+/* Homepage: a small greeting above the kicker. */
+[data-season="xmas"] .xmas-tag { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-size: 12px; font-weight: 700; font-stretch: 112%; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); text-shadow: 0 1px 10px rgba(0, 0, 0, .45); }
+[data-season="xmas"] .xmas-tag::before { content: ""; flex: none; width: 28px; height: 3px; background: linear-gradient(90deg, var(--red) 0 50%, #4fa56f 50% 100%); }
+
+/* Above the footer: season's greetings, with a candy-stripe cheatline. */
+[data-season="xmas"] .xmas-strip { display: block; position: relative; background: var(--pine); color: var(--cream); }
+.xmas-strip::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: repeating-linear-gradient(-45deg, var(--red) 0 10px, var(--cream) 10px 20px); }
+.xs-in { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 28px; padding-block: 28px 24px; }
+.xs-k { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 30px); letter-spacing: .01em; text-transform: uppercase; color: var(--gold); line-height: 1.1; }
+.xs-t { font-size: 15px; line-height: 1.5; color: rgba(239, 232, 218, .92); max-width: 62ch; }
+.xs-t i { font-style: italic; }
+
+@media (prefers-reduced-motion: reduce) { [data-season="xmas"] .head::after { animation: none; } }
+
+/* The build page's h1 holds the big name and the car line under it (one heading, both visible). */
+.build-h1 { font: inherit; }
+.build-h1 .t-lead { display: block; font-family: var(--sans); font-style: normal; font-weight: 400; letter-spacing: normal; }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { cart, useCart, money } from "../cart";
 import { site } from "../config";
@@ -10,14 +10,14 @@ import Split from "./Split";
 import { SoundSwitch } from "./Sound";
 
 export const NAV = [
-  ["/consulting", "Consulting", "Tuning and performance advice, one on one"],
-  ["/builds", "Builds", "The 350Z project and the G37 daily"],
-  ["/ecu-lab", "ECU Lab", "Free engine-tuning simulator"],
-  ["/garage-log", "Garage Log", "Every video, newest first"],
-  ["/shop", "Shop", "Caribou gear"],
-  ...(ARTICLES.length > 0 ? [["/journal", "Journal", "Articles on tuning and the cars"]] : []),
-  ["/meets", "Meets", "Where to find the cars"],
-  ["/story", "Story", "Why Caribou, and the mission"],
+  ["/consulting/", "Consulting", "Tuning and performance advice, one on one"],
+  ["/builds/", "Builds", "The 350Z project and the G37 daily"],
+  ["/ecu-lab/", "ECU Lab", "Free engine-tuning simulator"],
+  ["/garage-log/", "Garage Log", "Every video, newest first"],
+  ["/shop/", "Shop", "Caribou gear"],
+  ...(ARTICLES.length > 0 ? [["/journal/", "Journal", "Articles on tuning and the cars"]] : []),
+  ["/meets/", "Meets", "Where to find the cars"],
+  ["/story/", "Story", "Why Caribou, and the mission"],
 ];
 
 /* Pages that open on a full-bleed dark image or a dark section: the header sits over them, transparent, until you scroll. */
@@ -84,11 +84,12 @@ function Drawer() {
   return (
     <>
       <div className={`scrim${open ? " on" : ""}`} onClick={cart.close} />
-      <aside className={`drawer${open ? " on" : ""}`} aria-hidden={!open} aria-label="Cart">
+      {/* inert while closed: hidden from screen readers and skipped by the Tab key */}
+      <aside className={`drawer${open ? " on" : ""}`} aria-hidden={!open} inert={open ? undefined : ""} aria-label="Cart">
         <header><span className="d-title">Your cart</span><button className="close" onClick={cart.close}>Close</button></header>
         <div className="items">
           {lines.length === 0 ? (
-            <div style={{ padding: "32px 0" }}><p className="t-muted">Your cart is empty.</p><p style={{ marginTop: 20 }}><Link className="arrow" to="/shop" onClick={cart.close}>Go to the shop</Link></p></div>
+            <div style={{ padding: "32px 0" }}><p className="t-muted">Your cart is empty.</p><p style={{ marginTop: 20 }}><Link className="arrow" to="/shop/" onClick={cart.close}>Go to the shop</Link></p></div>
           ) : lines.map((l, i) => {
             const p = cart.product(l.id);
             return (
@@ -146,6 +147,10 @@ export default function Layout() {
   const [menu, setMenu] = useState(false);
   const over = OVER.test(pathname);
   const { key } = useLocation();
+  // The page fade (.page-in) runs only when moving between pages. On the first load the page
+  // paints straight away: a fade there would only delay what Google measures as load speed.
+  const firstPath = useRef(pathname), moved = useRef(false);
+  if (pathname !== firstPath.current) moved.current = true;
   useScrollPlace();
   // Any navigation closes the menu, including a tap on the page you're already on.
   useEffect(() => { setMenu(false); setTuck(false); }, [key]);
@@ -185,7 +190,7 @@ export default function Layout() {
           </div>
         </div>
       </header>
-      <div id="menu" className={`menu${menu ? " on" : ""}`} aria-hidden={!menu}>
+      <div id="menu" className={`menu${menu ? " on" : ""}`} aria-hidden={!menu} inert={menu ? undefined : ""}>
         <nav aria-label="Menu">{NAV.map(([to, name], i) => <NavLink key={to} to={to} tabIndex={menu ? 0 : -1}><span>{String(i + 1).padStart(2, "0")}</span>{name}</NavLink>)}</nav>
         <div className="menu-foot">
           {site.socials.filter((s) => s.url && !s.url.startsWith("mailto")).map((s) => <a key={s.name} href={s.url} target="_blank" rel="noopener" tabIndex={menu ? 0 : -1}>{s.name}</a>)}
@@ -193,7 +198,13 @@ export default function Layout() {
         </div>
       </div>
       {/* key={pathname}: each page fades in on navigation (see .page-in) */}
-      <main id="main" key={pathname} className={`page-in${over ? "" : " pad"}`}><Outlet /></main>
+      <main id="main" key={pathname} className={[moved.current ? "page-in" : "", over ? "" : "pad"].filter(Boolean).join(" ") || undefined}><Outlet /></main>
+      <aside className="xmas-strip" aria-label="Season's greetings">
+        <div className="wrap xs-in">
+          <span className="xs-k">Merry Christmas</span>
+          <span className="xs-t">Reindeer are caribou: the same species, <i>Rangifer tarandus</i>. Happy holidays from all of us at Caribou Tuning.</span>
+        </div>
+      </aside>
       {!/^\/meets/.test(pathname) && <NextMeet />}
       <footer className="foot">
         <div className="wrap foot-top">
@@ -204,12 +215,12 @@ export default function Layout() {
             <Join source="footer" />
           </div>
           <div className="foot-links">
-            <div><h4>Caribou</h4><ul><li><Link to="/">Home</Link></li>{NAV.map(([to, n]) => <li key={to}><Link to={to}>{n}</Link></li>)}</ul></div>
-            <div><h4>Follow</h4><ul>{site.socials.filter((s) => s.url).map((s) => <li key={s.name}><a href={s.url} target={s.url.startsWith("mailto") ? undefined : "_blank"} rel="noopener">{s.name}</a></li>)}</ul></div>
+            <div><h3>Caribou</h3><ul><li><Link to="/">Home</Link></li>{NAV.map(([to, n]) => <li key={to}><Link to={to}>{n}</Link></li>)}</ul></div>
+            <div><h3>Follow</h3><ul>{site.socials.filter((s) => s.url).map((s) => <li key={s.name}><a href={s.url} target={s.url.startsWith("mailto") ? undefined : "_blank"} rel="noopener">{s.name}</a></li>)}</ul></div>
           </div>
         </div>
         <div className="foot-mark" aria-hidden="true"><span>CARIBOU</span></div>
-        <div className="wrap legal"><span>© {new Date().getFullYear()} Caribou Tuning · {site.location}</span><span>{site.brand.tagline.join(" ")}</span><a href={`mailto:${site.email}`}>{site.email}</a><Link to="/how-we-verify">How we verify</Link><Link to="/privacy">Privacy</Link></div>
+        <div className="wrap legal"><span>© {new Date().getFullYear()} Caribou Tuning · {site.location}</span><span>{site.brand.tagline.join(" ")}</span><a href={`mailto:${site.email}`}>{site.email}</a><Link to="/how-we-verify/">How we verify</Link><Link to="/privacy/">Privacy</Link></div>
       </footer>
       <Drawer />
     </>
@@ -241,7 +252,7 @@ function NextMeet() {
   if (!m) return null;
   const d = new Date(m.date + "T12:00:00");
   return (
-    <Link to="/meets" className="next-meet">
+    <Link to="/meets/" className="next-meet">
       <span className="wrap nm-in">
         <span className="nm-k">Next meet</span>
         <span className="nm-d">{d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</span>
