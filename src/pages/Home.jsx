@@ -4,7 +4,6 @@ import Photo from "../components/Photo";
 import QrWelcome from "../components/QrWelcome";
 import RandomVideo from "../components/RandomVideo";
 import HeroVideo, { HeroStill } from "../components/HeroVideo";
-import Snow from "../components/Snow";
 import { useStack } from "../components/useStack";
 import LabClip from "../components/LabClip";
 import { ARTICLES } from "../journal";
@@ -56,7 +55,6 @@ export default function Home() {
           <div className="panel-in">
             <HeroStill />
             <HeroVideo />
-            <Snow />
             <p className="jp" aria-hidden="true">カリブー・チューニング</p>
             <div className="hero-in">
               <div className="hero-bot wrap col">

@@ -8,6 +8,7 @@ import { Eyebrow } from "./Brand";
 import { ARTICLES } from "../journal";
 import Split from "./Split";
 import { SoundSwitch } from "./Sound";
+import Snow from "./Snow";
 
 export const NAV = [
   ["/consulting/", "Consulting", "Tuning and performance advice, one on one"],
@@ -197,14 +198,10 @@ export default function Layout() {
           <a href={`mailto:${site.email}`} tabIndex={menu ? 0 : -1}>{site.email}</a>
         </div>
       </div>
+      <Snow />
       {/* key={pathname}: each page fades in on navigation (see .page-in) */}
       <main id="main" key={pathname} className={[moved.current ? "page-in" : "", over ? "" : "pad"].filter(Boolean).join(" ") || undefined}><Outlet /></main>
-      <aside className="xmas-strip" aria-label="Season's greetings">
-        <div className="wrap xs-in">
-          <span className="xs-k">Merry Christmas</span>
-          <span className="xs-t">Reindeer are caribou: the same species, <i>Rangifer tarandus</i>. Happy holidays from all of us at Caribou Tuning.</span>
-        </div>
-      </aside>
+      {pathname === "/" && <XmasSignoff />}
       {!/^\/meets/.test(pathname) && <NextMeet />}
       <footer className="foot">
         <div className="wrap foot-top">
@@ -243,6 +240,25 @@ export function PageHead({ crumbs = [], tag, title, lead, children }) {
 }
 
 /** A slim "next meet" bar above the footer on every page. Chosen in the browser so a past date never shows. */
+/* The homepage's seasonal sign-off, just above the footer. Hidden outside Dec 1 - Jan 6 by CSS. */
+function XmasSignoff() {
+  return (
+    <aside className="xmas-strip" aria-labelledby="xs-h">
+      <div className="wrap xs-in">
+        <div className="xs-copy">
+          <p className="xs-eyebrow">Season's greetings</p>
+          <h2 id="xs-h" className="t-display xs-k">Merry <i>Christmas</i></h2>
+          <p className="xs-t">Reindeer are caribou: the same species, <i>Rangifer tarandus</i>. So this time of year is ours too. Thanks for following along. Happy holidays from all of us at Caribou Tuning.</p>
+          <p className="xs-sign">The Caribou crew</p>
+        </div>
+        <figure className="xs-pic">
+          <img src="/video/tree-poster.jpg" alt="The Caribou 350Z drifting with a Christmas tree strapped to the roof" width="1600" height="900" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </aside>
+  );
+}
+
 function NextMeet() {
   const [m, setM] = useState(null);
   useEffect(() => {
