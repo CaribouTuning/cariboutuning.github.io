@@ -1,0 +1,382 @@
+{
+ "out": "mission-promo",
+ "duration": 30,
+ "fps": 30,
+ "theme": "xmas",
+ "cover": 1.0,
+ "sources": {
+  "site": {
+   "rec": "rec_mission"
+  },
+  "driftA": {
+   "frames": "driftA",
+   "fps": 29.97,
+   "audio": "footage/IMG_5488.mov",
+   "audio_start": 3.3
+  },
+  "driftB": {
+   "frames": "driftB",
+   "fps": 29.97,
+   "audio": "footage/IMG_5488.mov",
+   "audio_start": 11.3
+  },
+  "driftC": {
+   "frames": "driftC",
+   "fps": 29.97,
+   "audio": "footage/IMG_5488.mov",
+   "audio_start": 19.6
+  }
+ },
+ "shots": [
+  {
+   "t": [
+    0,
+    2.8
+   ],
+   "src": "driftC",
+   "layout": "full",
+   "from": 0.6,
+   "zoom": [
+    1.5,
+    1.32
+   ],
+   "focus": [
+    600,
+    1080
+   ],
+   "zoom_ease": "out"
+  },
+  {
+   "t": [
+    2.8,
+    6.4
+   ],
+   "src": "site",
+   "from": "statement+0.5",
+   "to": "statement+2.9",
+   "zoom": [
+    1.05,
+    1.18
+   ],
+   "focus": [
+    458,
+    640
+   ]
+  },
+  {
+   "t": [
+    6.4,
+    9.8
+   ],
+   "src": "site",
+   "from": "rows+0.6",
+   "to": "rows+2.5",
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "focus": [
+    519,
+    900
+   ],
+   "flash": true
+  },
+  {
+   "t": [
+    9.8,
+    12.6
+   ],
+   "src": "site",
+   "from": "sources+2.0",
+   "to": "sources+3.9",
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "focus": [
+    519,
+    800
+   ],
+   "flash": true
+  },
+  {
+   "t": [
+    12.6,
+    15.0
+   ],
+   "src": "driftA",
+   "layout": "full",
+   "from": 0,
+   "zoom": [
+    1.25,
+    1.4
+   ],
+   "focus": [
+    560,
+    1080
+   ]
+  },
+  {
+   "t": [
+    15.0,
+    18.6
+   ],
+   "src": "site",
+   "from": "story+1.7",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focus": [
+    491,
+    700
+   ]
+  },
+  {
+   "t": [
+    18.6,
+    22.4
+   ],
+   "src": "site",
+   "from": "values+0.8",
+   "to": "values+3.4",
+   "flash": true
+  },
+  {
+   "t": [
+    22.4,
+    24.6
+   ],
+   "src": "site",
+   "from": "builds+0.5",
+   "flash": true
+  },
+  {
+   "t": [
+    24.6,
+    26.7
+   ],
+   "src": "driftB",
+   "layout": "full",
+   "from": 0,
+   "speed": 0.85,
+   "zoom": [
+    1.3,
+    1.45
+   ],
+   "focus": [
+    520,
+    1080
+   ]
+  },
+  {
+   "t": [
+    26.7,
+    30
+   ],
+   "layout": "end"
+  }
+ ],
+ "captions": [
+  {
+   "t": [
+    0.05,
+    2.8
+   ],
+   "y": 250,
+   "lines": [
+    [
+     "WE'RE DONE WITH",
+     "cream"
+    ],
+    [
+     "TUNING MYTHS.",
+     "red"
+    ]
+   ]
+  },
+  {
+   "t": [
+    2.8,
+    6.4
+   ],
+   "lines": [
+    [
+     "OUR MISSION:",
+     "gold"
+    ],
+    [
+     "VERIFIED INFO FOR",
+     "cream"
+    ],
+    [
+     "EVERY CAR BUILDER",
+     "red"
+    ]
+   ]
+  },
+  {
+   "t": [
+    6.4,
+    9.8
+   ],
+   "lines": [
+    [
+     "EVERY NUMBER SAYS",
+     "cream"
+    ],
+    [
+     "WHERE IT CAME FROM",
+     "gold"
+    ]
+   ]
+  },
+  {
+   "t": [
+    9.8,
+    12.6
+   ],
+   "lines": [
+    [
+     "EVERY ARTICLE",
+     "cream"
+    ],
+    [
+     "SHOWS ITS SOURCES",
+     "red"
+    ]
+   ]
+  },
+  {
+   "t": [
+    12.6,
+    15.0
+   ],
+   "y": 250,
+   "lines": [
+    [
+     "REAL CARS. REAL DRIVERS.",
+     "cream"
+    ],
+    [
+     "REAL ENGINEERING.",
+     "red"
+    ]
+   ]
+  },
+  {
+   "t": [
+    15.0,
+    18.6
+   ],
+   "lines": [
+    [
+     "A SMALL CREW.",
+     "cream"
+    ],
+    [
+     "TWO CARS. ONE CAMERA.",
+     "gold"
+    ]
+   ]
+  },
+  {
+   "t": [
+    18.6,
+    22.4
+   ],
+   "lines": [
+    [
+     "NO SHOP. NO SPONSOR.",
+     "cream"
+    ],
+    [
+     "NO EXCUSES.",
+     "red"
+    ]
+   ]
+  },
+  {
+   "t": [
+    22.4,
+    24.6
+   ],
+   "lines": [
+    [
+     "STRIPPED BOLTS & ALL:",
+     "cream"
+    ],
+    [
+     "IT ALL GOES ON CAMERA",
+     "gold"
+    ]
+   ]
+  },
+  {
+   "t": [
+    24.6,
+    26.7
+   ],
+   "y": 250,
+   "lines": [
+    [
+     "WHAT I LEARN,",
+     "cream"
+    ],
+    [
+     "YOU LEARN.",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "end": {
+  "eyebrow": "REAL CARS \u00b7 REAL DRIVERS \u00b7 REAL ENGINEERING",
+  "title": "CARIBOUTUNING.COM",
+  "cta": "FOLLOW THE BUILD",
+  "sub": [
+   "Free consulting \u00b7 Free ECU Lab"
+  ]
+ },
+ "audio": [
+  {
+   "src": "driftC",
+   "from": 0.6,
+   "to": 3.4,
+   "at": 0,
+   "fade_out": 0.3
+  },
+  {
+   "src": "footage/IMG_5488.mov",
+   "from": 18.5,
+   "to": 25.4,
+   "at": 2.6,
+   "gain": 0.42,
+   "fade_in": 0.4,
+   "fade_out": 1.2,
+   "length": 27.4
+  },
+  {
+   "src": "driftA",
+   "from": 0,
+   "to": 2.3,
+   "at": 12.6,
+   "gain": 0.9,
+   "fade_in": 0.1,
+   "fade_out": 0.2
+  },
+  {
+   "src": "driftB",
+   "from": 0,
+   "to": 2.2,
+   "at": 24.6,
+   "gain": 0.9,
+   "fade_in": 0.1,
+   "fade_out": 0.3
+  }
+ ],
+ "master": {
+  "fade_out": 1.5,
+  "lufs": -14
+ }
+}

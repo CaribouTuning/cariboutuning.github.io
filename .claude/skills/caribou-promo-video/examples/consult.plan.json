@@ -1,0 +1,16 @@
+{
+ "viewport": "phone",
+ "steps": [
+  ["goto", "/consulting/"], ["wait", 1500],
+  ["start"], ["mark", "hero"], ["wait", 2600],
+  ["scroll", ".consult-grid", 1300], ["mark", "ways"], ["wait", 2200],
+  ["scroll", {"by": 420}, 1600], ["wait", 1500],
+  ["scroll", ".faq", 1400], ["mark", "faq"], ["wait", 700],
+  ["click", "summary:has-text('How much does it cost?')"], ["mark", "cost"], ["wait", 2600],
+  ["scroll", "#request", 1400], ["mark", "form"], ["wait", 500],
+  ["eval", "(() => { const e = document.querySelector('#request [name=car]'); window.scrollTo({top: e.getBoundingClientRect().top + scrollY - 330}); })()"],
+  ["mark", "type"], ["type", "#request [name=car]", "2006 350Z, VQ35DE", 55], ["wait", 300],
+  ["eval", "(() => { const e = document.querySelector('#request [name=goal]'); window.scrollTo({top: e.getBoundingClientRect().top + scrollY - 380, behavior: 'smooth'}); })()"], ["wait", 700],
+  ["mark", "goal"], ["type", "#request [name=goal]", "More power for drift season", 55], ["wait", 1500]
+ ]
+}
