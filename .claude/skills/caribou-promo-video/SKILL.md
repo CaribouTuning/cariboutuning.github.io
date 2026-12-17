@@ -86,3 +86,14 @@ app really says or does today.
    check the audio level per half-second has no silent gaps.
 6. **Send** the three files with `SendUserFile`, plus a short note: what each beat shows, the cover
    time, and a suggested post caption and hashtags.
+
+## Long-form compilations (horizontal YouTube videos)
+
+For a "best of" or recap video, use `scripts/compile_longform.py spec.json` (spec format in the
+script's docstring). It cuts 1920x1080 videos from Matthew's own original files: chapter cards in
+the brand style, long clips with their own sound levelled to the same loudness, lower-third labels,
+vertical phone clips over a blurred fill, and a 20 s end card left clear for YouTube end-screen
+elements. It also writes `<out>-chapters.txt` with timestamps for the description.
+Pass `"frames"` (a folder of plate-blurred frames from `track_plate.py` + `blur_plates.py`) for any
+clip that shows a license plate. YouTube can't be downloaded or screen-recorded from this server
+(Google shows a bot check), so ask Matthew for his files via YouTube Studio → Content → ⋮ → Download.
