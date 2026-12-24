@@ -91,7 +91,7 @@ export default function RandomVideo() {
         <p className="rv-title">{v ? <>Now playing: <b>{v.title}</b></> : " "}</p>
         {v && near && <SoundButton audible={audible} blocked={blocked} onClick={() => (audible ? toggleSound() : soundOnFor(ID))} />}
       </div>
-      {blocked && unlocked && <p className="rv-hint">Your phone only lets YouTube play sound after a tap on the video itself: tap the player once.</p>}
+      {blocked && unlocked && <p className="rv-hint">YouTube only plays sound after you tap or click the video itself, so hit the player once.</p>}
     </div>
   );
 }

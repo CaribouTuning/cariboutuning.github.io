@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { PHOTOS, site } from "../config";
+import { meetUpcoming } from "../season";
 import Photo from "../components/Photo";
 import Join from "../components/Join";
 import ConsultForm from "../components/ConsultForm";
@@ -59,8 +60,7 @@ function Meet({ m }) {
 }
 
 export function Meets() {
-  const today = new Date().toISOString().slice(0, 10);
-  const upcoming = site.meets.filter((m) => m.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  const upcoming = site.meets.filter((m) => meetUpcoming(m)).sort((a, b) => a.date.localeCompare(b.date));
   return (
     <>
       <PageHead crumbs={["Meets"]} title="Meets" lead="Car meets and events where you can find the cars." />
@@ -127,7 +127,7 @@ export function EcuLab() {
         <div className="lab-hero-grid">
           <div>
             <p className="lab-mark">ECU&nbsp;Lab</p>
-            <h1 className="t-hero split-in"><Split>An engine you can <i>learn on.</i></Split></h1>
+            <h1 className="t-hero split-in"><span className="sr">ECU Lab, a free ECU tuning simulator: </span><Split>An engine you can <i>learn on.</i></Split></h1>
             <p className="t-lead">An educational engine-physics simulator and ECU emulator. It models what the engine does and what the ECU decides, so you can learn how a calibration works before you touch a real car. Free, in your browser, no account.</p>
             <LabLinks />
           </div>
@@ -239,7 +239,7 @@ export function Consulting() {
           <p className="t-lead">Get one-on-one help for all your performance questions. <b>All consultations are free.</b> Just email <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
           <div className="actions"><a className="btn light" href="#request">Request a consultation</a></div>
         </div>
-        <div className="sh-ph"><Photo src={PHOTOS.g37Wall} pos="55% 58%" alt="The Caribou G37 coupe parked under a blue sky" eager sizes="(max-width: 860px) 100vw, 50vw" /><span className="ph-cap">The G37, project No. 02</span></div>
+        <div className="sh-ph"><Photo src={PHOTOS.g37Wall} pos="72% 60%" alt="The Caribou G37 coupe parked under a blue sky" eager sizes="(max-width: 860px) 100vw, 50vw" /><span className="ph-cap">The G37, project No. 02</span></div>
       </section>
 
       <section className="sec cream"><div className="wrap consult-grid">

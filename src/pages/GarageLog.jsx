@@ -1,3 +1,4 @@
+import { TZ } from "../season";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { site } from "../config";
@@ -17,7 +18,7 @@ export function useVideos() {
   return v;
 }
 /** Display name: Shorts are captioned by date rather than by their hashtag captions. */
-export const fmt = (d) => { try { return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); } catch { return ""; } };
+export const fmt = (d) => { try { return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: TZ }); } catch { return ""; } };
 
 const Tile = ({ v }) => (
   <Link to={`/garage-log/${v.id}/`} className="vtile zoom"><Photo src={bigThumb(v.thumb)} fallback={v.thumb} alt="" sizes="(max-width: 860px) 100vw, 45vw" /><span className="vt-t">{v.title}</span><span className="t-small-d">{fmt(v.published)}</span></Link>

@@ -662,6 +662,7 @@ main.pad { padding-top: var(--head); }
 .cf-note .link, .cf-err .link { color: var(--d-text); }
 .cf-err { grid-column: 1 / -1; margin: 0; color: #ff8a80; font-size: 15px; }
 .cf-done { padding: 36px 0; border-top: 2px solid var(--red); }
+.cf-done:focus { outline: none; }
 .cf-done .t-h3 { color: var(--d-text); margin: 0 0 10px; }
 .faq { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
 .faq-list details { border-top: 1px solid var(--line); }
@@ -1126,3 +1127,31 @@ main.pad { padding-top: var(--head); }
 /* The build page's h1 holds the big name and the car line under it (one heading, both visible). */
 .build-h1 { font: inherit; }
 .build-h1 .t-lead { display: block; font-family: var(--sans); font-style: normal; font-weight: 400; letter-spacing: normal; }
+
+/* ---- Polish from the Dec 24 design review ---- */
+/* Homepage panel 01: the list filled only its content width, so it started further in than every
+   other panel. Make each panel's wrap use the full column. */
+.panel-in > .wrap { width: 100%; }
+/* Breathing room between big headlines and the paragraph under them (the word mask eats ~12px). */
+.ph-row .t-lead, .sh-tx .t-lead, .lab-hero .t-lead, .journal-hero .t-lead { margin-top: clamp(32px, 2.8vw, 44px); }
+.lab-ptx .t-display { margin-bottom: clamp(32px, 2.8vw, 44px); }
+/* Headlines rise word by word, but long titles settle in about a second instead of two. */
+.split-in .w > span { animation-duration: .7s; animation-delay: calc(.08s + min(var(--i), 8) * 40ms); }
+.reveal-on .split[data-reveal] .w > span { transition: transform .7s var(--ease) calc(min(var(--i), 8) * 35ms); }
+/* When the header tucks away on scroll, take its string of lights with it, and move the article
+   reading bar up to the top edge instead of leaving it floating over the text. */
+[data-season="xmas"] .head::after { transition: opacity .2s; }
+[data-season="xmas"] .head.tuck::after { opacity: 0; }
+.read-bar { transition: top .45s var(--ease); }
+body:has(.head.tuck) .read-bar { top: 0; }
+/* The gold greeting over the hero photo: a stronger shadow so it reads on bright frames. */
+[data-season="xmas"] .xmas-tag { text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 18px rgba(0, 0, 0, .6); }
+/* Build galleries: the wide photo in each row matches the height of the 4:5 photo beside it,
+   so no black gap opens under the smaller one. */
+@media (min-width: 861px) { .m-item:nth-child(3n + 1) .ph { aspect-ratio: 28 / 25; } }
+/* Product page: keep the main photo's white square full width so it lines up with the thumbnails. */
+.pdp-main.ph { background: #fff; }
+/* Email sign-up: button the same height as the box beside it, with a small gap. */
+.signup { gap: 8px; }
+.signup .btn { height: 54px; }
+.build-help { margin-top: 20px; }

@@ -131,7 +131,7 @@ export function Article() {
         <div className="a-body" dangerouslySetInnerHTML={{ __html: toHtml(main) }} />
         <aside className="a-author">
           <img src="/crest.svg" alt="" width="64" height="68" loading="lazy" />
-          <p><b>Written by Matthew Pease</b>, founder of Caribou Tuning in San Antonio, TX. He drives a VQ35DE 350Z drift project and a VQ37VHR G37 daily, and co-built the free ECU Lab tuning simulator. <Link className="link" to="/story/">The story</Link></p>
+          <p><b>Written by Matthew Pease</b>, founder of Caribou Tuning in San Antonio, TX. He drives a <Link className="link" to="/builds/350z/">VQ35DE 350Z drift project</Link> and a <Link className="link" to="/builds/g37/">VQ37VHR G37</Link> daily, and co-built the free ECU Lab tuning simulator. <Link className="link" to="/story/">The story</Link></p>
         </aside>
         {sources.trim() && (
           <details className="a-sources">

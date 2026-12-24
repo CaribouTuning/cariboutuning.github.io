@@ -52,7 +52,7 @@ export function Build() {
         <div className="hero-in">
           <div className="hero-top wrap"><nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span><Link to="/builds/">Builds</Link></span><span>{b.name}</span></nav></div>
           <div className="hero-bot wrap build-open">
-            <div><No n={i + 1} /><h1 className="build-h1"><span className="build-name">{b.name}</span><span className="t-lead">{b.car} · {b.role}</span></h1></div>
+            <div><No n={i + 1} /><h1 className="build-h1"><span className="build-name">{b.name}</span>{" "}<span className="t-lead">{b.car} · {b.role}</span></h1></div>
           </div>
         </div>
         <Cheatline />
@@ -76,7 +76,7 @@ export function Build() {
         </div>
         <div className="sheet-r">
           <DataPlate title="Caribou Tuning · Data plate" id={`Build No.${String(i + 1).padStart(2, "0")}`} rows={b.specs} />
-          <div><Eyebrow as="h2">Modifications</Eyebrow><Plate rows={b.mods} /></div>
+          <div><Eyebrow as="h2">Modifications</Eyebrow><Plate rows={b.mods} /><p className="t-small build-help">Got a Z or a G of your own? <Link className="link" to="/consulting/">Consults are free.</Link></p></div>
         </div>
       </div></section>
 

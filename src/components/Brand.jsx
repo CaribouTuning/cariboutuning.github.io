@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { site } from "../config";
 
 /** Small section label: an optional index number and a name. Used sparingly. */
@@ -6,11 +7,12 @@ export function Eyebrow({ n, children, className = "", as: Tag = "p" }) {
 }
 export const Tag = Eyebrow;
 
-/** A spec sheet: label and value pairs, like the data box beside a magazine feature. */
+/** A spec sheet: label and value pairs, like the data box beside a magazine feature.
+    An optional third item links the value (e.g. a mod to the Journal article about it). */
 export function Plate({ rows, className = "" }) {
   return (
     <dl className={`specs ${className}`}>
-      {rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+      {rows.map(([k, v, href]) => <div key={k}><dt>{k}</dt><dd>{href ? <Link className="link" to={href}>{v}</Link> : v}</dd></div>)}
     </dl>
   );
 }

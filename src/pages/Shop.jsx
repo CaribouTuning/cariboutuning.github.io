@@ -65,7 +65,7 @@ export function Product() {
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span><Link to="/shop/">Shop</Link></span><span>{p.name}</span></nav>
           <Eyebrow>{p.tag}</Eyebrow>
           <h1 className="t-display split-in"><Split>{p.name}</Split></h1>
-          <p className="goods-price">{p.status === "live" ? money(p.price) : "Sold out"}</p>
+          <p className={`goods-price${p.status === "live" ? "" : " soon"}`}>{p.status === "live" ? money(p.price) : "Sold out"}</p>
           <p className="t-body lg">{p.blurb}</p>
           {Object.entries(p.options).map(([k, vals]) => (
             <div key={k} className="field"><span className="f-k">{k}</span>{vals.map((v) => <span key={v} className="chip">{v}</span>)}</div>

@@ -18,6 +18,7 @@ function ogImage(path, m) {
   return existsSync("public/og/home.jpg") ? "/og/home.jpg" : "/photos/z-sunset.jpg";
 }
 
+const ITALIC_UP = /^\/(builds|ecu-lab|meets)(\/|$)|^\/404$/;
 function page(path) {
   const m = metaFor(path, videos);
   const canon = SITE + (path === "/" ? "/" : path + "/");
@@ -41,7 +42,11 @@ function page(path) {
     .replace(/<meta name="description"[^>]*>\s*/, "")
     .replace(/<meta property="og:(title|description|url|image)"[^>]*>\s*/g, "")
     .replace("</head>", `  ${head}\n</head>`)
-    .replace('<div id="root"></div>', `<div id="root">${render(path, videos)}</div>`)
+    // Archivo Italic (the race-number face) is only above the fold on these pages; elsewhere it
+    // loads when the footer needs it instead of competing with the hero image.
+    .replace(/\s*<link rel="preload" href="\/fonts\/archivo-italic-latin\.woff2"[^>]*>/, ITALIC_UP.test(path) ? "$&" : "")
+    // Rendered with the trailing slash every real address has, so the pre-built nav marks the current page.
+    .replace('<div id="root"></div>', `<div id="root">${render(path === "/" || path === "/404" ? path : path + "/", videos)}</div>`)
     // The video list goes into the page too, so the browser starts with exactly what was pre-built.
     .replace("</body>", `<script>window.__VIDEOS__=${JSON.stringify(videos).replace(/</g, "\\u003c")}</script>\n</body>`);
 }

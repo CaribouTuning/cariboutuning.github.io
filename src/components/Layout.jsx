@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { cart, useCart, money } from "../cart";
 import { site } from "../config";
+import { meetUpcoming } from "../season";
 import Photo from "./Photo";
 import Join from "./Join";
 import { Eyebrow } from "./Brand";
@@ -262,8 +263,7 @@ function XmasSignoff() {
 function NextMeet() {
   const [m, setM] = useState(null);
   useEffect(() => {
-    const today = new Date().toISOString().slice(0, 10);
-    setM(site.meets.filter((x) => x.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0] || null);
+    setM(site.meets.filter((x) => meetUpcoming(x)).sort((a, b) => a.date.localeCompare(b.date))[0] || null);
   }, []);
   if (!m) return null;
   const d = new Date(m.date + "T12:00:00");

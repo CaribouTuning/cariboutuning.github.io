@@ -160,14 +160,14 @@ export const site = {
       factory: { by: "Nissan", rows: [["300", "hp", "@ 6,400 rpm"], ["260", "lb-ft", "@ 4,800 rpm"], ["7,000", "rpm", "Redline"], ["10.3", ":1", "Compression"]] },
       mods: [
         ["Suspension", "Coilovers"],
-        ["Differential", "Welded"],
-        ["Intake", "Cold air intake"],
+        ["Differential", "Welded", "/journal/welded-diff-350z/"],
+        ["Intake", "Cold air intake", "/journal/cold-air-intake-350z/"],
         ["Exhaust", "Full system"],
       ],
       gallery: [
-        { src: PHOTOS.zNight, label: "Night" },
+        { src: PHOTOS.zNight, label: "Night", pos: "40% 35%" },
         { src: PHOTOS.hero, label: "Dusk", pos: "42% 64%" },
-        { src: PHOTOS.hatSpoiler, label: "Smoked tails" },
+        { src: PHOTOS.hatSpoiler, label: "Smoked tails", pos: "50% 25%" },
       ],
     },
     {

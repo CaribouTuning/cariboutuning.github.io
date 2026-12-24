@@ -27,8 +27,8 @@ const CHAPTERS = [
 ];
 
 /** Chapter opener: index number, rule, name. The same mark on every panel keeps the rhythm. */
-function Chapter({ n, children }) {
-  return <p className="chap" data-reveal><span className="chap-n">{n}</span><span className="chap-rule" aria-hidden="true" /><span>{children}</span></p>;
+function Chapter({ n, as: Tag = "p", children }) {
+  return <Tag className="chap" data-reveal><span className="chap-n">{n}</span><span className="chap-rule" aria-hidden="true" /><span>{children}</span></Tag>;
 }
 
 export default function Home() {
@@ -74,7 +74,7 @@ export default function Home() {
         {/* ---- 01 What we offer ---- */}
         <section className="panel bone" id="offer">
           <div className="panel-in"><div className="wrap">
-            <Chapter n="01">What we offer</Chapter>
+            <Chapter n="01" as="h2">What we offer</Chapter>
             <ol className="offer">{offer.map((o, i) => (
               <li key={o.name} data-reveal>
                 <Link to={o.to}>
