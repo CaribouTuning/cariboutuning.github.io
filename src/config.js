@@ -89,7 +89,10 @@ export const site = {
      Discord reports this invite expiring 7 Jan 2027; swap in a "Never" invite here when you make one. */
   discordUrl: "/discord/",
   discordInvite: "https://discord.gg/QYD3fCuka",
-  ecuLabUrl: "https://cariboutuning.com/ecu-lab-edits-by-Caribou-/",
+  /* The public, playable ECU Lab: DNiev/ecu-lab's own GitHub Pages build, which publishes each
+     reviewed release tag. Never point this at CaribouTuning/ecu-lab-edits-by-Caribou-: that fork
+     is Matthew's staging area for test work and pull requests, not the public app. */
+  ecuLabUrl: "https://dniev.github.io/ecu-lab/",
   /* ECU Lab source code: the main repository, DNiev/ecu-lab (MIT licence). Caribou's edits are
      made in its fork, CaribouTuning/ecu-lab-edits-by-Caribou-, and sent upstream. Matthew's call
      (Dec 2026): public links point at the main repository. */
