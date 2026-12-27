@@ -235,7 +235,7 @@ export function Consulting() {
       <section className="split-hero">
         <div className="sh-tx">
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>Consulting</span></nav>
-          <h1 className="t-hero split-in"><Split>Tuning and performance <i>consulting.</i></Split></h1>
+          <h1 className="t-hero split-in"><Split>Free tuning help for <i>your car.</i></Split></h1>
           <p className="t-lead">Get one-on-one help for all your performance questions. <b>All consultations are free.</b> Just email <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
           <div className="actions"><a className="btn light" href="#request">Request a consultation</a></div>
         </div>

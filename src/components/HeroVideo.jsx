@@ -23,14 +23,23 @@ import { useEffect, useRef, useState } from "react";
   video shows a Play button instead, and the first tap anywhere starts it. Visitors who've asked
   their device for reduced motion get the still frame and the button.
 */
-const CUTS = { d: { f: "tree", media: "(min-aspect-ratio: 1/1)" }, m: { f: "tree-m", media: "(max-aspect-ratio: 1/1)" } };
+/*
+  Out of season (Jan 7 - Nov 30) the loop is the 350Z sliding through the corner at the karting
+  complex (hero*.mp4, 5.5 s from a 60 fps recording, slowed to 80%), with hero-loop-m.webp as its
+  phone fallback. The pick is made at build time (__XMAS_HERO__, see vite.config.js).
+*/
+const XMAS = typeof __XMAS_HERO__ !== "undefined" && __XMAS_HERO__;
+const LOOP = XMAS
+  ? { d: "tree", m: "tree-m", anim: "tree-loop-m.webp", alt: "The Caribou 350Z drifting a parking lot with a Christmas tree strapped to the roof", play: "Play the drift loop" }
+  : { d: "hero", m: "hero-m", anim: "hero-loop-m.webp", alt: "The Caribou 350Z drifting through a corner at the karting complex", play: "Play the drift loop" };
+const CUTS = { d: { f: LOOP.d, media: "(min-aspect-ratio: 1/1)" }, m: { f: LOOP.m, media: "(max-aspect-ratio: 1/1)" } };
 
 /** The loop's first frame, chosen by screen shape. Sits under the video. */
 export function HeroStill() {
   return (
     <picture className="hero-still">
       <source media={CUTS.m.media} srcSet={`/video/${CUTS.m.f}-poster.jpg`} />
-      <img src={`/video/${CUTS.d.f}-poster.jpg`} alt="The Caribou 350Z drifting a parking lot with a Christmas tree strapped to the roof" width="1600" height="900" fetchpriority="high" decoding="async" />
+      <img src={`/video/${CUTS.d.f}-poster.jpg`} alt={LOOP.alt} width="1600" height="900" fetchpriority="high" decoding="async" />
     </picture>
   );
 }
@@ -85,7 +94,7 @@ export default function HeroVideo() {
         <source media={CUTS.m.media} src={`/video/${CUTS.m.f}.mp4`} type="video/mp4" />
         <source src={`/video/${CUTS.d.f}.mp4`} type="video/mp4" />
       </video>
-      {anim && <img className="hero-anim" src="/video/tree-loop-m.webp" alt="" aria-hidden="true" decoding="async" />}
+      {anim && <img className="hero-anim" src={`/video/${LOOP.anim}`} alt="" aria-hidden="true" decoding="async" />}
       {blocked && !anim && (
         <button type="button" className="hero-play" onClick={() => v.current?.play().catch(() => {})}>
           <svg viewBox="0 0 12 14" width="11" height="13" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor" /></svg>
