@@ -1,9 +1,9 @@
 ---
 title: "Air-Fuel Ratio and Lambda Explained"
 description: What AFR and lambda mean, why 14.7 to 1 matters on gas, what rich and lean really do to an engine, and how to read a wideband without panicking.
-date: 2026-12-07
+date: 2026-12-27
 category: Tuning
-draft: true
+draft: false
 image: /photos/z-night.jpg
 imagePos: 50% 55%
 imageAlt: The Caribou 350Z at night

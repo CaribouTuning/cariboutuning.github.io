@@ -1,9 +1,9 @@
 ---
 title: "Engine Knock Explained: What It Is and Why It Kills Engines"
 description: What engine knock (detonation) really is, what causes it, how your ECU's knock sensors react, and why it's the wall every tune runs into.
-date: 2026-12-07
+date: 2026-12-27
 category: Tuning
-draft: true
+draft: false
 image: /photos/lab-spark.jpg
 imagePos: 50% 50%
 imageAlt: An ignition timing map in ECU Lab, shown in 3-D, with the advisor reporting it is within the knock limit

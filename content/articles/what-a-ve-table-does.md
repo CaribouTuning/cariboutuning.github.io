@@ -1,9 +1,9 @@
 ---
 title: What a VE Table Actually Does
 description: Volumetric efficiency explained without the gatekeeping. What the numbers in a VE table mean, how the ECU fuels off them, and how to correct one from a wideband log.
-date: 2026-12-07
+date: 2026-12-27
 category: Engine management
-draft: true
+draft: false
 image: /photos/ecu-lab.jpg
 imagePos: 50% 40%
 imageAlt: The VE table in ECU Lab

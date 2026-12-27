@@ -1,9 +1,9 @@
 ---
 title: "What an ECU Tune Actually Changes on a Nissan VQ"
 description: What a tuner actually edits in a 350Z, G35 or G37 ECU (fuel, timing, cam timing, throttle and limiters), and why a tune on a stock car makes less than people expect.
-date: 2026-12-07
+date: 2026-12-27
 category: Tuning
-draft: true
+draft: false
 image: /photos/lab-dyno.jpg
 imagePos: 50% 40%
 imageAlt: A dyno pull in ECU Lab
