@@ -373,10 +373,10 @@ export function Verify() {
 export function Privacy() {
   return (
     <>
-      <PageHead crumbs={["Privacy"]} title="Privacy policy" lead="What this site collects, where it goes and how to have it removed. Last updated 8 December 2026." />
+      <PageHead crumbs={["Privacy"]} title="Privacy policy" lead="What this site collects, where it goes and how to have it removed. Last updated 27 December 2026." />
       <section className="sec bone"><div className="wrap"><div className="a-body privacy">
         <h2>The short version</h2>
-        <p>This site has no ads, no analytics trackers and no cookies of its own. The only personal information it receives is what you choose to type into a form, and that goes to Caribou Tuning's inbox. It is never sold or shared for marketing.</p>
+        <p>This site has no ads and no cookies of its own. It counts visits with GoatCounter, which records which pages are viewed but not who you are. The only personal information it receives is what you choose to type into a form, and that goes to Caribou Tuning's inbox. It is never sold or shared for marketing.</p>
 
         <h2>What you send us</h2>
         <h3>Email sign-up</h3>
@@ -395,6 +395,7 @@ export function Privacy() {
         <p>Like any website, these services receive your IP address and basic browser details when your browser loads something from them. Their own privacy policies apply.</p>
         <ul>
           <li><strong>GitHub Pages</strong> hosts the site.</li>
+          <li><strong>GoatCounter</strong> (goatcounter.com) counts visits. For each page view it records the page, the site you came from, your browser, screen width, language and country (worked out from your IP address). It sets no cookies, stores nothing in your browser and doesn't keep your IP address.</li>
           <li><strong>YouTube</strong> serves video thumbnails, and plays Garage Log videos through its privacy-enhanced (youtube-nocookie.com) player.</li>
           <li><strong>Discord, Instagram, TikTok and YouTube</strong> links take you to those platforms, where their policies apply.</li>
         </ul>

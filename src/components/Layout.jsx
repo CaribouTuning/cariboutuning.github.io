@@ -9,6 +9,7 @@ import { ARTICLES } from "../journal";
 import Split from "./Split";
 import { SoundSwitch } from "./Sound";
 import Snow from "./Snow";
+import { useCountPageviews } from "../analytics";
 
 export const NAV = [
   ["/consulting/", "Consulting", "Tuning and performance advice, one on one"],
@@ -153,6 +154,7 @@ export default function Layout() {
   const firstPath = useRef(pathname), moved = useRef(false);
   if (pathname !== firstPath.current) moved.current = true;
   useScrollPlace();
+  useCountPageviews();
   // Any navigation closes the menu, including a tap on the page you're already on.
   useEffect(() => { setMenu(false); setTuck(false); }, [key]);
   useEffect(() => {
